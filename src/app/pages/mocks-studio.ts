@@ -419,10 +419,11 @@ import { StudyState } from '../core/study-state';
       @if (activeTab() === 'resume') {
         <div class="space-y-10" data-testid="resume-defense-studio">
           <section class="p-6 sm:p-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5">
+            <p class="rounded-lg bg-amber-50 dark:bg-slate-800 p-4 text-sm leading-relaxed">These scripts are practice drafts. Check every technology, contribution and metric against your current resume and repository before saying it. Remove anything you cannot demonstrate.</p>
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <p class="text-xs font-medium text-blue-700 dark:text-blue-400">
-                  Utkarsh Raj · B.Tech CSE 2026 (CGPA 8.19)
+                  Utkarsh Raj · B.Tech CSE 2026
                 </p>
                 <h2 class="mt-1 text-xl font-semibold text-slate-900 dark:text-slate-100">
                   Swappable 60-Second "Tell Me About Yourself" Scripts
@@ -473,7 +474,7 @@ import { StudyState } from '../core/study-state';
                 Line-by-Line Project Defense Cards
               </h2>
               <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                Grounded in your real GitHub repositories and client work—practice the toughest architecture probes before your technical &amp; HR rounds.
+                Use these prompts to rehearse your own verified contributions. Check each claim against the current source and your actual work before using it.
               </p>
             </div>
 
