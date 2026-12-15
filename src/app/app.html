@@ -1,0 +1,151 @@
+<div class="min-h-screen flex flex-col bg-[#F8F9FA] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 transition-colors duration-200">
+  <!-- Strict 3-Zone Top Bar Contract -->
+  <header
+    class="sticky top-0 z-40 h-16 border-b border-slate-200 dark:border-slate-800 bg-[#F8F9FA]/95 dark:bg-[#0B1120]/95 backdrop-blur-sm"
+  >
+    <div class="max-w-7xl mx-auto h-full px-6 lg:px-8 flex items-center justify-between gap-8">
+      <!-- Zone 1: Single-element brand wordmark -->
+      <a
+        routerLink="/"
+        class="font-editorial text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0"
+      >
+        StackAtlas
+      </a>
+
+      <!-- Zone 2: 4 clean single-line text nav links -->
+      <nav
+        class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300"
+        aria-label="Primary navigation"
+      >
+        <a
+          routerLink="/"
+          routerLinkActive="text-slate-950 dark:text-white underline underline-offset-8 decoration-2 decoration-blue-700 dark:decoration-blue-400"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+        >
+          Library
+        </a>
+        <a
+          routerLink="/paths"
+          routerLinkActive="text-slate-950 dark:text-white underline underline-offset-8 decoration-2 decoration-blue-700 dark:decoration-blue-400"
+          class="hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+        >
+          Track Planner
+        </a>
+        <a
+          routerLink="/sql-lab"
+          routerLinkActive="text-slate-950 dark:text-white underline underline-offset-8 decoration-2 decoration-blue-700 dark:decoration-blue-400"
+          class="hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+        >
+          SQL Lab
+        </a>
+        <a
+          routerLink="/drill"
+          routerLinkActive="text-slate-950 dark:text-white underline underline-offset-8 decoration-2 decoration-blue-700 dark:decoration-blue-400"
+          class="hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+        >
+          Interview Drill
+        </a>
+        <a
+          routerLink="/bookmarks"
+          routerLinkActive="text-slate-950 dark:text-white underline underline-offset-8 decoration-2 decoration-blue-700 dark:decoration-blue-400"
+          class="hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+        >
+          Bookmarks@if (state.bookmarkCount() > 0) { ({{ state.bookmarkCount() }}) }
+        </a>
+      </nav>
+
+      <!-- Zone 3: 1 primary action (plus mobile menu button on small screens) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          [routerLink]="primarySprintRoute()"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-blue-600 text-white hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
+        >
+          <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">menu_book</mat-icon>
+          <span>{{ state.lastVisited() ? 'Resume Sprint' : 'Start Sprint' }}</span>
+        </a>
+
+        <button
+          type="button"
+          (click)="mobileMenuOpen.set(!mobileMenuOpen())"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          aria-label="Toggle navigation menu"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800"
+        >
+          <mat-icon>{{ mobileMenuOpen() ? 'close' : 'menu' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    @if (mobileMenuOpen()) {
+      <nav
+        class="md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-4 space-y-2"
+        aria-label="Mobile navigation"
+      >
+        <a
+          routerLink="/"
+          (click)="mobileMenuOpen.set(false)"
+          class="block py-2 text-sm font-medium text-slate-800 dark:text-slate-100"
+        >
+          Library
+        </a>
+        <a
+          routerLink="/paths"
+          (click)="mobileMenuOpen.set(false)"
+          class="block py-2 text-sm font-medium text-slate-800 dark:text-slate-100"
+        >
+          Track Planner
+        </a>
+        <a
+          routerLink="/sql-lab"
+          (click)="mobileMenuOpen.set(false)"
+          class="block py-2 text-sm font-medium text-slate-800 dark:text-slate-100"
+        >
+          SQL Lab
+        </a>
+        <a
+          routerLink="/drill"
+          (click)="mobileMenuOpen.set(false)"
+          class="block py-2 text-sm font-medium text-slate-800 dark:text-slate-100"
+        >
+          Interview Drill
+        </a>
+        <a
+          routerLink="/bookmarks"
+          (click)="mobileMenuOpen.set(false)"
+          class="block py-2 text-sm font-medium text-slate-800 dark:text-slate-100"
+        >
+          Bookmarks@if (state.bookmarkCount() > 0) { ({{ state.bookmarkCount() }}) }
+        </a>
+        <a
+          [routerLink]="primarySprintRoute()"
+          (click)="mobileMenuOpen.set(false)"
+          class="inline-flex items-center gap-1.5 mt-2 px-4 py-2 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-blue-600 text-white"
+        >
+          <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">menu_book</mat-icon>
+          <span>{{ state.lastVisited() ? 'Resume Sprint' : 'Start Sprint' }}</span>
+        </a>
+      </nav>
+    }
+  </header>
+
+  <!-- Main Content -->
+  <div class="flex-1">
+    <router-outlet />
+  </div>
+
+  <!-- Quiet Editorial Footer -->
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p>StackAtlas · Visual CS Domain Handbooks for 2–4 Hour Interview Preparation</p>
+      <div class="flex items-center gap-5">
+        <a routerLink="/" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Library</a>
+        <a routerLink="/paths" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Track Planner</a>
+        <a routerLink="/sql-lab" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">SQL Lab</a>
+        <a routerLink="/drill" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Interview Drill</a>
+        <a routerLink="/bookmarks" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Bookmarks</a>
+      </div>
+    </div>
+  </footer>
+</div>

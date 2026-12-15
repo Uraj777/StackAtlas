@@ -1,0 +1,6 @@
+{
+  "name": "StackAtlas",
+  "description": "Visual computer science handbooks and interactive interview drills designed for 2–4 hour mastery across AI/ML, Cybersecurity, Full Stack Java, Big Data, Network Security, Cloud, and System Design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
