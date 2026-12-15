@@ -19,15 +19,13 @@ import { StudyState } from '../core/study-state';
       <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-2xl space-y-2">
           <p class="text-xs font-medium text-blue-700 dark:text-blue-400">
-            Daily Parallel Coding Engine · Must-75 DSA &amp; Python Drills
+            Coding practice
           </p>
           <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-            Tiered DSA &amp; Python Practice Hub
+            DSA &amp; Python practice
           </h1>
           <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Knock out 2–3 problems daily alongside your core tracks—progressing from Tier 1
-            Foundation (25) to Tier 2 Core Interview (25) and Tier 3 Stretch (25), plus 20
-            high-trap Python coding drills.
+            Start with Tier 1. Read the prompt, write your Python solution and run the tests. Use the walkthrough or reveal the reference solution if you get stuck.
           </p>
         </div>
 
@@ -165,7 +163,7 @@ import { StudyState } from '../core/study-state';
                 7-Day Plan
               </a>
             </div>
-            <div class="max-h-[680px] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
+            <div class="max-h-56 lg:max-h-[680px] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
               @for (p of filteredProblems(); track p.id) {
                 @let isSolved = state.isDsaSolved(p.id);
                 @let isActive = activeProblem().id === p.id;

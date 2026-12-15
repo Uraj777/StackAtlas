@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net/pyodide/v0.27.7/full/ blob:; connect-src https://cdn.jsdelivr.net/pyodide/v0.27.7/full/; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net/pyodide/v0.27.7/full/ blob:; connect-src https://cdn.jsdelivr.net/pyodide/v0.27.7/full/; worker-src data:; base-uri 'none'; form-action 'none'">
 <title>Isolated Python Lab</title>
 <script type="text/plain" id="worker">
 const runtimeUrl = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
@@ -48,14 +48,13 @@ addEventListener('message', function start(event) {
   if (event.source !== parent || !event.ports[0]) return;
   removeEventListener('message', start);
   const port = event.ports[0];
-  const url = URL.createObjectURL(new Blob([document.getElementById('worker').textContent], { type: 'text/javascript' }));
-  const worker = new Worker(url);
+  const source = document.getElementById('worker').textContent;
+  const worker = new Worker('data:text/javascript;charset=utf-8,' + encodeURIComponent(source));
   let timeout = setTimeout(() => finish({ phase: 'error', message: 'Python took too long to start. Check that the CDN is reachable.' }), 45000);
 
   function finish(result) {
     clearTimeout(timeout);
     worker.terminate();
-    URL.revokeObjectURL(url);
     port.postMessage(result);
     port.close();
   }

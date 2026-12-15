@@ -224,19 +224,19 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
     ],
     "examples": [
       {
-        "code": "SELECT company FROM applications WHERE status = 'Applied';",
-        "output": "Companies whose status is Applied",
-        "why": "FROM identifies the table, WHERE filters its rows and SELECT returns company values."
+        "code": "SELECT emp_name FROM employees WHERE emp_id = 1;",
+        "output": "Ananya Sharma",
+        "why": "FROM opens the employees table. WHERE keeps employee ID 1. SELECT returns only the name."
       },
       {
-        "code": "SELECT company FROM applications ORDER BY company;",
-        "output": "Company names in ascending order",
-        "why": "ORDER BY sorts the output alphabetically. It does not permanently reorder the table."
+        "code": "SELECT dept_name FROM departments ORDER BY dept_name LIMIT 2;",
+        "output": "Data & AI\nEngineering",
+        "why": "ORDER BY sorts department names alphabetically before LIMIT keeps two rows."
       }
     ],
     "mistake": "WHERE status = NULL does not match missing values. Use WHERE status IS NULL.",
-    "task": "Use SQL Lab to practise a filter. Write a query selecting company names for offers from your own applications table.",
-    "solution": "SELECT company FROM applications WHERE status = 'Offer';",
+    "task": "In the SQL Lab scratchpad, select the names of employees with IDs 1 and 2. Order them by emp_id.",
+    "solution": "SELECT emp_name FROM employees WHERE emp_id IN (1, 2) ORDER BY emp_id;",
     "question": "What does WHERE do?",
     "answer": "It filters individual rows before grouping or returning results.",
     "choices": [
@@ -259,19 +259,19 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
     ],
     "examples": [
       {
-        "code": "SELECT a.company, n.note FROM applications a JOIN notes n ON n.application_id = a.id;",
-        "output": "One row per matching application-note pair",
-        "why": "a and n are aliases. ON compares the note's application ID with the application ID."
+        "code": "SELECT e.emp_name, d.dept_name\nFROM employees e JOIN departments d ON e.dept_id = d.dept_id\nWHERE e.emp_id = 1;",
+        "output": "Ananya Sharma | Engineering",
+        "why": "The aliases e and d shorten the table names. ON connects the employee’s department ID to the lookup table."
       },
       {
-        "code": "SELECT a.company, n.note FROM applications a LEFT JOIN notes n ON n.application_id = a.id;",
-        "output": "All applications, including those with no note",
-        "why": "The left table is applications. When no note matches, n.note is NULL."
+        "code": "SELECT e.emp_name, m.emp_name AS manager\nFROM employees e LEFT JOIN employees m ON e.manager_id = m.emp_id\nWHERE e.emp_id IN (1, 2)\nORDER BY e.emp_id;",
+        "output": "Ananya Sharma | NULL\nRohan Kulkarni | Ananya Sharma",
+        "why": "Both sides use employees. The second alias provides the manager row. LEFT JOIN keeps Ananya even when her manager ID is NULL."
       }
     ],
     "mistake": "A WHERE condition on the right table can remove the NULL rows from a LEFT JOIN. Consider whether the condition belongs in ON.",
-    "task": "Write a query showing all applications and any matching notes, including applications with no notes.",
-    "solution": "SELECT a.id, a.company, n.note\nFROM applications AS a\nLEFT JOIN notes AS n ON n.application_id = a.id;",
+    "task": "In SQL Lab, list everyone’s name and manager. Keep employees with no manager and order by employee ID.",
+    "solution": "SELECT e.emp_name, m.emp_name AS manager\nFROM employees e LEFT JOIN employees m ON e.manager_id = m.emp_id\nORDER BY e.emp_id;",
     "question": "How does a LEFT JOIN differ from an INNER JOIN?",
     "answer": "A LEFT JOIN retains unmatched rows from the left table with NULLs on the right. An INNER JOIN returns only matches.",
     "choices": [

@@ -23,17 +23,15 @@ interface TrackFilterOption {
         <div class="lg:col-span-6 flex flex-col justify-between py-2">
           <div>
             <p class="text-xs font-medium text-blue-700 dark:text-blue-400">
-              Parallel Multi-Track Placement Compendium · 7-Day Foundation + Specialized Stacks
+              Fresher software engineering preparation
             </p>
             <h1
               class="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 leading-[1.12]"
             >
-              Learn any CS tech stack deeply before your interview.
+              Learn the fundamentals. Practise for your interview.
             </h1>
             <p class="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-xl">
-              Master the 7-day CSE Foundation (Python, SQL, DBMS, OS, Networks, JS/React/Node) side
-              by side with Python &amp; Java Backend Branches, Specialized Stacks, and daily Tier-1
-              DSA—each with live architecture labs, worked problems, mini-projects, and checkpoints.
+              Open a handbook and work through its examples and checkpoints. For Python, Java and backend roles, pair your reading with Must-75 Python problems, the SQL Lab and a timed mock.
             </p>
           </div>
 
