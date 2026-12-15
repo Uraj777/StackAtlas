@@ -8,13 +8,23 @@ import {
 } from './study-engine';
 import { DomainProgressSummary } from './models';
 
+export interface MockScoreRecord {
+  score: number;
+  total: number;
+  percent: number;
+  passed: boolean;
+  completedAt: string;
+}
+
 interface PersistedState {
   completed: string[];
   bookmarked: string[];
   quizAnswers: Record<string, number>;
   plannerChecked?: string[];
   dsaSolved?: string[];
+  pythonDrillsSolved?: string[];
   sqlSolved?: string[];
+  mockBestScores?: Record<string, MockScoreRecord>;
   preferredBackend?: 'python-backend' | 'java-backend';
   preferredSpecializedSlug?: string;
   lastVisited?: { domainSlug: string; chapterId: string };
@@ -34,7 +44,9 @@ export class StudyState {
   private readonly quizAnswerMap = signal<Record<string, number>>({});
   private readonly plannerCheckedSet = signal<Set<string>>(new Set());
   private readonly dsaSolvedSet = signal<Set<string>>(new Set());
+  private readonly pythonDrillsSolvedSet = signal<Set<string>>(new Set());
   private readonly sqlSolvedSet = signal<Set<string>>(new Set());
+  private readonly mockBestScoresMap = signal<Record<string, MockScoreRecord>>({});
   readonly preferredBackend = signal<'python-backend' | 'java-backend'>('java-backend');
   readonly preferredSpecializedSlug = signal<string>('cybersecurity');
   readonly lastVisited = signal<{ domainSlug: string; chapterId: string } | null>(null);
@@ -46,8 +58,12 @@ export class StudyState {
   readonly plannerCheckedKeys = computed(() => this.plannerCheckedSet());
   readonly dsaSolvedKeys = computed(() => this.dsaSolvedSet());
   readonly dsaSolvedCount = computed(() => this.dsaSolvedSet().size);
+  readonly pythonDrillsSolvedKeys = computed(() => this.pythonDrillsSolvedSet());
+  readonly pythonDrillsSolvedCount = computed(() => this.pythonDrillsSolvedSet().size);
   readonly sqlSolvedKeys = computed(() => this.sqlSolvedSet());
   readonly sqlSolvedCount = computed(() => this.sqlSolvedSet().size);
+  readonly mockBestScores = computed(() => this.mockBestScoresMap());
+  readonly mockCompletedCount = computed(() => Object.keys(this.mockBestScoresMap()).length);
   readonly bookmarkCount = computed(() => this.bookmarkedSet().size);
 
   readonly overallStats = computed(() =>
@@ -77,8 +93,16 @@ export class StudyState {
     return this.dsaSolvedSet().has(taskId);
   }
 
+  isPythonDrillSolved(drillId: string): boolean {
+    return this.pythonDrillsSolvedSet().has(drillId);
+  }
+
   isSqlSolved(challengeId: string): boolean {
     return this.sqlSolvedSet().has(challengeId);
+  }
+
+  getMockBestScore(mockId: string): MockScoreRecord | null {
+    return this.mockBestScoresMap()[mockId] ?? null;
   }
 
   getDomainProgress(domainSlug: string): DomainProgressSummary {
@@ -136,6 +160,39 @@ export class StudyState {
         next.add(taskId);
       }
       return next;
+    });
+    this.persist();
+  }
+
+  togglePythonDrillSolved(drillId: string): void {
+    this.pythonDrillsSolvedSet.update((prev) => {
+      const next = new Set(prev);
+      if (next.has(drillId)) {
+        next.delete(drillId);
+      } else {
+        next.add(drillId);
+      }
+      return next;
+    });
+    this.persist();
+  }
+
+  recordMockScore(mockId: string, score: number, total: number, passingPercent: number): void {
+    const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+    const passed = percent >= passingPercent;
+    const candidate: MockScoreRecord = {
+      score,
+      total,
+      percent,
+      passed,
+      completedAt: new Date().toISOString(),
+    };
+    this.mockBestScoresMap.update((prev) => {
+      const existing = prev[mockId];
+      if (!existing || candidate.percent >= existing.percent) {
+        return { ...prev, [mockId]: candidate };
+      }
+      return prev;
     });
     this.persist();
   }
@@ -226,8 +283,14 @@ export class StudyState {
       if (Array.isArray(parsed.dsaSolved)) {
         this.dsaSolvedSet.set(new Set(parsed.dsaSolved));
       }
+      if (Array.isArray(parsed.pythonDrillsSolved)) {
+        this.pythonDrillsSolvedSet.set(new Set(parsed.pythonDrillsSolved));
+      }
       if (Array.isArray(parsed.sqlSolved)) {
         this.sqlSolvedSet.set(new Set(parsed.sqlSolved));
+      }
+      if (parsed.mockBestScores && typeof parsed.mockBestScores === 'object') {
+        this.mockBestScoresMap.set(parsed.mockBestScores);
       }
       if (parsed.preferredBackend === 'python-backend' || parsed.preferredBackend === 'java-backend') {
         this.preferredBackend.set(parsed.preferredBackend);
@@ -257,7 +320,9 @@ export class StudyState {
       quizAnswers: this.quizAnswerMap(),
       plannerChecked: Array.from(this.plannerCheckedSet()),
       dsaSolved: Array.from(this.dsaSolvedSet()),
+      pythonDrillsSolved: Array.from(this.pythonDrillsSolvedSet()),
       sqlSolved: Array.from(this.sqlSolvedSet()),
+      mockBestScores: this.mockBestScoresMap(),
       preferredBackend: this.preferredBackend(),
       preferredSpecializedSlug: this.preferredSpecializedSlug(),
       lastVisited: this.lastVisited() ?? undefined,

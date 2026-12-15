@@ -18,8 +18,16 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/study-paths').then((m) => m.StudyPathsPage),
   },
   {
+    path: 'practice',
+    loadComponent: () => import('./pages/practice-hub').then((m) => m.PracticeHubPage),
+  },
+  {
     path: 'sql-lab',
     loadComponent: () => import('./pages/sql-lab').then((m) => m.SqlLabPage),
+  },
+  {
+    path: 'mocks',
+    loadComponent: () => import('./pages/mocks-studio').then((m) => m.MocksStudioPage),
   },
   {
     path: 'drill',

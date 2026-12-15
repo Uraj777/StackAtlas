@@ -157,6 +157,27 @@ import { DomainBook } from '../core/models';
               <circle cx="112" cy="102" r="8" class="fill-white dark:fill-slate-800 stroke-slate-800 dark:stroke-slate-200" stroke-width="2" />
               <circle cx="200" cy="150" r="14" class="fill-slate-900 dark:fill-slate-100" />
             }
+            @case ('dialogue') {
+              <rect x="64" y="68" width="164" height="68" rx="10" class="fill-white dark:fill-slate-800 stroke-slate-800 dark:stroke-slate-200" stroke-width="1.8" />
+              <line x1="86" y1="92" x2="202" y2="92" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="2.5" />
+              <line x1="86" y1="112" x2="176" y2="112" class="stroke-slate-400" stroke-width="2" />
+              <rect x="172" y="164" width="164" height="68" rx="10" class="fill-blue-700/10 dark:fill-blue-500/20 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.8" />
+              <line x1="194" y1="188" x2="314" y2="188" class="stroke-slate-900 dark:stroke-slate-100" stroke-width="2.5" />
+              <line x1="194" y1="208" x2="282" y2="208" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="2" />
+              <path d="M 228 102 C 266 102, 266 140, 254 164" fill="none" class="stroke-slate-600 dark:stroke-slate-400" stroke-width="1.6" stroke-dasharray="4 4" />
+              <circle cx="228" cy="102" r="6" class="fill-blue-700 dark:fill-blue-400" />
+              <circle cx="254" cy="164" r="6" class="fill-slate-900 dark:fill-slate-100" />
+            }
+            @case ('ticket-flow') {
+              <rect x="52" y="64" width="90" height="52" rx="8" class="fill-white dark:fill-slate-800 stroke-slate-700 dark:stroke-slate-300" stroke-width="1.6" />
+              <rect x="155" y="124" width="90" height="52" rx="8" class="fill-blue-700/12 dark:fill-blue-500/20 stroke-blue-700 dark:stroke-blue-400" stroke-width="1.8" />
+              <rect x="258" y="184" width="90" height="52" rx="8" class="fill-slate-900 dark:fill-slate-200" />
+              <path d="M 142 90 L 200 90 L 200 124" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="2" />
+              <path d="M 245 150 L 303 150 L 303 184" fill="none" class="stroke-slate-700 dark:stroke-slate-300" stroke-width="2" />
+              <circle cx="97" cy="90" r="8" class="fill-blue-700 dark:fill-blue-400" />
+              <circle cx="200" cy="150" r="8" class="fill-blue-700 dark:fill-blue-400" />
+              <circle cx="303" cy="210" r="8" class="fill-white dark:fill-slate-900" />
+            }
             @default {
               <circle cx="200" cy="150" r="90" fill="none" class="stroke-slate-800 dark:stroke-slate-200" stroke-width="2" />
               <circle cx="200" cy="150" r="54" fill="none" class="stroke-blue-700 dark:stroke-blue-400" stroke-width="2" stroke-dasharray="8 5" />

@@ -16,6 +16,14 @@ import { JAVA_BRANCH_EXTRA_CHAPTERS } from './domains-java-extra';
 import { DOMAINS_BIGDATA_NETSEC } from './domains-bigdata-netsec';
 import { DOMAINS_CLOUD_SYSDESIGN } from './domains-cloud-sysdesign';
 import { SYSDESIGN_EXTRA_CHAPTERS } from './domains-sysdesign-extra';
+import {
+  AIML_EXTRA_CHAPTER,
+  CLOUD_DOCKER_CHAPTER,
+  CYBERSECURITY_EXTRA_CHAPTER,
+  NETWORK_EXTRA_CHAPTER,
+} from './domains-phase5-specialized';
+import { DOMAIN_HR_BEHAVIORAL } from './domains-hr-behavioral';
+import { DOMAIN_SERVICE_DESK } from './domains-service-desk';
 import { DEPTH_AI_SEC } from './depth-ai-sec';
 import { DEPTH_FULLSTACK } from './depth-fullstack';
 import { DEPTH_BIGDATA_NETSEC } from './depth-bigdata-netsec';
@@ -30,11 +38,18 @@ const ALL_DEPTH_PACKS: Record<string, ChapterDepthPack> = {
   ...DEPTH_CLOUD_SYSDESIGN,
 };
 
+const PREPEND_CHAPTERS_BY_SLUG: Record<string, BookChapter[]> = {
+  'cloud-devops': [CLOUD_DOCKER_CHAPTER],
+};
+
 const EXTRA_CHAPTERS_BY_SLUG: Record<string, BookChapter[]> = {
   'foundation-python-oop': FOUNDATION_PY_EXTRA_CHAPTERS,
   'foundation-dbms-os': FOUNDATION_DBMS_EXTRA_CHAPTERS,
   'fullstack-java': JAVA_BRANCH_EXTRA_CHAPTERS,
   'system-design': SYSDESIGN_EXTRA_CHAPTERS,
+  cybersecurity: [CYBERSECURITY_EXTRA_CHAPTER],
+  'ai-ml': [AIML_EXTRA_CHAPTER],
+  'network-security': [NETWORK_EXTRA_CHAPTER],
 };
 
 const UPDATED_SPRINT_HOURS: Record<string, number> = {
@@ -42,6 +57,10 @@ const UPDATED_SPRINT_HOURS: Record<string, number> = {
   'foundation-dbms-os': 6.0,
   'fullstack-java': 6.5,
   'system-design': 6.0,
+  'cloud-devops': 4.5,
+  cybersecurity: 4.0,
+  'ai-ml': 4.5,
+  'network-security': 3.5,
 };
 
 const TRACK_METADATA: Record<string, { trackGroup: TrackGroup; trackLabel: string; editionNumber?: string }> = {
@@ -50,12 +69,14 @@ const TRACK_METADATA: Record<string, { trackGroup: TrackGroup; trackLabel: strin
   'fullstack-js': { trackGroup: 'core-foundation', trackLabel: 'Core Foundation · Days 5–7 (JS/React/Node)' },
   'branch-python-backend': { trackGroup: 'python-backend', trackLabel: 'Branch A · Python Backend (FastAPI, Flask & Auth)' },
   'fullstack-java': { trackGroup: 'java-backend', trackLabel: 'Branch B · Java Backend (Core Java, Spring & StoreBook)', editionNumber: 'Vol. B2' },
-  cybersecurity: { trackGroup: 'specialized', trackLabel: 'Specialized Stack 01 · Security' },
-  'ai-ml': { trackGroup: 'specialized', trackLabel: 'Specialized Stack 02 · AI & ML' },
+  cybersecurity: { trackGroup: 'specialized', trackLabel: 'Specialized Stack 01 · Security & SOC' },
+  'ai-ml': { trackGroup: 'specialized', trackLabel: 'Specialized Stack 02 · AI, ML & RAG' },
   'system-design': { trackGroup: 'specialized', trackLabel: 'Specialized Stack 03 · System Design & MySQL' },
-  'cloud-devops': { trackGroup: 'specialized', trackLabel: 'Specialized Stack 04 · Cloud & DevOps' },
+  'cloud-devops': { trackGroup: 'specialized', trackLabel: 'Specialized Stack 04 · Cloud, Docker & DevOps' },
   'network-security': { trackGroup: 'specialized', trackLabel: 'Specialized Stack 05 · Network Eng' },
   'big-data': { trackGroup: 'specialized', trackLabel: 'Specialized Stack 06 · Big Data' },
+  'hr-behavioral': { trackGroup: 'specialized', trackLabel: 'Specialized Stack 07 · HR & Resume Defense' },
+  'service-desk-itsm': { trackGroup: 'specialized', trackLabel: 'Specialized Stack 08 · Service Desk & ServiceNow' },
 };
 
 const EXTRA_MINI_PROJECTS: Record<string, MiniProjectSpec> = {
@@ -187,47 +208,243 @@ const EXTRA_MINI_PROJECTS: Record<string, MiniProjectSpec> = {
       'Complete resilience checklist covering Rate Limiting, Circuit Breakers, Jitter, and DLQs.',
     ],
   },
+  'ai-ml/supervised-optimization': {
+    title: 'Leak-Free Scikit-Learn Pipeline & Bias-Variance Diagnostic',
+    estimatedMinutes: 40,
+    goal: 'Build a leak-free Scikit-Learn `Pipeline` comparing unregularized polynomial regression against L1 Lasso and L2 Ridge across 5-fold cross-validation.',
+    architectureSteps: [
+      'Split train/test BEFORE fitting `StandardScaler()` inside a `Pipeline` so zero validation statistics bleed into training.',
+      'Plot/print train vs. validation RMSE across polynomial degrees 1..10 to pinpoint underfitting (high bias) vs. overfitting (high variance).',
+      'Sweep `alpha` for Lasso (L1) and Ridge (L2) and inspect which noisy features Lasso drives cleanly to zero.',
+    ],
+    deliverables: [
+      'Reproducible leak-free Scikit-Learn notebook proving L1 sparsity vs. L2 shrinkage.',
+      'Clear spoken answer defending why scaling before `train_test_split` causes data leakage.',
+    ],
+  },
+  'ai-ml/neural-transformers': {
+    title: 'NumPy Scaled Dot-Product Self-Attention & Causal Mask Lab',
+    estimatedMinutes: 45,
+    goal: 'Implement `softmax((Q @ K.T) / sqrt(d_k) + causal_mask) @ V` in 25 lines of NumPy and measure how KV-Cache avoids recomputing past token projections.',
+    architectureSteps: [
+      'Compute raw dot-product attention scores for a 6-token sequence and observe how dividing by `sqrt(d_k)` prevents softmax saturation.',
+      'Apply an upper-triangular `-inf` causal mask so token `t` can never attend to future tokens `t+1..T`.',
+      'Verify attention weights across every row sum cleanly to `1.0` and log how KV-Cache turns O(T²) per-step decode into O(T).',
+    ],
+    deliverables: [
+      'Self-contained NumPy attention verifier proving exact mastery of Q/K/V and causal masking.',
+    ],
+  },
+  'ai-ml/evaluation-mlops': {
+    title: 'Imbalanced Fraud Classifier: PR-AUC & Threshold Tuning Audit',
+    estimatedMinutes: 40,
+    goal: 'Evaluate a 99:1 imbalanced dataset where a naive model scores 99% Accuracy yet 0% Recall, then tune decision thresholds using PR-AUC and Population Stability Index (PSI).',
+    architectureSteps: [
+      'Generate a 1% positive-class dataset and compare ROC-AUC vs. PR-AUC across a majority-class baseline and a tuned XGBoost/Logistic classifier.',
+      'Sweep probability thresholds from `0.1` to `0.9` to hit a business SLA of `>= 85% Recall` while minimizing false-positive review costs.',
+      'Simulate covariate shift on a numeric feature and compute PSI (> 0.25) to fire an automated retraining alert.',
+    ],
+    deliverables: [
+      'Precision-Recall threshold table and PSI drift detector script ready for ML engineering rounds.',
+    ],
+  },
+  'cybersecurity/iam-oauth-jwt': {
+    title: 'OAuth 2.0 PKCE Flow & Refresh-Token Reuse Detector',
+    estimatedMinutes: 45,
+    goal: 'Implement PKCE `code_verifier` / `S256 code_challenge` generation plus rotating `HttpOnly` refresh tokens that revoke the entire token family if reuse is detected.',
+    architectureSteps: [
+      'Generate a cryptographically random `code_verifier`, compute its `BASE64URL(SHA256(verifier))` challenge, and verify the token endpoint rejects mismatched verifiers.',
+      'Store refresh token hashes in a DB table with `family_id` and `revoked` flags; rotate on every refresh call.',
+      'Simulate a stolen refresh token replay and verify the server revokes the entire `family_id` and forces re-authentication.',
+    ],
+    deliverables: [
+      'Working PKCE + Refresh Rotation flow defending against XSS token theft and replay attacks.',
+    ],
+  },
+  'cybersecurity/owasp-top-10': {
+    title: 'TerraVault OWASP Hardening: IDOR, CSRF, SSRF & Repo Hygiene Fix',
+    estimatedMinutes: 45,
+    goal: 'Audit and harden a Flask/FastAPI vault endpoint against Broken Object Level Authorization (IDOR), SQLi, XSS, CSRF, SSRF, and accidentally committed `.env` secrets.',
+    architectureSteps: [
+      'Add strict ownership scoping (`WHERE id = :doc_id AND owner_id = :current_user_id`) and verify cross-tenant requests return `403/404`.',
+      'Verify Flask-WTF `CSRFProtect` + `SameSite=Lax` cookies block cross-origin state-changing POSTs and block RFC1918/169.254.169.254 metadata IPs on URL fetchers.',
+      'Run `git rm --cached .env`, add `.env` and `__pycache__/` to `.gitignore`, and document secret rotation + Gitleaks pre-commit scanning.',
+    ],
+    deliverables: [
+      'End-to-end OWASP Top 10 regression checklist tied directly to your TerraVault codebase.',
+    ],
+  },
+  'cybersecurity/applied-cryptography': {
+    title: 'AES-256-GCM Authenticated Vault Encryption & Argon2id Hasher',
+    estimatedMinutes: 40,
+    goal: 'Build a small Python `cryptography` utility demonstrating unique-nonce AES-256-GCM encryption (Confidentiality + Integrity) and Argon2id password hashing with timing-safe verification.',
+    architectureSteps: [
+      'Encrypt a sample vault payload with a fresh 96-bit `os.urandom(12)` nonce under AES-256-GCM and verify flipping 1 ciphertext byte raises `InvalidTag`.',
+      'Hash passwords with Argon2id (memory-hard) and demonstrate why SHA-256 without a salt/work-factor is vulnerable to GPU cracking.',
+      'Validate HMAC-SHA256 webhook signatures using `hmac.compare_digest()` to prevent timing side-channel leaks.',
+    ],
+    deliverables: [
+      'Tamper-evident AES-GCM + Argon2id + HMAC reference script with zero ECB/static-IV pitfalls.',
+    ],
+  },
+  'cloud-devops/docker-kubernetes': {
+    title: 'Kubernetes Zero-Downtime Deployment Manifests (Probes + HPA)',
+    estimatedMinutes: 45,
+    goal: 'Author production Kubernetes `Deployment`, `Service`, and `HorizontalPodAutoscaler` YAML manifests for `myMentor` with `readinessProbe`, `livenessProbe`, and safe resource requests/limits.',
+    architectureSteps: [
+      'Define `readinessProbe` (`GET /health/ready` checking DB connectivity) and `livenessProbe` (`GET /health/live` lightweight process check) with `initialDelaySeconds`.',
+      'Configure `RollingUpdate` (`maxUnavailable: 0`, `maxSurge: 1`) plus `preStop` sleep hooks so in-flight requests drain cleanly without 502s.',
+      'Set CPU/memory `requests` and `limits` to prevent noisy-neighbor throttling and diagnose `OOMKilled` (exit code 137) via `kubectl describe pod`.',
+    ],
+    deliverables: [
+      'Validated Kubernetes YAML bundle ready for DevOps & Cloud fresher walkthroughs.',
+    ],
+  },
+  'cloud-devops/cicd-canary-iac': {
+    title: 'GitHub Actions CI/CD Pipeline With Trivy Scan & Terraform State Lock',
+    estimatedMinutes: 45,
+    goal: 'Upgrade TerraVault’s GitHub Actions workflow with automated pytest, Gitleaks secret scanning, Trivy container vulnerability gating, and a Terraform remote-state blueprint.',
+    architectureSteps: [
+      'Add a 4-stage `.github/workflows/ci.yml`: Lint/Typecheck -> Unit Tests -> Gitleaks + Trivy HIGH/CRITICAL image scan -> Docker push on `main`.',
+      'Write a minimal Terraform snippet defining an S3 backend with DynamoDB state locking (`terraform plan` before `apply`) to prevent concurrent state corruption.',
+      'Document a 5% -> 25% -> 100% Canary rollout check with automatic rollback if 5xx error rate exceeds 1%.',
+    ],
+    deliverables: [
+      'Production-grade CI/CD YAML + IaC state-locking reference grounded in your GitHub workflow.',
+    ],
+  },
+  'cloud-devops/cloud-vpc-observability': {
+    title: 'Public/Private VPC Topology & Structured JSON Request-ID Logger',
+    estimatedMinutes: 40,
+    goal: 'Diagram a 2-tier AWS/GCP VPC isolating PostgreSQL in a private subnet behind a public ALB, and wire `X-Request-ID` correlation middleware into FastAPI/Loguru.',
+    architectureSteps: [
+      'Map CIDR blocks (`10.0.1.0/24` public ALB + NAT Gateway; `10.0.2.0/24` private app/DB) with strict Security Group chaining (DB accepts port 5432 ONLY from App SG).',
+      'Add FastAPI middleware injecting a UUID `X-Request-ID` into every response header and Loguru JSON log line.',
+      'Define the 4 Golden Signals (Latency p95, Traffic RPS, Errors 5xx, Saturation CPU/DB pool) for an on-call dashboard.',
+    ],
+    deliverables: [
+      'Least-privilege VPC Security Group matrix + structured observability middleware snippet.',
+    ],
+  },
+  'network-security/osi-tcp-tls13': {
+    title: 'Wireshark / curl -v TCP 3-Way & TLS 1.3 1-RTT Handshake Trace',
+    estimatedMinutes: 35,
+    goal: 'Capture and annotate a live HTTPS connection using `curl -v --trace-time` and `openssl s_client`, identifying SYN/SYN-ACK/ACK, TLS 1.3 ECDHE key share, certificate chain, and HSTS.',
+    architectureSteps: [
+      'Run `curl -v https://example.com` and highlight DNS resolution, TCP connect, TLS 1.3 ClientHello/ServerHello (1-RTT), and HTTP/2 ALPN negotiation.',
+      'Inspect the X.509 certificate chain (`CN/SAN`, issuer CA, validity dates) via `openssl s_client -connect example.com:443`.',
+      'Verify `Strict-Transport-Security` (HSTS) and explain how Forward Secrecy (ECDHE) protects past recordings if the server private key leaks.',
+    ],
+    deliverables: [
+      'Annotated packet-to-TLS trace sheet proving real diagnostic fluency beyond OSI memorization.',
+    ],
+  },
+  'network-security/firewalls-zero-trust': {
+    title: 'Reverse-Proxy WAF Ruleset & Mutual TLS (mTLS) Service Blueprint',
+    estimatedMinutes: 40,
+    goal: 'Configure an Nginx reverse-proxy rate/WAF filter in front of a backend API and generate local CA + client/server certificates demonstrating strict mTLS authentication.',
+    architectureSteps: [
+      'Configure Nginx `limit_req_zone` and block common SQLi/path-traversal patterns at L7 while keeping backend ports bound strictly to internal Docker networks.',
+      'Generate a local self-signed Root CA, sign both server and client X.509 certs, and enable `ssl_verify_client on;` to verify Zero Trust mTLS.',
+      'Compare stateful L4 Security Groups vs. L7 WAF vs. IDS/IPS in a 3-row architecture decision table.',
+    ],
+    deliverables: [
+      'Working Nginx L7 guard + mTLS verification steps demonstrating Zero Trust beyond perimeter firewalls.',
+    ],
+  },
+  'network-security/ddos-bgp-packet-defense': {
+    title: 'Multi-Layer DDoS Playbook: SYN Cookies, Anycast & L7 Rate Guard',
+    estimatedMinutes: 35,
+    goal: 'Design an incident runbook differentiating L3/L4 volumetric UDP amplification, TCP SYN floods, and L7 HTTP floods, paired with exact Linux `sysctl` and edge mitigations.',
+    architectureSteps: [
+      'Inspect Linux kernel TCP SYN backlog & `net.ipv4.tcp_syncookies = 1` behavior explaining how SYN Cookies eliminate half-open queue exhaustion.',
+      'Map out Anycast BGP scrubbing for volumetric UDP/DNS amplification vs. L7 challenge/rate-limiting for slowloris & credential stuffing.',
+      'Document BGP RPKI (Route Origin Validation) explaining how cryptographic ROAs stop accidental or malicious prefix hijacks.',
+    ],
+    deliverables: [
+      'Layered L3/L4/L7 DDoS mitigation matrix ready for Network & Security Engineer rounds.',
+    ],
+  },
+  'big-data/storage-lambda-kappa': {
+    title: 'CSV vs. Partitioned Parquet Benchmark & Lakehouse Time-Travel Lab',
+    estimatedMinutes: 40,
+    goal: 'Convert a 1M-row synthetic order dataset from row-oriented CSV to columnar Snappy-compressed Parquet partitioned by `order_month`, measuring file size and column-pruned scan speed.',
+    architectureSteps: [
+      'Generate 1M order rows in Python (`pandas`/`pyarrow`) and save both raw CSV and partitioned Parquet (`order_month=YYYY-MM/`).',
+      'Run a 2-column aggregation (`SUM(amount) WHERE order_month = "2026-03"`) and compare bytes read + latency between CSV full scan and Parquet predicate pushdown.',
+      'Explain how Apache Iceberg / Delta Lake adds ACID snapshot isolation and time-travel on top of immutable Parquet files.',
+    ],
+    deliverables: [
+      'Measured storage compression & query speedup table (typically 5–10× smaller, 10×+ faster).',
+    ],
+  },
+  'big-data/apache-spark-internals': {
+    title: 'PySpark DAG Shuffle Diagnosis & Salted Join Skew Fix',
+    estimatedMinutes: 45,
+    goal: 'Reproduce a Spark data-skew straggler on a 90%-hot-key join in local PySpark, inspect the wide Shuffle stage, and eliminate the bottleneck using Broadcast Hash Join and key salting.',
+    architectureSteps: [
+      'Create a skewed orders DataFrame (90% null/guest `user_id`) joined with a users table and observe the single straggler task on `explain(True)`.',
+      'Apply `broadcast(small_dim_df)` to eliminate the network shuffle entirely when the dimension table fits in executor RAM.',
+      'For large-to-large skewed joins, implement a 10-bucket salt (`concat(key, "_", rand_bucket)`) and verify even task distribution.',
+    ],
+    deliverables: [
+      'PySpark script + `explain()` DAG comparison proving mastery of Narrow vs. Wide transformations.',
+    ],
+  },
+  'big-data/kafka-event-streaming': {
+    title: 'Kafka Order-Events Producer/Consumer With Idempotent Deduplication',
+    estimatedMinutes: 45,
+    goal: 'Run a local Kafka topic with 3 partitions partitioned by `order_id`, spin up a 3-worker Consumer Group, and implement idempotent DB deduplication plus a Dead Letter Topic (DLT).',
+    architectureSteps: [
+      'Publish events keyed by `order_id` so all state transitions (`CREATED -> PAID -> SHIPPED`) for the same order stay strictly ordered inside one partition.',
+      'Start 3 consumers in the same `group.id` (1 partition each), then add a 4th consumer to observe it staying idle (scaling ceiling = partition count).',
+      'Enable manual offset commit after an `INSERT ... ON CONFLICT (event_id) DO NOTHING` write and route malformed JSON payloads to `orders.dlt`.',
+    ],
+    deliverables: [
+      'End-to-end event-driven pipeline blueprint proving At-Least-Once + Idempotency = Effectively-Once.',
+    ],
+  },
 };
 
 const EXTRA_RESUME_DEFENSES: Record<string, ResumeDefenseNote> = {
   'foundation-python-oop/python-internals-generators': {
-    projectName: 'myMentor & TerraVault (Python Backends)',
+    projectName: 'Uraj777/myMentor & Uraj777/TerraVault (Python Backends)',
     interviewPrompt:
-      'You built two Python backends on your resume. How does Python’s GIL affect your APIs, and when would you use generators or multiprocessing?',
+      'You built two Python backends on your GitHub (myMentor on FastAPI/Python 3.13 and TerraVault on Flask 3). How does Python’s GIL affect them, and where do generators fit?',
     spokenScript:
-      'In CPython, the GIL lets only one thread execute Python bytecode at a time—which limits CPU-bound multithreading, NOT network I/O. Because myMentor spends most of its time waiting on Gemini API and Supabase PostgreSQL I/O, FastAPI’s async event loop handles high concurrency cleanly on a single process. For heavy CPU tasks like PDF parsing or embedding batches, I would offload to multiprocessing workers or a Celery queue, and use generators (`yield`) to stream large datasets in O(1) RAM.',
+      'In CPython, the GIL serializes Python bytecode across threads, which limits CPU-bound multithreading—not network I/O. Both myMentor (FastAPI calling PostgreSQL/Supabase) and TerraVault (Flask behind Gunicorn workers) are I/O-bound: the GIL releases during socket waits, and Gunicorn scales across multi-core processes. For heavy CPU tasks like PDF text extraction in myMentor’s `uploads/` pipeline or batch embeddings, I offload to separate worker processes and use generators (`yield`) to stream large files in O(1) RAM.',
     metricsToCite: [
-      'O(1) memory streaming with generators vs. O(N) list loading',
-      'GIL releases on network/socket I/O (FastAPI/Supabase)',
-      'Offload CPU-bound work to separate worker processes',
+      'O(1) RAM streaming with generators vs. O(N) list loading',
+      'GIL releases on socket I/O; multi-process Gunicorn for multi-core CPU',
+      'myMentor Python 3.13 Modular Monolith + TerraVault Flask 3 Blueprints',
     ],
   },
   'foundation-dbms-os/dbms-normalization-acid': {
-    projectName: 'StoreBook (MySQL) & myMentor (PostgreSQL/Supabase)',
+    projectName: 'StoreBook (MySQL), TerraVault (Supabase PostgreSQL) & myMentor',
     interviewPrompt:
-      'How did you structure your relational schemas, and how do ACID transactions protect critical writes in your projects?',
+      'How did you structure your relational schemas across your GitHub projects, and how do ACID transactions protect critical writes?',
     spokenScript:
-      'Across StoreBook and myMentor, I normalized core entities to 3NF—separating users, orders, and order_items with foreign keys so updating a customer address or book title never causes update anomalies. On StoreBook checkout, I wrap stock deduction and order creation inside a single ACID transaction so a mid-flight failure rolls back cleanly, preventing phantom orders or inconsistent inventory.',
+      'Across StoreBook, myMentor (`Goal -> Track -> Task -> Stats -> Badge`), and TerraVault’s append-only Revision History tables, I normalized core entities to 3NF with foreign keys and Alembic/Flask-Migrate migrations so schema changes stay versioned and anomaly-free. On StoreBook checkout and TerraVault document revisions, I wrap multi-table mutations inside a single ACID transaction so a mid-flight error rolls back cleanly—never leaving a partial order or orphaned revision record.',
     metricsToCite: [
-      '3NF schema eliminating update/delete anomalies',
-      'ACID @Transactional rollback on checkout failure',
-      'MVCC snapshot reads avoiding reader-writer blocking',
+      '3NF relational schemas + Alembic/Flask-Migrate versioned migrations',
+      'TerraVault immutable append-only Revision History audit trail',
+      'ACID rollback on multi-table checkout & revision writes',
     ],
   },
   'foundation-dbms-os/sql-joins-ctes-windows': {
-    projectName: 'StoreBook MySQL Reporting & Analytics',
+    projectName: 'StoreBook MySQL Reporting & TerraVault Revision Queries',
     interviewPrompt:
-      'Can you give an example of a complex SQL query you wrote or would write for your e-commerce project?',
+      'Can you give an example of a complex SQL query you wrote or would write for your e-commerce or document-vault projects?',
     spokenScript:
-      'For StoreBook’s admin dashboard, I use CTEs and window functions rather than nested subqueries—for example, computing monthly revenue trends with `LAG()` over a monthly CTE, ranking top-spending buyers per city with `DENSE_RANK() OVER (PARTITION BY city ORDER BY spend DESC)`, and running a `GROUP BY ... HAVING COUNT(*) > 1` audit query to verify zero duplicate paid charges.',
+      'For StoreBook’s reporting and TerraVault’s revision history, I favor readable CTEs and window functions over correlated subqueries—for instance, fetching the latest revision per document with `ROW_NUMBER() OVER (PARTITION BY doc_id ORDER BY created_at DESC)`, ranking top buyers per city with `DENSE_RANK()`, and computing month-over-month revenue deltas with `LAG()` over a monthly CTE.',
     metricsToCite: [
-      'CTEs + DENSE_RANK() for tie-safe Top-N leaderboards',
-      'LEFT JOIN ... ON filter placement preserving zero-order users',
-      '25/25 verified queries practiced in StackAtlas SQL Lab',
+      'ROW_NUMBER() / DENSE_RANK() for latest-revision & Top-N queries',
+      'LEFT JOIN ... ON filter placement preserving zero-order records',
+      '25/25 verified SQL queries practiced in StackAtlas SQL Lab',
     ],
   },
   'fullstack-js/frontend-ssr-performance': {
-    projectName: 'Banking Digest (Contract Web Developer)',
+    projectName: 'Banking Digest (Contract Web Developer) & Castframe-Pro',
     interviewPrompt:
       'Your resume says you improved Lighthouse SEO from 56 to 85 at Banking Digest. What exact technical changes drove that jump?',
     spokenScript:
@@ -239,27 +456,27 @@ const EXTRA_RESUME_DEFENSES: Record<string, ResumeDefenseNote> = {
     ],
   },
   'branch-python-backend/fastapi-pydantic-async-di': {
-    projectName: 'myMentor (FastAPI + React + PostgreSQL/Supabase + Gemini API)',
+    projectName: 'Uraj777/myMentor (FastAPI + React 19 + Zustand + TanStack Query)',
     interviewPrompt:
-      'Walk me through how FastAPI handles incoming chat requests in myMentor and how you prevent invalid payloads or blocking calls.',
+      'Walk me through your real architecture in myMentor on GitHub—how are routers, services, models, and frontend state separated?',
     spokenScript:
-      'In myMentor, every request hits Pydantic v2 schemas first so malformed prompts fail fast with HTTP 422 before touching business logic or wasting Gemini API tokens. I inject the database session and authenticated user cleanly via `Depends()`—guaranteeing sessions close in `finally` blocks—and use `async def` with non-blocking async HTTP calls so concurrent students waiting on Sensei’s AI replies do not starve the Uvicorn event loop.',
+      'I built myMentor as a clean Modular Monolith in Python 3.13 + FastAPI: requests hit Pydantic schemas first (failing fast with HTTP 422 on bad payloads), flow through thin `routers/` into dedicated `services/` (`GoalService`, `RoadmapService`) that own business rules, and persist via SQLAlchemy `models/` (`Goal`, `Track`, `Task`, `Stats`, `Badge`) on PostgreSQL with SQLite fallback for local dev. On the React 19 + TypeScript frontend, I deliberately split state: TanStack React Query manages server cache/refetching while Zustand handles pure UI state—and I structured V2 extension hooks (`ai/`, `notifications/`, `scheduler/`) plus Loguru logging and Docker Compose so new capabilities plug in cleanly without rewriting core routes.',
     metricsToCite: [
-      'Pydantic v2 fail-fast 422 validation before paid LLM calls',
-      'Depends() yield pattern for leak-free DB sessions',
-      'ASGI non-blocking I/O for concurrent Gemini API requests',
+      'Modular Monolith: routers -> services (GoalService, RoadmapService) -> SQLAlchemy models',
+      'React 19 + TypeScript: TanStack React Query (server state) vs. Zustand (UI state)',
+      'PostgreSQL (prod) + SQLite fallback + Loguru + Docker Compose + V2 extension modules',
     ],
   },
   'branch-python-backend/flask-factory-blueprints-wsgi': {
-    projectName: 'TerraVault (Flask + JavaScript + PostgreSQL/Supabase)',
+    projectName: 'Uraj777/TerraVault (Flask 3 + Supabase PostgreSQL + Gunicorn + Docker)',
     interviewPrompt:
-      'How did you organize TerraVault in Flask, and how would you deploy it safely for production traffic?',
+      'How did you architect TerraVault in Flask, why did you choose an append-only revision history, and how is it deployed?',
     spokenScript:
-      'I structure Flask using the Application Factory pattern (`create_app()`) and modular Blueprints so auth and vault routes stay decoupled and testable without circular imports. For production, I never use `flask run`; I serve the WSGI app behind Nginx and Gunicorn with `2 * CPU + 1` worker processes, parameterized SQL queries against PostgreSQL/Supabase, and strict per-user ownership checks to block IDOR.',
+      'TerraVault uses a modular Flask 3 structure separating `app/blueprints/`, `app/services/`, `app/models/`, and `app/utils/`, paired with Flask-Login for session auth, Flask-WTF `CSRFProtect` for CSRF defense, Alembic/Flask-Migrate for schema migrations on Supabase PostgreSQL, and Chart.js for analytics. Its signature design choice is an immutable append-only Revision History so every document change stays auditable instead of silently overwriting prior state. For production, it runs behind Gunicorn (`gunicorn.conf.py`) inside Docker Compose with `.dockerignore` and GitHub Actions CI—and during my pre-placement security audit I caught that `.env` and `__pycache__` should always be untracked with rotated credentials and Gitleaks in CI.',
     metricsToCite: [
-      'App Factory create_app() + Blueprint modularity',
-      'Nginx -> Gunicorn WSGI (2*CPU + 1 workers)',
-      'PostgreSQL/Supabase parameterized queries + IDOR checks',
+      'Flask 3 layered layout: blueprints -> services -> models -> utils',
+      'Immutable append-only Revision History + Alembic/Flask-Migrate on Supabase PostgreSQL',
+      'Flask-Login + Flask-WTF CSRFProtect + Gunicorn + Docker Compose + GitHub Actions CI',
     ],
   },
   'fullstack-java/spring-cloud-jwt-storebook': {
@@ -272,6 +489,30 @@ const EXTRA_RESUME_DEFENSES: Record<string, ResumeDefenseNote> = {
       'Spring Cloud API Gateway + Netflix Eureka discovery',
       'Stateless SecurityFilterChain + JWT verification',
       '25+ REST endpoints validated via Postman + Docker Compose',
+    ],
+  },
+  'cybersecurity/owasp-top-10': {
+    projectName: 'Uraj777/TerraVault (AppSec & Secret Hygiene Audit)',
+    interviewPrompt:
+      'How do you defend web apps like TerraVault against OWASP Top 10 risks—and what real security lessons have you learned from auditing your own repos?',
+    spokenScript:
+      'In TerraVault, I defend against CSRF using Flask-WTF `CSRFProtect` tokens, prevent SQL injection via SQLAlchemy parameterized queries, enforce Flask-Login authentication with per-user ownership checks to eliminate IDOR, and preserve integrity via an immutable append-only Revision History. Equally important in real DevSecOps: auditing my own GitHub repository taught me to enforce strict `.gitignore` rules for `.env` and `__pycache__/`, immediately rotate any exposed Supabase/app secrets, and gate pushes with automated secret scanning (Gitleaks).',
+    metricsToCite: [
+      'Flask-WTF CSRFProtect + SQLAlchemy parameterized queries + ownership checks (anti-IDOR)',
+      'Immutable append-only Revision History for tamper-evident auditing',
+      'Real-world DevSecOps hygiene: .gitignore + secret rotation + Gitleaks CI gate',
+    ],
+  },
+  'cloud-devops/cicd-canary-iac': {
+    projectName: 'Uraj777/TerraVault & Uraj777/myMentor (Docker + GitHub Actions CI)',
+    interviewPrompt:
+      'Walk me through your Docker and CI/CD setup across TerraVault and myMentor, and how you would harden it for production.',
+    spokenScript:
+      'Both TerraVault and myMentor ship with Dockerfiles and Docker Compose stacks so backend services and PostgreSQL boot identically on any machine, with TerraVault adding `gunicorn.conf.py`, `.dockerignore`, and a GitHub Actions CI workflow. To harden the pipeline for production scale, I layer four automated gates in CI: linter + pytest, Gitleaks secret scanning, Trivy container CVE checks on slim non-root multi-stage images, and immutable SHA-tagged deployments with readiness probes so broken builds never reach live traffic.',
+    metricsToCite: [
+      'Docker Compose multi-container orchestration (TerraVault, myMentor, StoreBook)',
+      'TerraVault Gunicorn WSGI + .dockerignore + GitHub Actions CI',
+      '4-gate DevSecOps CI upgrade: pytest -> Gitleaks -> Trivy -> SHA-tagged rollout',
     ],
   },
   'system-design/caching-load-balancing': {
@@ -313,41 +554,47 @@ const SQL_LAB_CHAPTER_KEYS = new Set<string>([
 
 function enrichDomainBook(book: DomainBook): DomainBook {
   const trackMeta = TRACK_METADATA[book.slug];
+  const prependedChapters = PREPEND_CHAPTERS_BY_SLUG[book.slug] ?? [];
   const extraChapters = EXTRA_CHAPTERS_BY_SLUG[book.slug] ?? [];
-  const combinedChapters = [...book.chapters, ...extraChapters];
+  const combinedChapters = [...prependedChapters, ...book.chapters, ...extraChapters];
+  const shouldRenumber = prependedChapters.length > 0;
+
   return {
     ...book,
     editionNumber: trackMeta?.editionNumber ?? book.editionNumber,
     sprintHours: UPDATED_SPRINT_HOURS[book.slug] ?? book.sprintHours,
     trackGroup: book.trackGroup ?? trackMeta?.trackGroup,
     trackLabel: book.trackLabel ?? trackMeta?.trackLabel,
-    chapters: combinedChapters.map((chapter) => {
-      const key = `${book.slug}/${chapter.id}`;
+    chapters: combinedChapters.map((chapter, index) => {
+      const normalizedChapter = shouldRenumber
+        ? { ...chapter, number: String(index + 1).padStart(2, '0') }
+        : chapter;
+      const key = `${book.slug}/${normalizedChapter.id}`;
       const pack = ALL_DEPTH_PACKS[key];
       const extraMiniProject = EXTRA_MINI_PROJECTS[key];
       const extraResumeDefense = EXTRA_RESUME_DEFENSES[key];
-      const sqlLabRecommended = chapter.sqlLabRecommended ?? SQL_LAB_CHAPTER_KEYS.has(key);
+      const sqlLabRecommended = normalizedChapter.sqlLabRecommended ?? SQL_LAB_CHAPTER_KEYS.has(key);
 
       if (!pack) {
         return {
-          ...chapter,
-          miniProject: chapter.miniProject ?? extraMiniProject,
-          resumeDefense: chapter.resumeDefense ?? extraResumeDefense,
+          ...normalizedChapter,
+          miniProject: normalizedChapter.miniProject ?? extraMiniProject,
+          resumeDefense: normalizedChapter.resumeDefense ?? extraResumeDefense,
           sqlLabRecommended,
         };
       }
       return {
-        ...chapter,
+        ...normalizedChapter,
         plainEnglishGuide: pack.plainEnglishGuide,
         conceptVisual: pack.conceptVisual,
-        concepts: [...pack.deepConcepts, ...chapter.concepts],
+        concepts: [...pack.deepConcepts, ...normalizedChapter.concepts],
         workedExample: pack.workedExample,
-        miniProject: chapter.miniProject ?? pack.miniProject ?? extraMiniProject,
-        resumeDefense: chapter.resumeDefense ?? extraResumeDefense,
+        miniProject: normalizedChapter.miniProject ?? pack.miniProject ?? extraMiniProject,
+        resumeDefense: normalizedChapter.resumeDefense ?? extraResumeDefense,
         sqlLabRecommended,
-        pitfalls: [...chapter.pitfalls, ...pack.extraPitfalls],
-        quiz: [...chapter.quiz, ...pack.extraQuiz],
-        vivaPrompts: [...chapter.vivaPrompts, ...pack.extraViva],
+        pitfalls: [...normalizedChapter.pitfalls, ...pack.extraPitfalls],
+        quiz: [...normalizedChapter.quiz, ...pack.extraQuiz],
+        vivaPrompts: [...normalizedChapter.vivaPrompts, ...pack.extraViva],
         flashcards: pack.flashcards,
       };
     }),
@@ -365,6 +612,8 @@ export const DOMAIN_BOOKS: DomainBook[] = [
   ...DOMAINS_AI_SEC,
   ...DOMAINS_CLOUD_SYSDESIGN,
   ...DOMAINS_BIGDATA_NETSEC,
+  DOMAIN_HR_BEHAVIORAL,
+  DOMAIN_SERVICE_DESK,
 ].map(enrichDomainBook);
 
 export const STUDY_PATHS: StudyPath[] = [
@@ -375,8 +624,8 @@ export const STUDY_PATHS: StudyPath[] = [
       'A high-impact 4-hour backend sprint tailored to myMentor & TerraVault: FastAPI async & Pydantic DI, Flask App Factory + Gunicorn, JWT/Argon2/RBAC security, and SQLAlchemy 2.0 + pytest.',
     totalHours: 4.0,
     steps: [
-      { domainSlug: 'branch-python-backend', chapterId: 'fastapi-pydantic-async-di', whyItMatters: 'Defend myMentor: Pydantic v2, async event loop safety & Depends().' },
-      { domainSlug: 'branch-python-backend', chapterId: 'flask-factory-blueprints-wsgi', whyItMatters: 'Defend TerraVault: create_app(), Blueprints & Gunicorn WSGI.' },
+      { domainSlug: 'branch-python-backend', chapterId: 'fastapi-pydantic-async-di', whyItMatters: 'Defend myMentor: Modular Monolith, Pydantic v2, async event loop & Depends().' },
+      { domainSlug: 'branch-python-backend', chapterId: 'flask-factory-blueprints-wsgi', whyItMatters: 'Defend TerraVault: Blueprints, append-only revisions, CSRF & Gunicorn WSGI.' },
       { domainSlug: 'branch-python-backend', chapterId: 'python-auth-jwt-rbac', whyItMatters: 'Argon2id/bcrypt, rotating HttpOnly refresh tokens, RBAC & IDOR.' },
       { domainSlug: 'branch-python-backend', chapterId: 'sqlalchemy-alembic-pytest', whyItMatters: 'selectinload N+1 fixes, Alembic migrations & pytest TestClient.' },
     ],
@@ -408,35 +657,49 @@ export const STUDY_PATHS: StudyPath[] = [
     ],
   },
   {
-    id: 'ml-applied-ai-sprint',
-    roleTitle: 'AI / Machine Learning Engineer',
+    id: 'cloud-docker-devops-sprint',
+    roleTitle: 'Cloud, Docker & DevOps Engineer (Resume-Focused)',
     summary:
-      'A crisp 3.5-hour refresher taking you from bias-variance and regularization through Transformer self-attention, RAG vs. fine-tuning, and production MLOps drift.',
-    totalHours: 3.5,
+      'Dedicated 4.5-hour container & cloud sprint anchored by the full Docker Deep-Dive (layers, multi-stage builds, Compose networking, volumes) plus Kubernetes probes, CI/CD, and VPC observability.',
+    totalHours: 4.5,
+    steps: [
+      { domainSlug: 'cloud-devops', chapterId: 'docker-deep-dive-compose', whyItMatters: 'Defend Docker on your resume: layer caching, multi-stage builds, Compose DNS & volumes.' },
+      { domainSlug: 'cloud-devops', chapterId: 'docker-kubernetes', whyItMatters: 'Kubernetes Pods, Readiness/Liveness probes, Rolling Updates & OOMKill.' },
+      { domainSlug: 'cloud-devops', chapterId: 'cicd-canary-iac', whyItMatters: 'GitHub Actions CI, Trivy/Gitleaks gates, Terraform state locking & Canary rollouts.' },
+      { domainSlug: 'cloud-devops', chapterId: 'cloud-vpc-observability', whyItMatters: 'Public/private VPC subnets, Security Groups & structured Golden Signals.' },
+    ],
+  },
+  {
+    id: 'ml-applied-ai-sprint',
+    roleTitle: 'AI / Machine Learning & GenAI RAG Engineer',
+    summary:
+      'A crisp 4.5-hour sprint from bias-variance and Transformer self-attention through production Hybrid RAG (pgvector + BM25 + Reranker + Prompt Injection) and MLOps drift.',
+    totalHours: 4.5,
     steps: [
       { domainSlug: 'ai-ml', chapterId: 'supervised-optimization', whyItMatters: 'Diagnosing overfitting, L1/L2, and leak-free pipelines.' },
-      { domainSlug: 'ai-ml', chapterId: 'neural-transformers', whyItMatters: 'Scaled dot-product attention, KV cache, and RAG architecture.' },
-      { domainSlug: 'ai-ml', chapterId: 'evaluation-mlops', whyItMatters: 'Precision-Recall thresholds, PR-AUC, and feature skew.' },
+      { domainSlug: 'ai-ml', chapterId: 'neural-transformers', whyItMatters: 'Scaled dot-product attention, KV cache, and Transformer internals.' },
+      { domainSlug: 'ai-ml', chapterId: 'genai-rag-llmops', whyItMatters: 'Defend myMentor & Castframe-Pro: Hybrid RAG, RRF, SSE & RAG Triad evals.' },
+      { domainSlug: 'ai-ml', chapterId: 'evaluation-mlops', whyItMatters: 'Precision-Recall thresholds, PR-AUC, and PSI drift monitoring.' },
     ],
   },
   {
     id: 'cyber-netsec-sprint',
-    roleTitle: 'Cybersecurity & Network Security Analyst',
+    roleTitle: 'Cybersecurity, SOC & Network Engineering Analyst',
     summary:
-      'A high-intensity 3.5-hour sprint spanning OAuth2/JWT, OWASP Top 10 exploits & mitigations, TLS 1.3 handshakes, Zero Trust mTLS, and DDoS/SYN Cookie defense.',
-    totalHours: 3.5,
+      'A 4.5-hour defense & network sprint spanning OWASP Top 10, SOC/SIEM & NIST Incident Response, IPv4 CIDR subnetting + 6-step CLI triage, and TLS 1.3 / Zero Trust mTLS.',
+    totalHours: 4.5,
     steps: [
-      { domainSlug: 'cybersecurity', chapterId: 'iam-oauth-jwt', whyItMatters: 'AuthN vs. AuthZ, PKCE, and secure cookie vs. JWT storage.' },
-      { domainSlug: 'cybersecurity', chapterId: 'owasp-top-10', whyItMatters: 'Defeating IDOR, SQLi, XSS, CSRF, and cloud SSRF.' },
+      { domainSlug: 'cybersecurity', chapterId: 'owasp-top-10', whyItMatters: 'Defeating IDOR, SQLi, XSS, CSRF, SSRF & secret hygiene.' },
+      { domainSlug: 'cybersecurity', chapterId: 'soc-siem-linux-ir', whyItMatters: 'SOC triage, SIEM correlation, NIST 4-phase IR, Nmap/Burp/Trivy & Linux hardening.' },
+      { domainSlug: 'network-security', chapterId: 'subnetting-routing-troubleshooting', whyItMatters: 'Fast IPv4 CIDR /24–/30 math, DHCP DORA, VLANs, NAT/PAT & 6-step CLI ladder.' },
       { domainSlug: 'network-security', chapterId: 'osi-tcp-tls13', whyItMatters: 'TCP 3-way, TLS 1.3 1-RTT, HSTS, and DNSSEC.' },
-      { domainSlug: 'network-security', chapterId: 'firewalls-zero-trust', whyItMatters: 'WAF vs. IDS/IPS, DMZ subnets, and Zero Trust mTLS.' },
     ],
   },
   {
     id: 'big-data-sprint',
     roleTitle: 'Big Data & Distributed Data Engineer',
     summary:
-      'Master columnar Parquet & Lakehouse tables, Spark DAG shuffles & skew mitigation, Kafka consumer groups, and consistent hashing in 3.5 hours.',
+      'Master columnar Parquet & Lakehouse tables, Spark DAG shuffles & skew mitigation, and Kafka consumer groups & idempotency in 3.5 hours.',
     totalHours: 3.5,
     steps: [
       { domainSlug: 'big-data', chapterId: 'storage-lambda-kappa', whyItMatters: 'Columnar Parquet pruning, Iceberg ACID, and Watermarks.' },
@@ -448,14 +711,39 @@ export const STUDY_PATHS: StudyPath[] = [
     id: 'fullstack-cloud-sprint',
     roleTitle: 'Full Stack TypeScript & Cloud SDE',
     summary:
-      'Covers the JS Event Loop, SSR & Core Web Vitals, SQL composite B-Tree indexes, Docker/Kubernetes probes, and distributed Rate Limiters in 4 hours.',
+      'Covers the JS Event Loop, SQL composite B-Tree indexes, Docker Deep-Dive & Compose, and distributed Rate Limiters in 4 hours.',
     totalHours: 4.0,
     steps: [
       { domainSlug: 'fullstack-js', chapterId: 'js-event-loop', whyItMatters: 'Microtasks vs. macrotasks, libuv non-blocking I/O, debounce.' },
       { domainSlug: 'fullstack-js', chapterId: 'apis-database-indexing', whyItMatters: 'Idempotency keys, cursor pagination, and B-Tree leftmost prefix.' },
-      { domainSlug: 'cloud-devops', chapterId: 'docker-kubernetes', whyItMatters: 'Multi-stage Dockerfiles, Readiness/Liveness probes, and OOMKill.' },
+      { domainSlug: 'cloud-devops', chapterId: 'docker-deep-dive-compose', whyItMatters: 'Multi-stage Dockerfiles, Compose bridge DNS, volumes & non-root hardening.' },
       { domainSlug: 'system-design', chapterId: 'rate-limiting-async-ha', whyItMatters: 'Token Bucket Lua scripts, Circuit Breakers, and Jitter.' },
     ],
   },
+  {
+    id: 'hr-placement-readiness-sprint',
+    roleTitle: 'HR, Behavioral & Resume Defense (4–7 LPA Final Round)',
+    summary:
+      'A crisp 3-hour final-round rehearsal: 90-second STAR stories, grilling defense for TerraVault, myMentor, StoreBook & Banking Digest, plus Indian CTC vs. In-Hand & service-bond clarity.',
+    totalHours: 3.0,
+    steps: [
+      { domainSlug: 'hr-behavioral', chapterId: 'star-method-behavioral', whyItMatters: '60-second intro, STAR story bank & honest weakness framing.' },
+      { domainSlug: 'hr-behavioral', chapterId: 'resume-project-deep-dive', whyItMatters: 'Defend real Uraj777 GitHub trade-offs, security audits & Banking Digest SEO.' },
+      { domainSlug: 'hr-behavioral', chapterId: 'salary-offer-company-fit', whyItMatters: 'Indian CTC vs. Fixed/In-Hand math, relocation/shift & smart closing questions.' },
+    ],
+  },
+  {
+    id: 'service-desk-itsm-sprint',
+    roleTitle: 'Service Desk, ITSM & ServiceNow Support Engineer',
+    summary:
+      'A focused 3.5-hour fresher support track covering ITIL 4 Incident/Problem/Change + Priority Matrix, ServiceNow tables/CMDB/SLAs, and Active Directory/M365/DNS L1 triage.',
+    totalHours: 3.5,
+    steps: [
+      { domainSlug: 'service-desk-itsm', chapterId: 'itil-incident-problem-change', whyItMatters: 'Incident vs. Problem vs. Request vs. Change, Impact×Urgency & CAB.' },
+      { domainSlug: 'service-desk-itsm', chapterId: 'servicenow-platform-basics', whyItMatters: 'task -> incident inheritance, CMDB CI relationships, SLAs & Assignment Rules.' },
+      { domainSlug: 'service-desk-itsm', chapterId: 'enterprise-troubleshooting-active-directory', whyItMatters: 'L1->L2->L3 escalation notes, AD/SSO lockouts, DNS/VPN triage & empathy.' },
+    ],
+  },
 ];
+
 

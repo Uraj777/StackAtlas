@@ -1365,6 +1365,474 @@ import { ConceptVisualSpec } from '../core/models';
 
               <text x="380" y="242" text-anchor="middle" class="text-[10.2px] font-tech fill-slate-600 dark:fill-slate-400">4-Step Order: 1. Requirements &amp; Math → 2. High-Level API/DB → 3. Bottlenecks → 4. Failures &amp; Metrics</text>
             }
+
+            @case ('docker-layers-compose') {
+              <text x="380" y="24" text-anchor="middle" class="text-[12px] font-semibold fill-slate-900 dark:fill-slate-100">Docker Multi-Stage Layer Cache &amp; Compose Bridge Network</text>
+              <rect x="20" y="46" width="236" height="174" rx="10" class="fill-slate-50 dark:fill-slate-800/70 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="138" y="66" text-anchor="middle" class="text-[10.5px] font-semibold fill-slate-900 dark:fill-slate-100">Multi-Stage Image Layers</text>
+
+              <rect x="34" y="78" width="208" height="28" rx="6" class="fill-amber-50 dark:fill-amber-950/35 stroke-amber-400" />
+              <text x="138" y="96" text-anchor="middle" class="text-[9px] font-tech fill-amber-900 dark:fill-amber-200">Stage 1: Builder (JDK / gcc · Discarded)</text>
+
+              <rect x="34" y="114" width="208" height="28" rx="6" class="fill-blue-50 dark:fill-blue-950/35 stroke-blue-500" />
+              <text x="138" y="132" text-anchor="middle" class="text-[9px] font-tech fill-blue-900 dark:fill-blue-200">Stage 2: Slim Runtime + Cached Deps</text>
+
+              <rect x="34" y="150" width="208" height="28" rx="6" class="fill-emerald-50 dark:fill-emerald-950/35 stroke-emerald-500" />
+              <text x="138" y="168" text-anchor="middle" class="text-[9px] font-tech fill-emerald-900 dark:fill-emerald-200">COPY App · USER appuser (Non-Root)</text>
+
+              <text x="138" y="202" text-anchor="middle" class="text-[9px] font-tech fill-slate-600 dark:fill-slate-400">~850 MB → ~110 MB · Fast Layer Hits</text>
+
+              <line x1="258" y1="133" x2="292" y2="133" class="stroke-slate-500" stroke-width="2" />
+              <polygon points="292,133 284,128 284,138" class="fill-slate-500" />
+
+              <rect x="296" y="46" width="444" height="174" rx="10" class="fill-blue-50/50 dark:fill-blue-950/20 stroke-blue-400" stroke-dasharray="5 3" />
+              <text x="518" y="66" text-anchor="middle" class="text-[10.5px] font-semibold fill-blue-900 dark:fill-blue-200">Compose User-Defined Bridge (Internal DNS)</text>
+
+              <rect x="314" y="84" width="128" height="72" rx="8" class="fill-white dark:fill-slate-900 stroke-blue-500" />
+              <text x="378" y="106" text-anchor="middle" class="text-[10px] font-semibold fill-slate-900 dark:fill-slate-100">api container</text>
+              <text x="378" y="124" text-anchor="middle" class="text-[8.8px] font-tech fill-blue-700 dark:fill-blue-400">FastAPI / Flask</text>
+              <text x="378" y="142" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-500 dark:fill-slate-400">depends_on: healthy</text>
+
+              <line x1="442" y1="120" x2="486" y2="120" class="stroke-emerald-600" stroke-width="2" />
+              <polygon points="486,120 478,115 478,125" class="fill-emerald-600" />
+              <text x="464" y="112" text-anchor="middle" class="text-[8.5px] font-tech fill-emerald-700 dark:fill-emerald-400">db:5432</text>
+
+              <rect x="490" y="84" width="118" height="72" rx="8" class="fill-white dark:fill-slate-900 stroke-emerald-500" />
+              <text x="549" y="106" text-anchor="middle" class="text-[10px] font-semibold fill-slate-900 dark:fill-slate-100">db container</text>
+              <text x="549" y="124" text-anchor="middle" class="text-[8.8px] font-tech fill-emerald-700 dark:fill-emerald-400">Postgres / MySQL</text>
+              <text x="549" y="142" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-500 dark:fill-slate-400">pg_isready probe</text>
+
+              <line x1="608" y1="120" x2="634" y2="120" class="stroke-violet-500" stroke-width="2" />
+
+              <rect x="636" y="84" width="90" height="72" rx="8" class="fill-violet-50 dark:fill-violet-950/35 stroke-violet-500" />
+              <text x="681" y="108" text-anchor="middle" class="text-[9.5px] font-semibold fill-violet-900 dark:fill-violet-200">Named</text>
+              <text x="681" y="124" text-anchor="middle" class="text-[9.5px] font-semibold fill-violet-900 dark:fill-violet-200">Volume</text>
+              <text x="681" y="142" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">Persists Data</text>
+
+              <rect x="314" y="170" width="412" height="34" rx="6" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="520" y="191" text-anchor="middle" class="text-[9px] font-tech fill-slate-700 dark:fill-slate-300">.dockerignore skips .git/.env/node_modules · Memory cgroup + Non-Root UID</text>
+
+              <text x="380" y="244" text-anchor="middle" class="text-[10px] font-tech fill-slate-600 dark:fill-slate-400">Containers share the host Linux kernel via Namespaces (isolation) + cgroups (CPU/RAM limits)</text>
+            }
+
+            @case ('soc-siem-ir-loop') {
+              <text x="380" y="24" text-anchor="middle" class="text-[12px] font-semibold fill-slate-900 dark:fill-slate-100">SOC Telemetry → SIEM Correlation → NIST 4-Phase Incident Response</text>
+              <rect x="18" y="48" width="144" height="160" rx="10" class="fill-slate-50 dark:fill-slate-800/70 stroke-slate-400" />
+              <text x="90" y="70" text-anchor="middle" class="text-[10px] font-semibold fill-slate-900 dark:fill-slate-100">Log &amp; Telemetry</text>
+              <rect x="30" y="84" width="120" height="24" rx="5" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="90" y="100" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">SSH / Linux Audit</text>
+              <rect x="30" y="116" width="120" height="24" rx="5" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="90" y="132" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">WAF &amp; Firewall</text>
+              <rect x="30" y="148" width="120" height="24" rx="5" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="90" y="164" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">EDR &amp; CloudTrail</text>
+              <text x="90" y="194" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-500 dark:fill-slate-400">Syslog / JSON</text>
+
+              <rect x="186" y="70" width="150" height="116" rx="10" class="fill-blue-50 dark:fill-blue-950/35 stroke-blue-500" />
+              <text x="261" y="96" text-anchor="middle" class="text-[10.5px] font-semibold fill-blue-900 dark:fill-blue-200">SIEM Correlation</text>
+              <text x="261" y="116" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Splunk / Sentinel / ELK</text>
+              <text x="261" y="136" text-anchor="middle" class="text-[8.8px] font-tech fill-blue-700 dark:fill-blue-400">20× Fail + 1× Login</text>
+              <text x="261" y="156" text-anchor="middle" class="text-[8.8px] font-tech fill-amber-700 dark:fill-amber-400">Triage TP vs. FP</text>
+              <text x="261" y="174" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-500 dark:fill-slate-400">MITRE ATT&amp;CK Tag</text>
+
+              <rect x="362" y="48" width="180" height="72" rx="8" class="fill-emerald-50 dark:fill-emerald-950/35 stroke-emerald-500" />
+              <text x="452" y="70" text-anchor="middle" class="text-[10px] font-semibold fill-emerald-900 dark:fill-emerald-200">1. Preparation</text>
+              <text x="452" y="90" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Playbooks · SSH Keys · Backups</text>
+              <text x="452" y="108" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-500 dark:fill-slate-400">Trivy / Gitleaks Pre-Commit</text>
+
+              <rect x="556" y="48" width="184" height="72" rx="8" class="fill-amber-50 dark:fill-amber-950/35 stroke-amber-500" />
+              <text x="648" y="70" text-anchor="middle" class="text-[10px] font-semibold fill-amber-900 dark:fill-amber-200">2. Detection &amp; Analysis</text>
+              <text x="648" y="90" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Verify IOCs · Scope Blast Radius</text>
+              <text x="648" y="108" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-500 dark:fill-slate-400">Preserve Logs &amp; Memory</text>
+
+              <rect x="556" y="136" width="184" height="72" rx="8" class="fill-rose-50 dark:fill-rose-950/35 stroke-rose-500" />
+              <text x="648" y="158" text-anchor="middle" class="text-[10px] font-semibold fill-rose-900 dark:fill-rose-200">3. Contain · Eradicate</text>
+              <text x="648" y="178" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Isolate Host · Rotate Secrets</text>
+              <text x="648" y="196" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-500 dark:fill-slate-400">Patch CVE · Restore Clean</text>
+
+              <rect x="362" y="136" width="180" height="72" rx="8" class="fill-violet-50 dark:fill-violet-950/35 stroke-violet-500" />
+              <text x="452" y="158" text-anchor="middle" class="text-[10px] font-semibold fill-violet-900 dark:fill-violet-200">4. Post-Incident</text>
+              <text x="452" y="178" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Blameless RCA · New Rule</text>
+              <text x="452" y="196" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-500 dark:fill-slate-400">Feed Back to Prep</text>
+
+              <line x1="162" y1="128" x2="184" y2="128" class="stroke-slate-500" stroke-width="2" />
+              <line x1="336" y1="128" x2="360" y2="128" class="stroke-blue-600" stroke-width="2" />
+              <line x1="542" y1="84" x2="554" y2="84" class="stroke-slate-500" stroke-width="2" />
+              <line x1="648" y1="120" x2="648" y2="134" class="stroke-rose-500" stroke-width="2" />
+              <line x1="556" y1="172" x2="544" y2="172" class="stroke-violet-500" stroke-width="2" />
+              <line x1="452" y1="136" x2="452" y2="122" class="stroke-emerald-600" stroke-width="2" stroke-dasharray="3 3" />
+
+              <text x="380" y="244" text-anchor="middle" class="text-[10px] font-tech fill-slate-600 dark:fill-slate-400">Contain FIRST (isolate/revoke keys), never wipe live RAM evidence before forensic capture</text>
+            }
+
+            @case ('genai-rag-pipeline') {
+              <text x="380" y="24" text-anchor="middle" class="text-[12px] font-semibold fill-slate-900 dark:fill-slate-100">Production Hybrid RAG Pipeline (myMentor PDF &amp; Notes Coach)</text>
+              <rect x="20" y="42" width="720" height="66" rx="10" class="fill-slate-50 dark:fill-slate-800/60 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="36" y="60" class="text-[9.5px] font-semibold fill-slate-600 dark:fill-slate-400">OFFLINE INDEXING</text>
+
+              <rect x="160" y="54" width="120" height="42" rx="7" class="fill-white dark:fill-slate-900 stroke-slate-400" />
+              <text x="220" y="72" text-anchor="middle" class="text-[9.5px] font-semibold fill-slate-900 dark:fill-slate-100">PDF / Notes</text>
+              <text x="220" y="88" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-500 dark:fill-slate-400">Recursive Chunk</text>
+
+              <line x1="280" y1="75" x2="314" y2="75" class="stroke-slate-500" stroke-width="2" />
+
+              <rect x="316" y="54" width="144" height="42" rx="7" class="fill-blue-50 dark:fill-blue-950/35 stroke-blue-500" />
+              <text x="388" y="72" text-anchor="middle" class="text-[9.5px] font-semibold fill-blue-900 dark:fill-blue-200">Embedding Model</text>
+              <text x="388" y="88" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">768-dim Dense Vector</text>
+
+              <line x1="460" y1="75" x2="494" y2="75" class="stroke-blue-500" stroke-width="2" />
+
+              <rect x="496" y="54" width="224" height="42" rx="7" class="fill-violet-50 dark:fill-violet-950/35 stroke-violet-500" />
+              <text x="608" y="72" text-anchor="middle" class="text-[9.5px] font-semibold fill-violet-900 dark:fill-violet-200">Postgres pgvector (HNSW) + BM25</text>
+              <text x="608" y="88" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">Semantic + Exact Keyword Index</text>
+
+              <rect x="20" y="126" width="128" height="86" rx="9" class="fill-white dark:fill-slate-900 stroke-slate-400" />
+              <text x="84" y="152" text-anchor="middle" class="text-[10px] font-semibold fill-slate-900 dark:fill-slate-100">User Query</text>
+              <text x="84" y="170" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-600 dark:fill-slate-400">Input Guardrail</text>
+              <text x="84" y="188" text-anchor="middle" class="text-[8.5px] font-tech fill-blue-700 dark:fill-blue-400">Embed + Tokenize</text>
+
+              <rect x="174" y="126" width="152" height="86" rx="9" class="fill-emerald-50 dark:fill-emerald-950/35 stroke-emerald-500" />
+              <text x="250" y="150" text-anchor="middle" class="text-[10px] font-semibold fill-emerald-900 dark:fill-emerald-200">Hybrid Retrieval</text>
+              <text x="250" y="170" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Vector + BM25 (RRF)</text>
+              <text x="250" y="188" text-anchor="middle" class="text-[8.5px] font-tech fill-emerald-700 dark:fill-emerald-400">Top-20 Candidates</text>
+
+              <rect x="352" y="126" width="136" height="86" rx="9" class="fill-amber-50 dark:fill-amber-950/35 stroke-amber-500" />
+              <text x="420" y="150" text-anchor="middle" class="text-[10px] font-semibold fill-amber-900 dark:fill-amber-200">Cross-Encoder</text>
+              <text x="420" y="170" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Rerank → Top-5</text>
+              <text x="420" y="188" text-anchor="middle" class="text-[8.5px] font-tech fill-amber-800 dark:fill-amber-300">High Precision</text>
+
+              <rect x="514" y="126" width="226" height="86" rx="9" class="fill-blue-50 dark:fill-blue-950/35 stroke-blue-500" />
+              <text x="627" y="148" text-anchor="middle" class="text-[10px] font-semibold fill-blue-900 dark:fill-blue-200">LLM + SSE Streaming</text>
+              <text x="627" y="168" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">XML-Delimited Grounded Context</text>
+              <text x="627" y="188" text-anchor="middle" class="text-[8.5px] font-tech fill-blue-700 dark:fill-blue-400">Cited Reply · Triad Eval Checked</text>
+
+              <line x1="148" y1="169" x2="172" y2="169" class="stroke-slate-500" stroke-width="2" />
+              <line x1="326" y1="169" x2="350" y2="169" class="stroke-emerald-600" stroke-width="2" />
+              <line x1="488" y1="169" x2="512" y2="169" class="stroke-amber-600" stroke-width="2" />
+              <line x1="608" y1="96" x2="250" y2="124" class="stroke-violet-500" stroke-width="1.6" stroke-dasharray="4 3" />
+
+              <text x="380" y="244" text-anchor="middle" class="text-[10px] font-tech fill-slate-600 dark:fill-slate-400">RAG Triad Evals: Context Relevance · Groundedness (No Hallucination) · Answer Relevance</text>
+            }
+
+            @case ('cidr-subnet-troubleshoot') {
+              <text x="380" y="24" text-anchor="middle" class="text-[12px] font-semibold fill-slate-900 dark:fill-slate-100">IPv4 CIDR Subnet Anatomy &amp; Bottom-Up L1 → L7 Triage Ladder</text>
+              <rect x="20" y="46" width="326" height="172" rx="10" class="fill-slate-50 dark:fill-slate-800/70 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="183" y="68" text-anchor="middle" class="text-[10.5px] font-semibold fill-slate-900 dark:fill-slate-100">CIDR Split: 192.168.10.0 / 26</text>
+
+              <rect x="36" y="80" width="212" height="32" rx="6" class="fill-blue-50 dark:fill-blue-950/40 stroke-blue-500" />
+              <text x="142" y="100" text-anchor="middle" class="text-[9.2px] font-tech font-semibold fill-blue-900 dark:fill-blue-200">26 Network Bits (Fixed Prefix)</text>
+
+              <rect x="252" y="80" width="78" height="32" rx="6" class="fill-emerald-50 dark:fill-emerald-950/40 stroke-emerald-500" />
+              <text x="291" y="100" text-anchor="middle" class="text-[9.2px] font-tech font-semibold fill-emerald-900 dark:fill-emerald-200">6 Host Bits</text>
+
+              <text x="36" y="136" class="text-[9.2px] font-tech fill-slate-700 dark:fill-slate-300">Mask: 255.255.255.192 (Block = 64)</text>
+              <text x="36" y="156" class="text-[9.2px] font-tech fill-slate-700 dark:fill-slate-300">Usable Hosts: 2⁶ − 2 = 62 (.1 to .62)</text>
+              <text x="36" y="176" class="text-[9.2px] font-tech fill-amber-700 dark:fill-amber-400">Reserved: .0 (Network) &amp; .63 (Broadcast)</text>
+              <text x="36" y="198" class="text-[8.8px] font-tech fill-slate-500 dark:fill-slate-400">/24=254 · /25=126 · /26=62 · /28=14 · /30=2</text>
+
+              <rect x="368" y="46" width="372" height="172" rx="10" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="554" y="68" text-anchor="middle" class="text-[10.5px] font-semibold fill-slate-900 dark:fill-slate-100">6-Step CLI Isolation Ladder (L1 → L7)</text>
+
+              <rect x="384" y="80" width="164" height="36" rx="6" class="fill-slate-50 dark:fill-slate-800/80 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="466" y="96" text-anchor="middle" class="text-[9px] font-semibold fill-slate-900 dark:fill-slate-100">1. L2/L3 NIC &amp; IP</text>
+              <text x="466" y="110" text-anchor="middle" class="text-[8.4px] font-tech fill-blue-700 dark:fill-blue-400">ip addr · Not 169.254.x</text>
+
+              <rect x="560" y="80" width="164" height="36" rx="6" class="fill-slate-50 dark:fill-slate-800/80 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="642" y="96" text-anchor="middle" class="text-[9px] font-semibold fill-slate-900 dark:fill-slate-100">2. Local Gateway</text>
+              <text x="642" y="110" text-anchor="middle" class="text-[8.4px] font-tech fill-blue-700 dark:fill-blue-400">ping gateway · arp -a</text>
+
+              <rect x="384" y="124" width="164" height="36" rx="6" class="fill-emerald-50 dark:fill-emerald-950/35 stroke-emerald-400" />
+              <text x="466" y="140" text-anchor="middle" class="text-[9px] font-semibold fill-emerald-900 dark:fill-emerald-200">3. WAN &amp; Path</text>
+              <text x="466" y="154" text-anchor="middle" class="text-[8.4px] font-tech fill-slate-700 dark:fill-slate-300">ping 8.8.8.8 · traceroute</text>
+
+              <rect x="560" y="124" width="164" height="36" rx="6" class="fill-amber-50 dark:fill-amber-950/35 stroke-amber-400" />
+              <text x="642" y="140" text-anchor="middle" class="text-[9px] font-semibold fill-amber-900 dark:fill-amber-200">4. DNS Resolution</text>
+              <text x="642" y="154" text-anchor="middle" class="text-[8.4px] font-tech fill-slate-700 dark:fill-slate-300">nslookup / dig A record</text>
+
+              <rect x="384" y="168" width="164" height="36" rx="6" class="fill-violet-50 dark:fill-violet-950/35 stroke-violet-400" />
+              <text x="466" y="184" text-anchor="middle" class="text-[9px] font-semibold fill-violet-900 dark:fill-violet-200">5. L4 Port Socket</text>
+              <text x="466" y="198" text-anchor="middle" class="text-[8.4px] font-tech fill-slate-700 dark:fill-slate-300">ss -tulpn · nc -zv 443</text>
+
+              <rect x="560" y="168" width="164" height="36" rx="6" class="fill-blue-50 dark:fill-blue-950/35 stroke-blue-500" />
+              <text x="642" y="184" text-anchor="middle" class="text-[9px] font-semibold fill-blue-900 dark:fill-blue-200">6. L7 TLS &amp; HTTP</text>
+              <text x="642" y="198" text-anchor="middle" class="text-[8.4px] font-tech fill-slate-700 dark:fill-slate-300">curl -Iv https://api</text>
+
+              <text x="380" y="244" text-anchor="middle" class="text-[10px] font-tech fill-slate-600 dark:fill-slate-400">Ping 8.8.8.8 works + ping google.com fails = DNS fault (L7), NOT a broken NIC or ISP link</text>
+            }
+
+            @case ('hr-star-framework') {
+              <text x="380" y="24" text-anchor="middle" class="text-[12px] font-semibold fill-slate-900 dark:fill-slate-100">STAR-L Time Budget for Crisp 90-Second Behavioral Answers</text>
+              <rect x="20" y="54" width="106" height="148" rx="9" class="fill-slate-50 dark:fill-slate-800/80 stroke-slate-400" />
+              <text x="73" y="80" text-anchor="middle" class="text-[12px] font-bold fill-slate-900 dark:fill-slate-100">S</text>
+              <text x="73" y="98" text-anchor="middle" class="text-[9.5px] font-semibold fill-slate-800 dark:fill-slate-200">Situation</text>
+              <text x="73" y="118" text-anchor="middle" class="text-[9.5px] font-tech font-semibold fill-blue-700 dark:fill-blue-400">15% (~12s)</text>
+              <text x="73" y="144" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">Project context</text>
+              <text x="73" y="160" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">&amp; constraint</text>
+              <text x="73" y="182" text-anchor="middle" class="text-[8.2px] font-tech fill-slate-500 dark:fill-slate-400">1–2 sentences</text>
+
+              <rect x="138" y="54" width="106" height="148" rx="9" class="fill-amber-50 dark:fill-amber-950/35 stroke-amber-400" />
+              <text x="191" y="80" text-anchor="middle" class="text-[12px] font-bold fill-amber-900 dark:fill-amber-200">T</text>
+              <text x="191" y="98" text-anchor="middle" class="text-[9.5px] font-semibold fill-amber-900 dark:fill-amber-200">Task</text>
+              <text x="191" y="118" text-anchor="middle" class="text-[9.5px] font-tech font-semibold fill-amber-800 dark:fill-amber-300">10% (~10s)</text>
+              <text x="191" y="144" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">Your specific</text>
+              <text x="191" y="160" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">responsibility</text>
+              <text x="191" y="182" text-anchor="middle" class="text-[8.2px] font-tech fill-slate-500 dark:fill-slate-400">Clear goal</text>
+
+              <rect x="256" y="54" width="240" height="148" rx="9" class="fill-blue-50 dark:fill-blue-950/40 stroke-blue-500" stroke-width="1.8" />
+              <text x="376" y="80" text-anchor="middle" class="text-[12px] font-bold fill-blue-900 dark:fill-blue-200">A — Action (Core Signal)</text>
+              <text x="376" y="100" text-anchor="middle" class="text-[10px] font-tech font-semibold fill-blue-700 dark:fill-blue-400">55% (~48 seconds)</text>
+              <text x="376" y="126" text-anchor="middle" class="text-[9px] font-tech fill-slate-800 dark:fill-slate-200">Use "I" — exact decisions, debugging</text>
+              <text x="376" y="146" text-anchor="middle" class="text-[9px] font-tech fill-slate-800 dark:fill-slate-200">steps, trade-offs &amp; tools used</text>
+              <text x="376" y="168" text-anchor="middle" class="text-[8.8px] font-tech fill-blue-800 dark:fill-blue-300">e.g. Lighthouse audit, JSON-LD, WebP</text>
+              <text x="376" y="188" text-anchor="middle" class="text-[8.4px] font-tech fill-slate-500 dark:fill-slate-400">Avoid vague "we fixed it"</text>
+
+              <rect x="508" y="54" width="124" height="148" rx="9" class="fill-emerald-50 dark:fill-emerald-950/35 stroke-emerald-500" />
+              <text x="570" y="80" text-anchor="middle" class="text-[12px] font-bold fill-emerald-900 dark:fill-emerald-200">R</text>
+              <text x="570" y="98" text-anchor="middle" class="text-[9.5px] font-semibold fill-emerald-900 dark:fill-emerald-200">Result</text>
+              <text x="570" y="118" text-anchor="middle" class="text-[9.5px] font-tech font-semibold fill-emerald-700 dark:fill-emerald-400">15% (~15s)</text>
+              <text x="570" y="144" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">Measurable</text>
+              <text x="570" y="160" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">before → after</text>
+              <text x="570" y="182" text-anchor="middle" class="text-[8.2px] font-tech fill-emerald-700 dark:fill-emerald-400">SEO 56 → 85</text>
+
+              <rect x="644" y="54" width="96" height="148" rx="9" class="fill-violet-50 dark:fill-violet-950/35 stroke-violet-500" />
+              <text x="692" y="80" text-anchor="middle" class="text-[12px] font-bold fill-violet-900 dark:fill-violet-200">L</text>
+              <text x="692" y="98" text-anchor="middle" class="text-[9.5px] font-semibold fill-violet-900 dark:fill-violet-200">Learning</text>
+              <text x="692" y="118" text-anchor="middle" class="text-[9.5px] font-tech font-semibold fill-violet-700 dark:fill-violet-400">5% (~5s)</text>
+              <text x="692" y="144" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">Preventive</text>
+              <text x="692" y="160" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">engineering</text>
+              <text x="692" y="182" text-anchor="middle" class="text-[8.2px] font-tech fill-slate-500 dark:fill-slate-400">habit gained</text>
+
+              <text x="380" y="242" text-anchor="middle" class="text-[10px] font-tech fill-slate-600 dark:fill-slate-400">30s Pitch Formula: Present Role/CS Strength → 2 Proven Build Metrics → Why This Role Today</text>
+            }
+
+            @case ('hr-project-defense-map') {
+              <text x="380" y="24" text-anchor="middle" class="text-[12px] font-semibold fill-slate-900 dark:fill-slate-100">Your 4-Project Portfolio Defense Matrix (Uraj777 GitHub &amp; Resume)</text>
+
+              <rect x="20" y="48" width="170" height="162" rx="10" class="fill-blue-50 dark:fill-blue-950/35 stroke-blue-500" />
+              <text x="105" y="70" text-anchor="middle" class="text-[10.5px] font-semibold fill-blue-900 dark:fill-blue-200">TerraVault</text>
+              <text x="105" y="88" text-anchor="middle" class="text-[8.6px] font-tech fill-blue-700 dark:fill-blue-400">Flask 3 · Supabase · Docker</text>
+              <text x="105" y="114" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Immutable Revisions</text>
+              <text x="105" y="132" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Flask-Login + CSRF</text>
+              <text x="105" y="150" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Gunicorn + Alembic</text>
+              <text x="105" y="182" text-anchor="middle" class="text-[8.4px] font-tech fill-amber-700 dark:fill-amber-400">Tip: Clean tracked .env</text>
+
+              <rect x="204" y="48" width="170" height="162" rx="10" class="fill-emerald-50 dark:fill-emerald-950/35 stroke-emerald-500" />
+              <text x="289" y="70" text-anchor="middle" class="text-[10.5px] font-semibold fill-emerald-900 dark:fill-emerald-200">myMentor</text>
+              <text x="289" y="88" text-anchor="middle" class="text-[8.6px] font-tech fill-emerald-700 dark:fill-emerald-400">FastAPI · React 19 · TS</text>
+              <text x="289" y="114" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Modular Monolith</text>
+              <text x="289" y="132" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Zustand + React Query</text>
+              <text x="289" y="150" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Pydantic + Loguru</text>
+              <text x="289" y="182" text-anchor="middle" class="text-[8.4px] font-tech fill-emerald-700 dark:fill-emerald-400">V2: Async AI + S3</text>
+
+              <rect x="388" y="48" width="170" height="162" rx="10" class="fill-amber-50 dark:fill-amber-950/35 stroke-amber-500" />
+              <text x="473" y="70" text-anchor="middle" class="text-[10.5px] font-semibold fill-amber-900 dark:fill-amber-200">StoreBook</text>
+              <text x="473" y="88" text-anchor="middle" class="text-[8.6px] font-tech fill-amber-800 dark:fill-amber-300">Java · Spring · MySQL</text>
+              <text x="473" y="114" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">API Gateway + Eureka</text>
+              <text x="473" y="132" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">Stateless JWT Auth</text>
+              <text x="473" y="150" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">25+ Postman APIs</text>
+              <text x="473" y="182" text-anchor="middle" class="text-[8.4px] font-tech fill-amber-800 dark:fill-amber-300">V2: Redis + Outbox</text>
+
+              <rect x="572" y="48" width="168" height="162" rx="10" class="fill-violet-50 dark:fill-violet-950/35 stroke-violet-500" />
+              <text x="656" y="70" text-anchor="middle" class="text-[10.5px] font-semibold fill-violet-900 dark:fill-violet-200">Banking Digest</text>
+              <text x="656" y="88" text-anchor="middle" class="text-[8.6px] font-tech fill-violet-700 dark:fill-violet-400">Contract Production</text>
+              <text x="656" y="114" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">SEO 56 → 85 (+29)</text>
+              <text x="656" y="132" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">99.9% Live Uptime</text>
+              <text x="656" y="150" text-anchor="middle" class="text-[8.8px] font-tech fill-slate-700 dark:fill-slate-300">JSON-LD + WebP</text>
+              <text x="656" y="182" text-anchor="middle" class="text-[8.4px] font-tech fill-violet-700 dark:fill-violet-400">Zero CLS Layout</text>
+
+              <text x="380" y="242" text-anchor="middle" class="text-[10px] font-tech fill-slate-600 dark:fill-slate-400">For every project, prepare: 1. Architecture Flow · 2. Why This Stack · 3. Toughest Bug · 4. Scale-to-100K Plan</text>
+            }
+
+            @case ('hr-ctc-negotiation') {
+              <text x="380" y="24" text-anchor="middle" class="text-[12px] font-semibold fill-slate-900 dark:fill-slate-100">Indian Fresher Offer Breakdown: Headline CTC vs. Monthly In-Hand</text>
+              <rect x="20" y="48" width="440" height="164" rx="10" class="fill-slate-50 dark:fill-slate-800/70 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="240" y="70" text-anchor="middle" class="text-[10.5px] font-semibold fill-slate-900 dark:fill-slate-100">Example 6.0 LPA Offer Anatomy</text>
+
+              <rect x="36" y="84" width="268" height="44" rx="7" class="fill-emerald-50 dark:fill-emerald-950/40 stroke-emerald-500" />
+              <text x="170" y="103" text-anchor="middle" class="text-[9.5px] font-semibold fill-emerald-900 dark:fill-emerald-200">Fixed Gross (~75–85%)</text>
+              <text x="170" y="119" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">Basic + HRA + Special Allowance</text>
+
+              <rect x="312" y="84" width="132" height="44" rx="7" class="fill-amber-50 dark:fill-amber-950/35 stroke-amber-400" />
+              <text x="378" y="103" text-anchor="middle" class="text-[9.5px] font-semibold fill-amber-900 dark:fill-amber-200">Variable (10–15%)</text>
+              <text x="378" y="119" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">Perf / Retention</text>
+
+              <rect x="36" y="138" width="196" height="54" rx="7" class="fill-blue-50 dark:fill-blue-950/35 stroke-blue-400" />
+              <text x="134" y="160" text-anchor="middle" class="text-[9.2px] font-semibold fill-blue-900 dark:fill-blue-200">Statutory Retirals</text>
+              <text x="134" y="178" text-anchor="middle" class="text-[8.4px] font-tech fill-slate-700 dark:fill-slate-300">Employer PF + Gratuity</text>
+
+              <rect x="242" y="138" width="202" height="54" rx="7" class="fill-rose-50 dark:fill-rose-950/35 stroke-rose-400" />
+              <text x="343" y="160" text-anchor="middle" class="text-[9.2px] font-semibold fill-rose-900 dark:fill-rose-200">Monthly Deductions</text>
+              <text x="343" y="178" text-anchor="middle" class="text-[8.4px] font-tech fill-slate-700 dark:fill-slate-300">Employee PF + Prof Tax + TDS</text>
+
+              <rect x="480" y="48" width="260" height="164" rx="10" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="610" y="70" text-anchor="middle" class="text-[10.5px] font-semibold fill-slate-900 dark:fill-slate-100">Offer Verification Checklist</text>
+
+              <text x="498" y="96" class="text-[9px] font-tech fill-emerald-700 dark:fill-emerald-400">1. Fixed Base vs. Variable %</text>
+              <text x="498" y="118" class="text-[9px] font-tech fill-slate-700 dark:fill-slate-300">2. Notice Period (30 vs. 90 days)</text>
+              <text x="498" y="140" class="text-[9px] font-tech fill-slate-700 dark:fill-slate-300">3. Service Bond / Clawback Clause</text>
+              <text x="498" y="162" class="text-[9px] font-tech fill-slate-700 dark:fill-slate-300">4. Tech Stack &amp; Probation Period</text>
+              <text x="498" y="184" class="text-[9px] font-tech fill-blue-700 dark:fill-blue-400">5. Location / Hybrid &amp; Medical</text>
+
+              <text x="380" y="242" text-anchor="middle" class="text-[10px] font-tech fill-slate-600 dark:fill-slate-400">Always compare Fixed Base + Role Learning Velocity, not inflated Joining/ESOP headline CTC</text>
+            }
+
+            @case ('itil-priority-lifecycle') {
+              <text x="380" y="24" text-anchor="middle" class="text-[12px] font-semibold fill-slate-900 dark:fill-slate-100">ITIL v4 Priority Matrix (Impact × Urgency) &amp; Ticket Lifecycle</text>
+              <rect x="20" y="48" width="256" height="164" rx="10" class="fill-slate-50 dark:fill-slate-800/70 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="148" y="68" text-anchor="middle" class="text-[10px] font-semibold fill-slate-900 dark:fill-slate-100">Impact × Urgency Matrix</text>
+
+              <text x="128" y="88" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">Urg: High</text>
+              <text x="184" y="88" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">Med</text>
+              <text x="236" y="88" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">Low</text>
+
+              <text x="64" y="114" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">Imp: High</text>
+              <rect x="104" y="96" width="48" height="28" rx="4" class="fill-rose-100 dark:fill-rose-950/60 stroke-rose-500" />
+              <text x="128" y="114" text-anchor="middle" class="text-[9.5px] font-tech font-bold fill-rose-900 dark:fill-rose-200">P1</text>
+              <rect x="158" y="96" width="48" height="28" rx="4" class="fill-amber-100 dark:fill-amber-950/60 stroke-amber-500" />
+              <text x="182" y="114" text-anchor="middle" class="text-[9.5px] font-tech font-bold fill-amber-900 dark:fill-amber-200">P2</text>
+              <rect x="212" y="96" width="48" height="28" rx="4" class="fill-blue-50 dark:fill-blue-950/40 stroke-blue-400" />
+              <text x="236" y="114" text-anchor="middle" class="text-[9.5px] font-tech font-semibold fill-blue-900 dark:fill-blue-200">P3</text>
+
+              <text x="64" y="148" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">Imp: Med</text>
+              <rect x="104" y="130" width="48" height="28" rx="4" class="fill-amber-100 dark:fill-amber-950/60 stroke-amber-500" />
+              <text x="128" y="148" text-anchor="middle" class="text-[9.5px] font-tech font-bold fill-amber-900 dark:fill-amber-200">P2</text>
+              <rect x="158" y="130" width="48" height="28" rx="4" class="fill-blue-50 dark:fill-blue-950/40 stroke-blue-400" />
+              <text x="182" y="148" text-anchor="middle" class="text-[9.5px] font-tech font-semibold fill-blue-900 dark:fill-blue-200">P3</text>
+              <rect x="212" y="130" width="48" height="28" rx="4" class="fill-slate-100 dark:fill-slate-800 stroke-slate-400" />
+              <text x="236" y="148" text-anchor="middle" class="text-[9.5px] font-tech fill-slate-700 dark:fill-slate-300">P4</text>
+
+              <text x="64" y="182" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">Imp: Low</text>
+              <rect x="104" y="164" width="48" height="28" rx="4" class="fill-blue-50 dark:fill-blue-950/40 stroke-blue-400" />
+              <text x="128" y="182" text-anchor="middle" class="text-[9.5px] font-tech font-semibold fill-blue-900 dark:fill-blue-200">P3</text>
+              <rect x="158" y="164" width="48" height="28" rx="4" class="fill-slate-100 dark:fill-slate-800 stroke-slate-400" />
+              <text x="182" y="182" text-anchor="middle" class="text-[9.5px] font-tech fill-slate-700 dark:fill-slate-300">P4</text>
+              <rect x="212" y="164" width="48" height="28" rx="4" class="fill-slate-100 dark:fill-slate-800 stroke-slate-400" />
+              <text x="236" y="182" text-anchor="middle" class="text-[9.5px] font-tech fill-slate-700 dark:fill-slate-300">P4</text>
+
+              <rect x="298" y="48" width="442" height="164" rx="10" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="519" y="70" text-anchor="middle" class="text-[10.5px] font-semibold fill-slate-900 dark:fill-slate-100">ITIL v4 Value Flow: Restore Fast → Fix Root Cause Safely</text>
+
+              <rect x="314" y="88" width="122" height="62" rx="8" class="fill-rose-50 dark:fill-rose-950/35 stroke-rose-500" />
+              <text x="375" y="110" text-anchor="middle" class="text-[9.5px] font-semibold fill-rose-900 dark:fill-rose-200">Incident (INC)</text>
+              <text x="375" y="128" text-anchor="middle" class="text-[8.4px] font-tech fill-slate-700 dark:fill-slate-300">Restore service</text>
+              <text x="375" y="142" text-anchor="middle" class="text-[8.2px] font-tech fill-rose-700 dark:fill-rose-400">within SLA</text>
+
+              <line x1="436" y1="119" x2="456" y2="119" class="stroke-slate-500" stroke-width="2" />
+
+              <rect x="458" y="88" width="124" height="62" rx="8" class="fill-amber-50 dark:fill-amber-950/35 stroke-amber-500" />
+              <text x="520" y="110" text-anchor="middle" class="text-[9.5px] font-semibold fill-amber-900 dark:fill-amber-200">Problem (PRB)</text>
+              <text x="520" y="128" text-anchor="middle" class="text-[8.4px] font-tech fill-slate-700 dark:fill-slate-300">Find root cause</text>
+              <text x="520" y="142" text-anchor="middle" class="text-[8.2px] font-tech fill-amber-800 dark:fill-amber-300">+ KEDB Workaround</text>
+
+              <line x1="582" y1="119" x2="602" y2="119" class="stroke-slate-500" stroke-width="2" />
+
+              <rect x="604" y="88" width="122" height="62" rx="8" class="fill-emerald-50 dark:fill-emerald-950/35 stroke-emerald-500" />
+              <text x="665" y="110" text-anchor="middle" class="text-[9.5px] font-semibold fill-emerald-900 dark:fill-emerald-200">Change (CHG)</text>
+              <text x="665" y="128" text-anchor="middle" class="text-[8.4px] font-tech fill-slate-700 dark:fill-slate-300">CAB / ECAB</text>
+              <text x="665" y="142" text-anchor="middle" class="text-[8.2px] font-tech fill-emerald-700 dark:fill-emerald-400">Permanent Fix</text>
+
+              <rect x="314" y="164" width="412" height="34" rx="6" class="fill-blue-50 dark:fill-blue-950/30 stroke-blue-400" />
+              <text x="520" y="185" text-anchor="middle" class="text-[8.8px] font-tech fill-blue-900 dark:fill-blue-200">Separate Track: Service Request (REQ/RITM) = Planned access / software (not broken!)</text>
+
+              <text x="380" y="242" text-anchor="middle" class="text-[10px] font-tech fill-slate-600 dark:fill-slate-400">SLA = Customer promise · OLA = Internal team target · UC = External vendor contract</text>
+            }
+
+            @case ('servicenow-cmdb-tables') {
+              <text x="380" y="24" text-anchor="middle" class="text-[12px] font-semibold fill-slate-900 dark:fill-slate-100">ServiceNow Table Inheritance (task) &amp; CMDB Impact Mapping</text>
+              <rect x="20" y="46" width="356" height="172" rx="10" class="fill-slate-50 dark:fill-slate-800/70 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="198" y="66" text-anchor="middle" class="text-[10px] font-semibold fill-slate-900 dark:fill-slate-100">Base Table Inheritance</text>
+
+              <rect x="116" y="76" width="164" height="32" rx="7" class="fill-blue-50 dark:fill-blue-950/40 stroke-blue-500" />
+              <text x="198" y="96" text-anchor="middle" class="text-[9.5px] font-tech font-semibold fill-blue-900 dark:fill-blue-200">task (Parent Table)</text>
+
+              <line x1="198" y1="108" x2="198" y2="124" class="stroke-slate-500" stroke-width="1.8" />
+              <line x1="78" y1="124" x2="318" y2="124" class="stroke-slate-500" stroke-width="1.8" />
+              <line x1="78" y1="124" x2="78" y2="138" class="stroke-slate-500" stroke-width="1.8" />
+              <line x1="198" y1="124" x2="198" y2="138" class="stroke-slate-500" stroke-width="1.8" />
+              <line x1="318" y1="124" x2="318" y2="138" class="stroke-slate-500" stroke-width="1.8" />
+
+              <rect x="32" y="138" width="94" height="64" rx="7" class="fill-rose-50 dark:fill-rose-950/35 stroke-rose-400" />
+              <text x="79" y="158" text-anchor="middle" class="text-[9px] font-tech font-semibold fill-rose-900 dark:fill-rose-200">incident</text>
+              <text x="79" y="176" text-anchor="middle" class="text-[8.2px] font-tech fill-slate-600 dark:fill-slate-400">INC001024</text>
+              <text x="79" y="192" text-anchor="middle" class="text-[8px] font-tech fill-slate-500 dark:fill-slate-400">Outage / Break</text>
+
+              <rect x="150" y="138" width="96" height="64" rx="7" class="fill-amber-50 dark:fill-amber-950/35 stroke-amber-400" />
+              <text x="198" y="158" text-anchor="middle" class="text-[9px] font-tech font-semibold fill-amber-900 dark:fill-amber-200">problem</text>
+              <text x="198" y="176" text-anchor="middle" class="text-[8.2px] font-tech fill-slate-600 dark:fill-slate-400">PRB00412</text>
+              <text x="198" y="192" text-anchor="middle" class="text-[8px] font-tech fill-slate-500 dark:fill-slate-400">Root Cause</text>
+
+              <rect x="270" y="138" width="94" height="64" rx="7" class="fill-emerald-50 dark:fill-emerald-950/35 stroke-emerald-400" />
+              <text x="317" y="158" text-anchor="middle" class="text-[9px] font-tech font-semibold fill-emerald-900 dark:fill-emerald-200">sc_req_item</text>
+              <text x="317" y="176" text-anchor="middle" class="text-[8.2px] font-tech fill-slate-600 dark:fill-slate-400">REQ→RITM→TASK</text>
+              <text x="317" y="192" text-anchor="middle" class="text-[8px] font-tech fill-slate-500 dark:fill-slate-400">Catalog Order</text>
+
+              <rect x="394" y="46" width="346" height="172" rx="10" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="567" y="66" text-anchor="middle" class="text-[10px] font-semibold fill-slate-900 dark:fill-slate-100">CMDB CI Dependency Graph &amp; Rules</text>
+
+              <rect x="412" y="80" width="92" height="52" rx="7" class="fill-violet-50 dark:fill-violet-950/35 stroke-violet-500" />
+              <text x="458" y="102" text-anchor="middle" class="text-[9px] font-semibold fill-violet-900 dark:fill-violet-200">Payroll App</text>
+              <text x="458" y="120" text-anchor="middle" class="text-[8px] font-tech fill-slate-600 dark:fill-slate-400">cmdb_ci_appl</text>
+
+              <line x1="504" y1="106" x2="526" y2="106" class="stroke-violet-500" stroke-width="1.8" />
+
+              <rect x="528" y="80" width="92" height="52" rx="7" class="fill-blue-50 dark:fill-blue-950/35 stroke-blue-500" />
+              <text x="574" y="102" text-anchor="middle" class="text-[9px] font-semibold fill-blue-900 dark:fill-blue-200">DB Cluster</text>
+              <text x="574" y="120" text-anchor="middle" class="text-[8px] font-tech fill-slate-600 dark:fill-slate-400">Depends on</text>
+
+              <line x1="620" y1="106" x2="642" y2="106" class="stroke-blue-500" stroke-width="1.8" />
+
+              <rect x="644" y="80" width="82" height="52" rx="7" class="fill-slate-100 dark:fill-slate-800 stroke-slate-400" />
+              <text x="685" y="102" text-anchor="middle" class="text-[9px] font-semibold fill-slate-900 dark:fill-slate-100">VM Host</text>
+              <text x="685" y="120" text-anchor="middle" class="text-[8px] font-tech fill-slate-600 dark:fill-slate-400">Hosted on</text>
+
+              <rect x="412" y="148" width="314" height="54" rx="7" class="fill-slate-50 dark:fill-slate-800/80 stroke-slate-300 dark:stroke-slate-700" />
+              <text x="569" y="168" text-anchor="middle" class="text-[9px] font-semibold fill-slate-900 dark:fill-slate-100">Automation Stack</text>
+              <text x="569" y="188" text-anchor="middle" class="text-[8.4px] font-tech fill-slate-700 dark:fill-slate-300">UI Policy (Browser) · Business Rule (Server) · ACL · Flow Designer</text>
+
+              <text x="380" y="242" text-anchor="middle" class="text-[10px] font-tech fill-slate-600 dark:fill-slate-400">Work Notes = Internal IT Only (Yellow) · Additional Comments = Emailed to Caller (Customer-Facing)</text>
+            }
+
+            @case ('itsm-triage-escalation') {
+              <text x="380" y="24" text-anchor="middle" class="text-[12px] font-semibold fill-slate-900 dark:fill-slate-100">Service Desk L0 → L3 Support Tiering &amp; Clean Escalation Handoff</text>
+
+              <rect x="20" y="54" width="144" height="148" rx="9" class="fill-slate-50 dark:fill-slate-800/70 stroke-slate-400" />
+              <text x="92" y="78" text-anchor="middle" class="text-[10.5px] font-semibold fill-slate-900 dark:fill-slate-100">L0 Self-Service</text>
+              <text x="92" y="100" text-anchor="middle" class="text-[8.6px] font-tech fill-blue-700 dark:fill-blue-400">Portal &amp; KB Articles</text>
+              <text x="92" y="124" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">SSPR Password Reset</text>
+              <text x="92" y="142" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-600 dark:fill-slate-400">Catalog Requests</text>
+              <text x="92" y="176" text-anchor="middle" class="text-[8.4px] font-tech fill-emerald-700 dark:fill-emerald-400">Shift-Left Deflection</text>
+
+              <line x1="164" y1="128" x2="188" y2="128" class="stroke-slate-500" stroke-width="2" />
+
+              <rect x="190" y="54" width="176" height="148" rx="9" class="fill-blue-50 dark:fill-blue-950/35 stroke-blue-500" />
+              <text x="278" y="78" text-anchor="middle" class="text-[10.5px] font-semibold fill-blue-900 dark:fill-blue-200">L1 Service Desk</text>
+              <text x="278" y="100" text-anchor="middle" class="text-[8.6px] font-tech fill-blue-700 dark:fill-blue-400">Target FCR: 70–80%</text>
+              <text x="278" y="124" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">AD Unlock · M365 · VPN</text>
+              <text x="278" y="142" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">DNS Flush · Browser/Wi-Fi</text>
+              <text x="278" y="160" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">Verify Scope + Impact</text>
+              <text x="278" y="182" text-anchor="middle" class="text-[8.4px] font-tech fill-amber-700 dark:fill-amber-400">Clean Work Notes Handoff</text>
+
+              <line x1="366" y1="128" x2="390" y2="128" class="stroke-blue-600" stroke-width="2" />
+
+              <rect x="392" y="54" width="166" height="148" rx="9" class="fill-amber-50 dark:fill-amber-950/35 stroke-amber-500" />
+              <text x="475" y="78" text-anchor="middle" class="text-[10.5px] font-semibold fill-amber-900 dark:fill-amber-200">L2 Specialists</text>
+              <text x="475" y="100" text-anchor="middle" class="text-[8.6px] font-tech fill-amber-800 dark:fill-amber-300">Admin &amp; Server Ops</text>
+              <text x="475" y="124" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">GPO · Exchange · Firewall</text>
+              <text x="475" y="142" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">Event Viewer · DB Locks</text>
+              <text x="475" y="160" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">Deep Log Diagnostics</text>
+              <text x="475" y="182" text-anchor="middle" class="text-[8.4px] font-tech fill-slate-500 dark:fill-slate-400">Zero Ticket Ping-Pong</text>
+
+              <line x1="558" y1="128" x2="582" y2="128" class="stroke-amber-600" stroke-width="2" />
+
+              <rect x="584" y="54" width="156" height="148" rx="9" class="fill-violet-50 dark:fill-violet-950/35 stroke-violet-500" />
+              <text x="662" y="78" text-anchor="middle" class="text-[10.5px] font-semibold fill-violet-900 dark:fill-violet-200">L3 Engineering</text>
+              <text x="662" y="100" text-anchor="middle" class="text-[8.6px] font-tech fill-violet-700 dark:fill-violet-400">App Devs / Vendors</text>
+              <text x="662" y="124" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">Code Patches &amp; Hotfixes</text>
+              <text x="662" y="142" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">Cloud / Architecture</text>
+              <text x="662" y="160" text-anchor="middle" class="text-[8.5px] font-tech fill-slate-700 dark:fill-slate-300">Root-Cause PRB Closure</text>
+              <text x="662" y="182" text-anchor="middle" class="text-[8.4px] font-tech fill-violet-700 dark:fill-violet-400">Publishes KB to L1</text>
+
+              <text x="380" y="242" text-anchor="middle" class="text-[10px] font-tech fill-slate-600 dark:fill-slate-400">Functional Escalation = Higher Tech Skill (L1→L2) · Hierarchical Escalation = Management / P1 SLA Risk</text>
+            }
           }
         </svg>
       </div>

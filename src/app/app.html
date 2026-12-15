@@ -12,7 +12,7 @@
         StackAtlas
       </a>
 
-      <!-- Zone 2: 4 clean single-line text nav links -->
+      <!-- Zone 2: 5 clean single-line text nav links -->
       <nav
         class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300"
         aria-label="Primary navigation"
@@ -30,7 +30,14 @@
           routerLinkActive="text-slate-950 dark:text-white underline underline-offset-8 decoration-2 decoration-blue-700 dark:decoration-blue-400"
           class="hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
         >
-          Track Planner
+          Planner
+        </a>
+        <a
+          routerLink="/practice"
+          routerLinkActive="text-slate-950 dark:text-white underline underline-offset-8 decoration-2 decoration-blue-700 dark:decoration-blue-400"
+          class="hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+        >
+          Practice
         </a>
         <a
           routerLink="/sql-lab"
@@ -40,18 +47,11 @@
           SQL Lab
         </a>
         <a
-          routerLink="/drill"
+          routerLink="/mocks"
           routerLinkActive="text-slate-950 dark:text-white underline underline-offset-8 decoration-2 decoration-blue-700 dark:decoration-blue-400"
           class="hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
         >
-          Interview Drill
-        </a>
-        <a
-          routerLink="/bookmarks"
-          routerLinkActive="text-slate-950 dark:text-white underline underline-offset-8 decoration-2 decoration-blue-700 dark:decoration-blue-400"
-          class="hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
-        >
-          Bookmarks@if (state.bookmarkCount() > 0) { ({{ state.bookmarkCount() }}) }
+          Mocks &amp; HR
         </a>
       </nav>
 
@@ -95,7 +95,14 @@
           (click)="mobileMenuOpen.set(false)"
           class="block py-2 text-sm font-medium text-slate-800 dark:text-slate-100"
         >
-          Track Planner
+          Planner
+        </a>
+        <a
+          routerLink="/practice"
+          (click)="mobileMenuOpen.set(false)"
+          class="block py-2 text-sm font-medium text-slate-800 dark:text-slate-100"
+        >
+          Practice (Must-75 DSA &amp; Python)
         </a>
         <a
           routerLink="/sql-lab"
@@ -105,11 +112,18 @@
           SQL Lab
         </a>
         <a
+          routerLink="/mocks"
+          (click)="mobileMenuOpen.set(false)"
+          class="block py-2 text-sm font-medium text-slate-800 dark:text-slate-100"
+        >
+          Mocks &amp; Resume Studio
+        </a>
+        <a
           routerLink="/drill"
           (click)="mobileMenuOpen.set(false)"
           class="block py-2 text-sm font-medium text-slate-800 dark:text-slate-100"
         >
-          Interview Drill
+          Question Drill
         </a>
         <a
           routerLink="/bookmarks"
@@ -138,13 +152,15 @@
   <!-- Quiet Editorial Footer -->
   <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8">
     <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-      <p>StackAtlas · Visual CS Domain Handbooks for 2–4 Hour Interview Preparation</p>
-      <div class="flex items-center gap-5">
+      <p>StackAtlas · Complete CSE Placement Operating System</p>
+      <div class="flex flex-wrap items-center gap-5">
         <a routerLink="/" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Library</a>
-        <a routerLink="/paths" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Track Planner</a>
+        <a routerLink="/paths" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Planner</a>
+        <a routerLink="/practice" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Practice</a>
         <a routerLink="/sql-lab" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">SQL Lab</a>
-        <a routerLink="/drill" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Interview Drill</a>
-        <a routerLink="/bookmarks" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Bookmarks</a>
+        <a routerLink="/mocks" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Mocks &amp; HR</a>
+        <a routerLink="/drill" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Question Drill</a>
+        <a routerLink="/bookmarks" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Bookmarks@if (state.bookmarkCount() > 0) { ({{ state.bookmarkCount() }}) }</a>
       </div>
     </div>
   </footer>

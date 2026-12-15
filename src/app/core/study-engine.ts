@@ -928,6 +928,186 @@ export function evaluateDiagramSimulation(
       };
     }
 
+    case 'cloud-docker-layers': {
+      const rebuilds = sliderValue;
+      const imageMb = isAlt ? 112 : 890;
+      const buildSec = isAlt ? Math.round(6 + rebuilds * 0.9) : Math.round(52 + rebuilds * 4.5);
+      const bloated = !isAlt && rebuilds >= 8;
+      return {
+        status: bloated ? 'critical' : !isAlt ? 'elevated' : 'nominal',
+        statusLabel: isAlt ? 'Multi-Stage + Layer Hit' : bloated ? 'Cache Bust + 890MB Bloat' : 'Slow Uncached Build',
+        metrics: [
+          { label: 'Final image', value: `${imageMb} MB` },
+          { label: 'CI build time', value: `${buildSec}s` },
+          { label: 'Container user', value: isAlt ? 'Non-root UID' : 'root (UID 0)' },
+        ],
+        liveInsight: isAlt
+          ? 'Copying requirements.txt/pom.xml before app source preserves dependency cache layers; multi-stage builds drop compilers and run as non-root.'
+          : 'Running COPY . . before installing dependencies busts Docker layer cache on every single code edit and ships build tools + root privileges to prod.',
+      };
+    }
+
+    case 'sec-soc-siem': {
+      const alertsPerHr = sliderValue;
+      const mttdMin = isAlt ? Math.max(4, Math.round(alertsPerHr * 0.08)) : Math.round(45 + alertsPerHr * 0.85);
+      const fatigued = !isAlt && alertsPerHr >= 60;
+      return {
+        status: fatigued ? 'critical' : !isAlt ? 'elevated' : 'nominal',
+        statusLabel: isAlt ? 'SIEM Correlated + NIST IR' : fatigued ? 'Alert Fatigue Breach' : 'Manual Log Triage',
+        metrics: [
+          { label: 'Raw alerts/hr', value: `${alertsPerHr}` },
+          { label: 'MTTD (Triage)', value: `${mttdMin} min` },
+          { label: 'Containment', value: isAlt ? 'Isolate + Revoke Keys' : 'Ad-hoc Reboot' },
+        ],
+        liveInsight: isAlt
+          ? 'SIEM correlation rules collapse noisy failed logins into high-fidelity True Positives, then NIST IR isolates hosts and preserves volatile RAM before eradication.'
+          : 'Manually sifting raw logs creates alert fatigue—and rebooting a compromised server wipes in-memory forensic evidence without closing the attacker entry point.',
+      };
+    }
+
+    case 'ai-rag-pipeline': {
+      const chunks = sliderValue;
+      const hallucinationPct = isAlt ? Math.max(3, Math.round(9 - Math.min(6, chunks * 0.05))) : Math.min(44, Math.round(18 + chunks * 0.28));
+      const grounded = isAlt;
+      return {
+        status: !grounded && hallucinationPct >= 28 ? 'critical' : !grounded ? 'elevated' : 'nominal',
+        statusLabel: grounded ? 'Hybrid BM25+Vector + Rerank' : 'Naive Stuffing / Drift',
+        metrics: [
+          { label: 'Indexed chunks', value: `${chunks}k` },
+          { label: 'Hallucination risk', value: `${hallucinationPct}%` },
+          { label: 'Retrieval mode', value: isAlt ? 'HNSW + BM25 + RRF' : 'Single Dense Top-3' },
+        ],
+        liveInsight: isAlt
+          ? 'Combining dense pgvector HNSW embeddings with BM25 keyword search (RRF) plus cross-encoder reranking catches exact acronyms/IDs and grounds myMentor answers.'
+          : 'Naive fixed-size chunking + dense-only retrieval misses exact error codes or schema names and feeds noisy context into the prompt, spiking hallucinations.',
+      };
+    }
+
+    case 'net-cidr-triage': {
+      const hostsNeeded = sliderValue;
+      const prefix = hostsNeeded <= 2 ? 30 : hostsNeeded <= 6 ? 29 : hostsNeeded <= 14 ? 28 : hostsNeeded <= 30 ? 27 : hostsNeeded <= 62 ? 26 : hostsNeeded <= 126 ? 25 : 24;
+      const usable = Math.pow(2, 32 - prefix) - 2;
+      const wasted = isAlt ? usable - hostsNeeded : Math.max(0, 254 - hostsNeeded);
+      const bloated = !isAlt && wasted > 180;
+      return {
+        status: bloated ? 'critical' : !isAlt && wasted > 100 ? 'elevated' : 'nominal',
+        statusLabel: isAlt ? `Right-Sized /${prefix} VLSM` : 'Wasteful Flat /24',
+        metrics: [
+          { label: 'Subnet CIDR', value: isAlt ? `/${prefix} (${usable} usable)` : '/24 (254 usable)' },
+          { label: 'Unused IPs', value: `${wasted}` },
+          { label: 'Triage order', value: isAlt ? 'L1→L7 (ip/ping/dig)' : 'Random guessing' },
+        ],
+        liveInsight: isAlt
+          ? 'VLSM picks the smallest 2^h - 2 subnet fitting your host count (reserving network + broadcast IPs), and L1→L7 CLI checks isolate NIC vs. Gateway vs. DNS in 60 seconds.'
+          : 'Allocating flat /24 subnets everywhere wastes IPv4 space and expands Layer-2 broadcast domains; pair proper CIDR sizing with 802.1Q VLAN segmentation.',
+      };
+    }
+
+    case 'hr-star-pitch': {
+      const followUps = sliderValue;
+      const actionPct = isAlt ? 55 : 20;
+      const vague = !isAlt && followUps >= 4;
+      return {
+        status: vague ? 'critical' : !isAlt ? 'elevated' : 'nominal',
+        statusLabel: isAlt ? 'STAR-L (55% Action)' : vague ? 'Vague / Rambling Risk' : 'Story Too Generic',
+        metrics: [
+          { label: 'Action budget', value: `${actionPct}% ("I" focus)` },
+          { label: 'Depth probes', value: `${followUps} handled` },
+          { label: 'Proof metric', value: isAlt ? 'SEO 56→85 / 25+ APIs' : 'No metrics cited' },
+        ],
+        liveInsight: isAlt
+          ? 'Spending 55% of a 90-second answer on your personal engineering Action + closing with a measurable Result (e.g., Banking Digest SEO 56 → 85) earns instant interviewer trust.'
+          : 'Spending 70% on backstory and saying "we did it" without concrete trade-offs or metrics signals weak ownership under behavioral cross-questioning.',
+      };
+    }
+
+    case 'hr-project-grilling': {
+      const probes = sliderValue;
+      const defenseScore = isAlt ? Math.min(98, 86 + probes * 2) : Math.max(32, 66 - probes * 7);
+      return {
+        status: !isAlt && defenseScore < 50 ? 'critical' : !isAlt ? 'elevated' : 'nominal',
+        statusLabel: isAlt ? 'Full Stack Trade-off Mastery' : 'Surface-Level Recall',
+        metrics: [
+          { label: 'Senior probes', value: `${probes} rounds` },
+          { label: 'Defense clarity', value: `${defenseScore}%` },
+          { label: 'GitHub proof', value: isAlt ? 'TerraVault + myMentor' : 'Buzzwords only' },
+        ],
+        liveInsight: isAlt
+          ? 'Explaining exact choices—TerraVault immutable revisions, myMentor Zustand vs. React Query split, and StoreBook Eureka/JWT—proves you wrote and understand your code.'
+          : 'Reciting tech stacks without explaining WHY you picked Flask vs. FastAPI, how you fixed bugs, or how you would scale to 100K users fails senior technical grilling.',
+      };
+    }
+
+    case 'hr-ctc-breakdown': {
+      const ctcLpa = sliderValue;
+      const fixedPct = isAlt ? 0.85 : 0.65;
+      const monthlyInHand = Math.round(((ctcLpa * 100000 * fixedPct) / 12) * 0.91);
+      const trap = !isAlt && ctcLpa >= 6;
+      return {
+        status: trap ? 'critical' : !isAlt ? 'elevated' : 'nominal',
+        statusLabel: isAlt ? 'Clean Fixed-Heavy Offer' : 'Inflated Variable/ESOP CTC',
+        metrics: [
+          { label: 'Headline CTC', value: `₹${ctcLpa.toFixed(1)} LPA` },
+          { label: 'Est. monthly in-hand', value: `₹${monthlyInHand.toLocaleString()}` },
+          { label: 'Fixed ratio', value: `${Math.round(fixedPct * 100)}% fixed` },
+        ],
+        liveInsight: isAlt
+          ? 'Always evaluate Fixed Base, notice period (30 vs. 90 days), service bonds, and learning stack—an ₹5.5 LPA 85%-fixed offer beats a ₹6.5 LPA offer padded with uncertain bonuses.'
+          : 'Headline CTC often hides Employer PF, gratuity, joining clawbacks, and 20–30% variable pay—check the exact fixed component before signing.',
+      };
+    }
+
+    case 'itsm-priority-sla': {
+      const tickets = sliderValue;
+      const slaBreachPct = isAlt ? Math.max(1, Math.round(tickets * 0.05)) : Math.min(48, Math.round(12 + tickets * 0.55));
+      return {
+        status: !isAlt && slaBreachPct >= 25 ? 'critical' : !isAlt ? 'elevated' : 'nominal',
+        statusLabel: isAlt ? 'ITIL Matrix + KEDB Active' : 'SLA Breach Risk',
+        metrics: [
+          { label: 'Active queue', value: `${tickets} tickets` },
+          { label: 'SLA breach risk', value: `${slaBreachPct}%` },
+          { label: 'Routing', value: isAlt ? 'Impact × Urgency' : 'FIFO / Loudest caller' },
+        ],
+        liveInsight: isAlt
+          ? 'Scoring Priority strictly via Impact × Urgency ensures P1 org-wide outages trigger immediate Major Incident escalation while known errors resolve fast via KEDB workarounds.'
+          : 'Working tickets First-In-First-Out or letting individual VIPs override P1 outages causes SLA breaches and hides systemic Problems behind repeated Incidents.',
+      };
+    }
+
+    case 'itsm-servicenow-cmdb': {
+      const cis = sliderValue;
+      const rcaMin = isAlt ? Math.max(6, Math.round(4 + cis * 0.12)) : Math.round(35 + cis * 1.4);
+      return {
+        status: !isAlt && rcaMin >= 60 ? 'critical' : !isAlt ? 'elevated' : 'nominal',
+        statusLabel: isAlt ? 'CMDB Mapped + Flow Auto' : 'Blind Manual Routing',
+        metrics: [
+          { label: 'Linked CIs', value: `${cis}` },
+          { label: 'Impact analysis', value: `${rcaMin} min` },
+          { label: 'Ticket hygiene', value: isAlt ? 'Work Notes vs. Comments' : 'Mixed / No CI' },
+        ],
+        liveInsight: isAlt
+          ? 'Linking every Incident and Change to its Configuration Item (CI) in the CMDB immediately reveals upstream/downstream blast radius and routes to the right Assignment Group.'
+          : 'Logging tickets without a CMDB CI or mixing internal Work Notes with customer-facing Additional Comments creates ping-pong reassignments and awkward client leaks.',
+      };
+    }
+
+    case 'itsm-l1-triage': {
+      const calls = sliderValue;
+      const fcrPct = isAlt ? Math.min(82, Math.round(72 + Math.min(10, calls * 0.1))) : Math.max(38, Math.round(58 - calls * 0.25));
+      return {
+        status: !isAlt && fcrPct < 50 ? 'critical' : !isAlt ? 'elevated' : 'nominal',
+        statusLabel: isAlt ? 'High FCR + Clean Handoff' : 'Escalation Ping-Pong',
+        metrics: [
+          { label: 'Shift tickets', value: `${calls}` },
+          { label: 'First Contact Res.', value: `${fcrPct}%` },
+          { label: 'Escalation note', value: isAlt ? 'Steps + Logs + Scope' : '"User says broken"' },
+        ],
+        liveInsight: isAlt
+          ? 'Verifying AD lockout status, DNS/VPN reachability, and KB workarounds at L1 drives 75%+ FCR—and complete Work Notes eliminate L2 bounce-backs.'
+          : 'Escalating half-investigated tickets without error screenshots, affected user count, or ipconfig/ping output triggers ticket ping-pong and burns MTTR.',
+      };
+    }
+
     default:
       return {
         status: 'nominal',

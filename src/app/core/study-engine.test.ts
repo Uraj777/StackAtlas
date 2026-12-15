@@ -1,8 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import initSqlJs from 'sql.js';
-import { DOMAIN_BOOKS, FOUNDATION_7DAY_PLAN } from '../data/study-catalog';
+import { DOMAIN_BOOKS, FOUNDATION_7DAY_PLAN, STUDY_PATHS } from '../data/study-catalog';
 import { SQL_LAB_CHALLENGES, SQL_LAB_TABLE_PREVIEWS } from '../data/sql-lab-challenges';
+import { DSA_MUST_75, PYTHON_DRILLS } from '../data/dsa-must75';
+import {
+  RESUME_PROJECT_CARDS,
+  ROLE_INTRO_SCRIPTS,
+  TIMED_MOCK_EXAMS,
+} from '../data/resume-mocks';
 import {
   computeDomainProgress,
   computeOverallStats,
@@ -16,12 +22,12 @@ import {
 } from './study-engine';
 import { executeSqlOnFreshDb, verifyChallengeSql } from './sql-lab-engine';
 
-test('catalog contains all 11 CS volumes with 40 deep chapters, visuals, worked examples, flashcards, resume defenses, and 280 interview MCQs', () => {
-  assert.equal(DOMAIN_BOOKS.length, 11);
+test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 50/50 mini-projects, visuals, worked examples, flashcards, resume defenses, and 350 interview MCQs', () => {
+  assert.equal(DOMAIN_BOOKS.length, 13);
   const allChapters = DOMAIN_BOOKS.flatMap((d) => d.chapters);
-  assert.equal(allChapters.length, 40);
+  assert.equal(allChapters.length, 50);
   const allQuestions = flattenAllQuestions(DOMAIN_BOOKS);
-  assert.equal(allQuestions.length, 280);
+  assert.equal(allQuestions.length, 350);
 
   let resumeDefenseCount = 0;
   let sqlLabBannerCount = 0;
@@ -38,25 +44,44 @@ test('catalog contains all 11 CS volumes with 40 deep chapters, visuals, worked 
       assert.ok(ch.quiz.length >= 7, `Expected >=7 MCQs for ${ch.id}`);
       assert.ok(ch.vivaPrompts.length >= 5, `Expected >=5 viva prompts for ${ch.id}`);
       assert.ok((ch.flashcards?.length ?? 0) >= 5, `Expected >=5 flashcards for ${ch.id}`);
-      if (
-        book.trackGroup === 'core-foundation' ||
-        book.trackGroup === 'python-backend' ||
-        book.trackGroup === 'java-backend' ||
-        book.slug === 'system-design'
-      ) {
-        assert.ok(ch.miniProject, `Expected miniProject on chapter ${book.slug}/${ch.id}`);
-      }
+      assert.ok(ch.miniProject, `Expected miniProject on chapter ${book.slug}/${ch.id}`);
       if (ch.resumeDefense) resumeDefenseCount += 1;
       if (ch.sqlLabRecommended) sqlLabBannerCount += 1;
     }
   }
 
-  assert.ok(resumeDefenseCount >= 11, `Expected >=11 chapters with resumeDefense, got ${resumeDefenseCount}`);
+  assert.ok(resumeDefenseCount >= 16, `Expected >=16 chapters with resumeDefense, got ${resumeDefenseCount}`);
   assert.ok(sqlLabBannerCount >= 7, `Expected >=7 chapters with sqlLabRecommended, got ${sqlLabBannerCount}`);
 
   const sysDesignBook = DOMAIN_BOOKS.find((b) => b.slug === 'system-design');
   assert.ok(sysDesignBook);
   assert.equal(sysDesignBook.chapters.length, 5);
+
+  const cloudBook = DOMAIN_BOOKS.find((b) => b.slug === 'cloud-devops');
+  assert.ok(cloudBook);
+  assert.equal(cloudBook.chapters.length, 4);
+  assert.equal(cloudBook.chapters[0].id, 'docker-deep-dive-compose');
+  assert.deepEqual(
+    cloudBook.chapters.map((c) => c.number),
+    ['01', '02', '03', '04'],
+  );
+
+  const hrBook = DOMAIN_BOOKS.find((b) => b.slug === 'hr-behavioral');
+  assert.ok(hrBook);
+  assert.equal(hrBook.chapters.length, 3);
+
+  const itsmBook = DOMAIN_BOOKS.find((b) => b.slug === 'service-desk-itsm');
+  assert.ok(itsmBook);
+  assert.equal(itsmBook.chapters.length, 3);
+
+  assert.ok(STUDY_PATHS.length >= 10);
+  for (const path of STUDY_PATHS) {
+    assert.ok(path.steps.length >= 3, `Expected >=3 steps in ${path.id}`);
+    for (const step of path.steps) {
+      const found = findChapter(DOMAIN_BOOKS, step.domainSlug, step.chapterId);
+      assert.ok(found && found.chapter.id === step.chapterId, `Broken study path link: ${step.domainSlug}/${step.chapterId}`);
+    }
+  }
 });
 
 test('filterDomains narrows accurately by category, trackGroup, and deep chapter keywords', () => {
@@ -64,6 +89,12 @@ test('filterDomains narrows accurately by category, trackGroup, and deep chapter
   assert.deepEqual(
     securityOnly.map((r) => r.domain.slug),
     ['cybersecurity', 'network-security'],
+  );
+
+  const careerOpsOnly = filterDomains(DOMAIN_BOOKS, 'Career & Ops', '');
+  assert.deepEqual(
+    careerOpsOnly.map((r) => r.domain.slug),
+    ['hr-behavioral', 'service-desk-itsm'],
   );
 
   const foundationTracks = filterDomains(DOMAIN_BOOKS, 'All', '', 'core-foundation');
@@ -79,13 +110,16 @@ test('filterDomains narrows accurately by category, trackGroup, and deep chapter
   );
 
   const specializedTracks = filterDomains(DOMAIN_BOOKS, 'All', '', 'specialized');
-  assert.equal(specializedTracks.length, 6);
+  assert.equal(specializedTracks.length, 8);
 
   const innodbMatches = filterDomains(DOMAIN_BOOKS, 'All', 'InnoDB');
   assert.ok(innodbMatches.some((r) => r.domain.slug === 'system-design'));
 
   const fastapiMatches = filterDomains(DOMAIN_BOOKS, 'All', 'FastAPI');
   assert.ok(fastapiMatches.some((r) => r.domain.slug === 'branch-python-backend'));
+
+  const servicenowMatches = filterDomains(DOMAIN_BOOKS, 'All', 'ServiceNow');
+  assert.ok(servicenowMatches.some((r) => r.domain.slug === 'service-desk-itsm'));
 });
 
 test('FOUNDATION_7DAY_PLAN spans 7 days with 11 foundation sessions, 21 unique Tier-1 DSA tasks, and valid chapter links', () => {
@@ -140,9 +174,9 @@ test('computeDomainProgress and computeOverallStats calculate completion and acc
 
   const overall = computeOverallStats(DOMAIN_BOOKS, completed, answers);
   assert.equal(overall.completedChapters, 1);
-  assert.equal(overall.totalDomains, 11);
-  assert.equal(overall.totalChapters, 40);
-  assert.equal(overall.totalQuestions, 280);
+  assert.equal(overall.totalDomains, 13);
+  assert.equal(overall.totalChapters, 50);
+  assert.equal(overall.totalQuestions, 350);
   assert.equal(overall.accuracyPercent, 50);
 });
 
@@ -169,7 +203,7 @@ test('gradeQuizAnswer, findChapter, and splitInlineCode behave deterministically
   assert.equal(unmatched.map((s) => s.text).join(''), 'Single ` backtick stays safe');
 });
 
-test('evaluateDiagramSimulation responds dynamically across Foundation, Backend, and System Design/MySQL labs', () => {
+test('evaluateDiagramSimulation responds dynamically across Foundation, Backend, System Design, Phase 5 & Phase 6 labs', () => {
   const nPlusOne = evaluateDiagramSimulation('java-jpa-n1', 1, 0, 50);
   const joinFetch = evaluateDiagramSimulation('java-jpa-n1', 1, 1, 50);
   assert.equal(nPlusOne.status, 'critical');
@@ -184,6 +218,27 @@ test('evaluateDiagramSimulation responds dynamically across Foundation, Backend,
   const capScaled = evaluateDiagramSimulation('sd-capacity-blueprint', 2, 1, 12000);
   assert.equal(capSingle.status, 'critical');
   assert.equal(capScaled.status, 'nominal');
+
+  // Phase 5 & 6 interactive labs
+  const dockerCold = evaluateDiagramSimulation('cloud-docker-layers', 1, 0, 12);
+  const dockerCached = evaluateDiagramSimulation('cloud-docker-layers', 1, 1, 12);
+  assert.equal(dockerCold.status, 'critical');
+  assert.equal(dockerCached.status, 'nominal');
+
+  const ragNaive = evaluateDiagramSimulation('ai-rag-pipeline', 2, 0, 80);
+  const ragHybrid = evaluateDiagramSimulation('ai-rag-pipeline', 2, 1, 80);
+  assert.equal(ragNaive.status, 'critical');
+  assert.equal(ragHybrid.status, 'nominal');
+
+  const hrRamble = evaluateDiagramSimulation('hr-star-pitch', 1, 0, 6);
+  const hrStar = evaluateDiagramSimulation('hr-star-pitch', 1, 1, 6);
+  assert.equal(hrRamble.status, 'critical');
+  assert.equal(hrStar.status, 'nominal');
+
+  const itsmFifo = evaluateDiagramSimulation('itsm-priority-sla', 1, 0, 45);
+  const itsmMatrix = evaluateDiagramSimulation('itsm-priority-sla', 1, 1, 45);
+  assert.equal(itsmFifo.status, 'critical');
+  assert.equal(itsmMatrix.status, 'nominal');
 });
 
 test('all 25 MySQL Lab interview challenges execute and auto-grade 25/25 passing against the real sql.js WASM engine', async () => {
@@ -237,4 +292,49 @@ test('all 25 MySQL Lab interview challenges execute and auto-grade 25/25 passing
   const afterDrop = executeSqlOnFreshDb(SQL, 'SELECT COUNT(*) AS cnt FROM employees;');
   assert.equal(afterDrop.error, undefined);
   assert.equal(afterDrop.rows[0][0], 14);
+});
+
+test('Phase 7–9 data: Must-75 DSA (25/25/25 tiers), 20 Python drills, 5 role scripts, 5 resume project cards, and 4 timed mocks (65 Qs)', () => {
+  assert.equal(DSA_MUST_75.length, 75);
+  const dsaIds = new Set(DSA_MUST_75.map((p) => p.id));
+  assert.equal(dsaIds.size, 75, 'All Must-75 DSA problem IDs must be unique');
+
+  const tier1 = DSA_MUST_75.filter((p) => p.tier === 'Tier 1');
+  const tier2 = DSA_MUST_75.filter((p) => p.tier === 'Tier 2');
+  const tier3 = DSA_MUST_75.filter((p) => p.tier === 'Tier 3');
+  assert.equal(tier1.length, 25);
+  assert.equal(tier2.length, 25);
+  assert.equal(tier3.length, 25);
+
+  for (const p of DSA_MUST_75) {
+    assert.ok(p.title.length > 0 && p.pythonSolution.length > 10, `Incomplete DSA entry ${p.id}`);
+    assert.ok(p.dryRun.length > 10, `Expected dry-run trace for ${p.id}`);
+  }
+
+  assert.equal(PYTHON_DRILLS.length, 20);
+  assert.equal(new Set(PYTHON_DRILLS.map((d) => d.id)).size, 20);
+  for (const d of PYTHON_DRILLS) {
+    assert.ok(d.expectedOutput.length > 0 && d.solutionCode.length > 10, `Incomplete Python drill ${d.id}`);
+  }
+
+  assert.equal(ROLE_INTRO_SCRIPTS.length, 5);
+  assert.equal(RESUME_PROJECT_CARDS.length, 5);
+  for (const card of RESUME_PROJECT_CARDS) {
+    assert.ok(card.probes.length >= 2, `Expected >=2 grill probes on ${card.id}`);
+    assert.ok(card.hygieneChecklist.length >= 2, `Expected >=2 hygiene checks on ${card.id}`);
+  }
+
+  assert.equal(TIMED_MOCK_EXAMS.length, 4);
+  let totalMockQs = 0;
+  for (const exam of TIMED_MOCK_EXAMS) {
+    assert.ok(exam.durationMinutes >= 10);
+    assert.ok(exam.questions.length >= 15);
+    totalMockQs += exam.questions.length;
+    for (const q of exam.questions) {
+      assert.equal(q.options.length, 4, `Mock question ${q.id} must have 4 options`);
+      assert.ok(q.correctIndex >= 0 && q.correctIndex < 4, `Invalid correctIndex on ${q.id}`);
+      assert.ok(q.rationale.length > 10, `Missing rationale on ${q.id}`);
+    }
+  }
+  assert.equal(totalMockQs, 65);
 });

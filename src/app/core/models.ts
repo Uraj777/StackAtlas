@@ -1,4 +1,4 @@
-export type DomainCategory = 'AI & Data' | 'Security' | 'Full Stack' | 'Infrastructure';
+export type DomainCategory = 'AI & Data' | 'Security' | 'Full Stack' | 'Infrastructure' | 'Career & Ops';
 
 export type TrackGroup =
   | 'core-foundation'
@@ -110,7 +110,17 @@ export type ConceptVisualKind =
   | 'java-hashmap-streams'
   | 'spring-microservices-storebook'
   | 'mysql-innodb-btree'
-  | 'sysdesign-case-blueprint';
+  | 'sysdesign-case-blueprint'
+  | 'docker-layers-compose'
+  | 'soc-siem-ir-loop'
+  | 'genai-rag-pipeline'
+  | 'cidr-subnet-troubleshoot'
+  | 'hr-star-framework'
+  | 'hr-project-defense-map'
+  | 'hr-ctc-negotiation'
+  | 'itil-priority-lifecycle'
+  | 'servicenow-cmdb-tables'
+  | 'itsm-triage-escalation';
 
 export interface ConceptVisualSpec {
   kind: ConceptVisualKind;
@@ -240,7 +250,17 @@ export interface DomainBook {
   tagline: string;
   targetRoles: string[];
   coverImage?: string;
-  coverPattern: 'neural' | 'shield' | 'java-layers' | 'event-loop' | 'pipeline' | 'packet-grid' | 'cluster' | 'ring';
+  coverPattern:
+    | 'neural'
+    | 'shield'
+    | 'java-layers'
+    | 'event-loop'
+    | 'pipeline'
+    | 'packet-grid'
+    | 'cluster'
+    | 'ring'
+    | 'dialogue'
+    | 'ticket-flow';
   chapters: BookChapter[];
 }
 

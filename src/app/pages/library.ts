@@ -102,49 +102,56 @@ interface TrackFilterOption {
           </p>
         </div>
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Daily Tier-1 DSA</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Must-75 DSA Solved</p>
           <p class="text-2xl font-semibold font-tech tabular-nums text-slate-900 dark:text-slate-100 mt-1">
-            {{ state.dsaSolvedCount() }} / {{ totalTier1Dsa }} Solved
+            {{ state.dsaSolvedCount() }} / 75 Solved
           </p>
         </div>
       </section>
 
-      <!-- Compact Parallel Sprint Strip -->
+      <!-- Compact Parallel Placement Workbench Strip -->
       <section
         class="p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
-        aria-label="Parallel 7-day foundation status"
+        aria-label="Placement workbench quick access"
       >
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2 text-xs font-tech tabular-nums text-blue-700 dark:text-blue-400">
-            <span>7-Day Parallel Track Plan</span>
+            <span>{{ foundationCheckedCount() }}/{{ totalFoundationSessions }} Foundation sessions</span>
             <span aria-hidden="true">·</span>
-            <span>{{ foundationCheckedCount() }}/{{ totalFoundationSessions }} Foundation sessions checked</span>
+            <span>{{ state.sqlSolvedCount() }}/25 SQL queries</span>
             <span aria-hidden="true">·</span>
-            <span>{{ state.sqlSolvedCount() }}/25 MySQL Lab queries solved</span>
+            <span>{{ state.mockCompletedCount() }}/4 Timed mocks</span>
           </div>
           <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            Study Core Foundation + one Specialized Stack side by side with daily DSA &amp; Live SQL
+            Pair Core Foundation + any Specialized Stack with Must-75 DSA, Live SQL &amp; Timed Mocks
           </h2>
           <p class="text-sm text-slate-600 dark:text-slate-300">
-            Pair unrelated tracks (like Python Core + Cybersecurity or DBMS + System Design) while
-            knocking out 3 Tier-1 DSA problems and live MySQL interview queries every day.
+            Drill Tier 1–3 DSA patterns with a live JS runner, execute 25 real MySQL queries, and
+            rehearse timed placement exams alongside your TerraVault &amp; myMentor resume defense.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 shrink-0 self-start lg:self-center">
           <a
-            routerLink="/sql-lab"
+            routerLink="/practice"
             class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl bg-slate-900 dark:bg-blue-600 text-white hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
           >
-            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">terminal</mat-icon>
-            <span>25-Query SQL Lab</span>
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">code</mat-icon>
+            <span>Must-75 DSA</span>
           </a>
           <a
-            routerLink="/paths"
+            routerLink="/sql-lab"
             class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:bg-slate-900 hover:text-white dark:hover:bg-blue-600 dark:hover:border-blue-600 transition-colors whitespace-nowrap shrink-0"
           >
-            <span>Open Track Planner</span>
-            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">arrow_forward</mat-icon>
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">terminal</mat-icon>
+            <span>SQL Lab</span>
+          </a>
+          <a
+            routerLink="/mocks"
+            class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:bg-slate-900 hover:text-white dark:hover:bg-blue-600 dark:hover:border-blue-600 transition-colors whitespace-nowrap shrink-0"
+          >
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">timer</mat-icon>
+            <span>Mocks &amp; Resume</span>
           </a>
         </div>
       </section>
@@ -194,7 +201,7 @@ interface TrackFilterOption {
                 type="search"
                 [value]="searchQuery()"
                 (input)="onSearchInput($event)"
-                placeholder="Search Python, DBMS, OS, Spring, OWASP..."
+                placeholder="Search Docker, FastAPI, InnoDB, ServiceNow..."
                 class="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 dark:focus:border-blue-400"
               />
               @if (searchQuery()) {

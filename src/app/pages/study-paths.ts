@@ -105,7 +105,7 @@ import { StudyState } from '../core/study-state';
               <!-- Column A: Track 1 Core Foundation -->
               <div class="lg:col-span-5 space-y-4">
                 <div class="flex items-center justify-between">
-                  <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  <h3 class="text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Track 1 · Core Foundation
                   </h3>
                   <span class="text-xs font-tech text-slate-500 dark:text-slate-400">Must-Do</span>
@@ -162,7 +162,7 @@ import { StudyState } from '../core/study-state';
               <!-- Column B: Track 2 Side-by-Side Parallel Stack -->
               <div class="lg:col-span-3 space-y-4">
                 <div class="flex items-center justify-between">
-                  <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  <h3 class="text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Track 2 · Parallel Pair
                   </h3>
                   <span class="text-xs font-tech text-blue-700 dark:text-blue-400">Side-by-Side</span>
@@ -212,12 +212,15 @@ import { StudyState } from '../core/study-state';
               <!-- Column C: Track 3 Daily Parallel DSA -->
               <div class="lg:col-span-4 space-y-4">
                 <div class="flex items-center justify-between">
-                  <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  <h3 class="text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Track 3 · Daily Tier-1 DSA
                   </h3>
-                  <span class="text-xs font-tech tabular-nums text-slate-500 dark:text-slate-400">
-                    3 problems/day
-                  </span>
+                  <a
+                    routerLink="/practice"
+                    class="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+                  >
+                    Open Must-75 Hub →
+                  </a>
                 </div>
 
                 <div class="space-y-2.5">

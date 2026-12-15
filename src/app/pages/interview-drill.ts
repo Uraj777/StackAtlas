@@ -53,7 +53,7 @@ import { StudyState } from '../core/study-state';
             (change)="onDomainChange($event)"
             class="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
           >
-            <option value="all">All 8 CS Domains ({{ allQuestions.length }} Qs)</option>
+            <option value="all">All {{ books.length }} Volumes ({{ allQuestions.length }} Qs)</option>
             @for (book of books; track book.slug) {
               <option [value]="book.slug">{{ book.title }}</option>
             }
@@ -115,16 +115,26 @@ import { StudyState } from '../core/study-state';
           </div>
         </div>
 
-        @if (summary().answered > 0) {
-          <button
-            type="button"
-            (click)="resetCurrentFilter()"
-            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 self-start"
+        <div class="flex flex-wrap items-center gap-2 self-start">
+          <a
+            routerLink="/mocks"
+            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-blue-600 text-white hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
           >
-            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">refresh</mat-icon>
-            <span>Reset Filtered Answers</span>
-          </button>
-        }
+            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">timer</mat-icon>
+            <span>Switch to Timed Mocks</span>
+          </a>
+
+          @if (summary().answered > 0) {
+            <button
+              type="button"
+              (click)="resetCurrentFilter()"
+              class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+            >
+              <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">refresh</mat-icon>
+              <span>Reset Filtered Answers</span>
+            </button>
+          }
+        </div>
       </div>
 
       <!-- Questions List -->
