@@ -6,6 +6,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/library').then((m) => m.LibraryPage),
   },
   {
+    path: 'guided',
+    loadComponent: () => import('./pages/guided-foundations').then((m) => m.GuidedFoundationsPage),
+  },
+  {
     path: 'book/:slug',
     loadComponent: () => import('./pages/book-reader').then((m) => m.BookReaderPage),
   },
