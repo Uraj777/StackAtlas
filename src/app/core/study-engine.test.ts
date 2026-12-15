@@ -22,12 +22,12 @@ import {
 } from './study-engine';
 import { executeSqlOnFreshDb, verifyChallengeSql } from './sql-lab-engine';
 
-test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 22 foundation chapters and 372 checkpoints', () => {
+test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 30 foundation chapters and 380 checkpoints', () => {
   assert.equal(DOMAIN_BOOKS.length, 13);
   const allChapters = DOMAIN_BOOKS.flatMap((d) => d.chapters);
-  assert.equal(allChapters.length, 72);
+  assert.equal(allChapters.length, 80);
   const allQuestions = flattenAllQuestions(DOMAIN_BOOKS);
-  assert.equal(allQuestions.length, 372);
+  assert.equal(allQuestions.length, 380);
 
   let resumeDefenseCount = 0;
   let sqlLabBannerCount = 0;
@@ -172,8 +172,8 @@ test('computeDomainProgress and computeOverallStats calculate completion and acc
 
   const progress = computeDomainProgress(javaBook, completed, answers);
   assert.equal(progress.completedCount, 1);
-  assert.equal(progress.totalChapters, 7);
-  assert.equal(progress.percentComplete, 14);
+  assert.equal(progress.totalChapters, 8);
+  assert.equal(progress.percentComplete, 13);
   assert.equal(progress.quizAnswered, 2);
   assert.equal(progress.quizCorrect, 1);
   assert.equal(progress.quizAccuracy, 50);
@@ -181,8 +181,8 @@ test('computeDomainProgress and computeOverallStats calculate completion and acc
   const overall = computeOverallStats(DOMAIN_BOOKS, completed, answers);
   assert.equal(overall.completedChapters, 1);
   assert.equal(overall.totalDomains, 13);
-  assert.equal(overall.totalChapters, 72);
-  assert.equal(overall.totalQuestions, 372);
+  assert.equal(overall.totalChapters, 80);
+  assert.equal(overall.totalQuestions, 380);
   assert.equal(overall.accuracyPercent, 50);
 });
 

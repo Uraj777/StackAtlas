@@ -40,19 +40,19 @@ const ALL_DEPTH_PACKS: Record<string, ChapterDepthPack> = {
 };
 
 const FOUNDATION_IDS: Record<string, string[]> = {
-  Python: ['python-first-program','python-variables-input','python-decisions','python-loops-collections','python-functions','python-files-tracker'],
-  SQL: ['sql-select-where','sql-first-joins','os-process-thread-basics'],
+  Python: ['python-first-program','python-variables-input','python-decisions','python-loops-collections','python-functions','python-files-tracker','python-first-class','python-first-tests'],
+  SQL: ['sql-select-where','sql-first-joins','sql-first-grouping','os-process-thread-basics'],
   AI: ['ml-first-evaluation'],
   Security: ['security-first-permissions'],
   Design: ['design-first-bottleneck'],
   Data: ['data-batch-stream'],
   HR: ['hr-first-project-story'],
   Support: ['itsm-first-triage'],
-  Web: ['js-values-loops','html-css-first-page'],
+  Web: ['js-values-loops','html-css-first-page','js-array-methods','react-first-state'],
   Networks: ['network-first-connection'],
-  Backend: ['http-first-request'],
+  Backend: ['http-first-request','fastapi-first-route','flask-first-route'],
   Containers: ['docker-first-container'],
-  Java: ['java-first-program','java-first-classes'],
+  Java: ['java-first-program','java-conditions-arrays','java-first-classes'],
 };
 
 function foundationChapters(track: string, domainSlug: string): BookChapter[] {

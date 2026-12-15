@@ -318,6 +318,41 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
   },
   {
     "track": "Java",
+    "title": "Java conditions, loops and arrays",
+    "level": "Foundation",
+    "intro": "Conditions choose which block to run. An array stores a fixed number of values of one type. A loop lets you process those values one at a time.",
+    "analogy": "Treat the array as a numbered tray. The loop visits one compartment at a time.",
+    "rules": [
+      "Array indices start at 0 and end at length minus 1.",
+      "A for-each loop visits the values in order.",
+      "Use an indexed loop when you need the position or want to replace elements."
+    ],
+    "examples": [
+      {
+        "code": "class Main {\n    public static void main(String[] args) {\n        int[] marks = {50, 65, 90};\n        int passed = 0;\n        for (int mark : marks) {\n            if (mark >= 60) passed++;\n        }\n        System.out.println(passed);\n    }\n}",
+        "output": "2",
+        "why": "The loop visits 50, 65 and 90. Only the last two meet the condition."
+      },
+      {
+        "code": "class Main {\n    public static void main(String[] args) {\n        int[] marks = {50, 65, 90};\n        for (int i = 0; i < marks.length; i++) {\n            System.out.println(i + \": \" + marks[i]);\n        }\n    }\n}",
+        "output": "0: 50\n1: 65\n2: 90",
+        "why": "The loop prints the index and the value stored at that position."
+      }
+    ],
+    "mistake": "With i <= marks.length, the loop attempts an invalid final index.",
+    "task": "Write a loop that prints the total of {2, 5, 9}.",
+    "solution": "class Main {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int value : new int[]{2, 5, 9}) sum += value;\n        System.out.println(sum);\n    }\n}",
+    "question": "What happens when Java reads array[array.length]?",
+    "answer": "It throws ArrayIndexOutOfBoundsException.",
+    "choices": [
+      "It reads the last element.",
+      "It throws ArrayIndexOutOfBoundsException.",
+      "It safely returns null."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Java",
     "title": "Classes, objects and constructors",
     "level": "Foundation",
     "intro": "A class describes a kind of object. An object is one instance of that class. A constructor initializes a new object when you use new.",
@@ -453,6 +488,41 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       "A DNS record forwards packets.",
       "A router forwards packets between IP networks.",
       "A text editor forwards packets."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "SQL",
+    "title": "Summarize data with GROUP BY",
+    "level": "Foundation",
+    "intro": "An aggregate calculates something over rows. GROUP BY first sorts rows into logical groups by a key, and lets each group return one aggregate result.",
+    "analogy": "Imagine taking attendance for each team. You count the people in each team separately.",
+    "rules": [
+      "COUNT(*) counts rows. COUNT(column) skips NULL values in that column.",
+      "WHERE filters rows before grouping. HAVING filters the groups that remain.",
+      "ORDER BY is still required when the display order matters."
+    ],
+    "examples": [
+      {
+        "code": "SELECT dept_id, COUNT(*) AS employees\nFROM employees\nWHERE emp_id IN (1,2,6)\nGROUP BY dept_id\nORDER BY dept_id;",
+        "output": "10 | 2\n20 | 1",
+        "why": "WHERE selects three employees. Group 10 gets two rows and group 20 gets one."
+      },
+      {
+        "code": "SELECT dept_id, COUNT(*) AS employees\nFROM employees\nWHERE emp_id IN (1,2,6)\nGROUP BY dept_id\nHAVING COUNT(*) >= 2;",
+        "output": "10 | 2",
+        "why": "HAVING looks at group totals. Department 20 is dropped because its total is one."
+      }
+    ],
+    "mistake": "You cannot use COUNT(*) as a WHERE condition to filter groups. Put the aggregate condition in HAVING.",
+    "task": "In the SQL Lab, group all employees by department and show departments with at least two employees.",
+    "solution": "SELECT dept_id, COUNT(*) AS staff\nFROM employees\nGROUP BY dept_id\nHAVING COUNT(*) >= 2\nORDER BY dept_id;",
+    "question": "What is the order of WHERE and HAVING in a grouped query?",
+    "answer": "WHERE filters input rows first. HAVING filters grouped results.",
+    "choices": [
+      "HAVING filters the input rows before WHERE.",
+      "WHERE filters input rows first. HAVING filters grouped results.",
+      "Both filters require an aggregate."
     ],
     "correct": 1
   },
@@ -770,5 +840,215 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       "It can be decided without checking the facts."
     ],
     "correct": 0
+  },
+  {
+    "track": "Python",
+    "title": "Classes, instances and methods",
+    "level": "Foundation",
+    "intro": "A class groups data and behavior under one name. An instance is one individual object created from that class. A method is a function that acts on the instance it receives.",
+    "analogy": "Predict each example before running it. Then change one input and compare the new output with your prediction.",
+    "rules": [
+      "Python passes the current instance as self in a normal instance method call.",
+      "__init__ initializes fields when a new instance is created.",
+      "An assignment such as self.status = status gives that particular instance its own field."
+    ],
+    "examples": [
+      {
+        "code": "class Application:\n    def __init__(self, company):\n        self.company = company\n\nfirst = Application(\"Acme\")\nsecond = Application(\"Orbit\")\nprint(first.company, second.company)",
+        "output": "Acme Orbit",
+        "why": "The constructor runs once for each object. The company field belongs to its own object."
+      },
+      {
+        "code": "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def add(self):\n        self.count += 1\n\ncounter = Counter()\ncounter.add()\ncounter.add()\nprint(counter.count)",
+        "output": "2",
+        "why": "Each add call changes count on the same object."
+      }
+    ],
+    "mistake": "Writing count = 0 inside __init__ creates a local name. Use self.count to keep it on the object.",
+    "task": "Build a Task with a title and a done field. Add a complete method and print the result after calling it.",
+    "solution": "class Task:\n    def __init__(self, title):\n        self.title = title\n        self.done = False\n\n    def complete(self):\n        self.done = True\n\ntask = Task(\"Apply\")\ntask.complete()\nprint(task.done)",
+    "question": "What does self refer to in an instance method?",
+    "answer": "It refers to the instance on which the method is called.",
+    "choices": [
+      "It refers to a second instance created automatically.",
+      "It refers to the instance on which the method is called.",
+      "It always refers to the name of the class."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Web",
+    "title": "Transform and filter JavaScript arrays",
+    "level": "Foundation",
+    "intro": "Array methods let you describe a common loop in one place. map builds a result for each item. filter keeps the items satisfying a condition.",
+    "analogy": "Predict each example before running it. Then change one input and compare the new output with your prediction.",
+    "rules": [
+      "A callback is a function passed to another function.",
+      "map keeps one result for every input element.",
+      "filter keeps an item when its callback returns a truthy value."
+    ],
+    "examples": [
+      {
+        "code": "const salaries = [20, 30, 40];\nconsole.log(salaries.map(salary => salary * 2));",
+        "output": "[40, 60, 80]",
+        "why": "The callback runs on 20, 30 and 40. Each returned number goes into a new array."
+      },
+      {
+        "code": "const jobs = [{name: \"A\", open: true}, {name: \"B\", open: false}];\nconst names = jobs.filter(job => job.open).map(job => job.name);\nconsole.log(names);",
+        "output": "[\"A\"]",
+        "why": "filter drops B. map takes the name from the remaining object."
+      }
+    ],
+    "mistake": "An arrow function with braces needs an explicit return to send a result.",
+    "task": "Take [12, 37, 45, 10], keep values 30 and above, and double them.",
+    "solution": "const answer = [12, 37, 45, 10].filter(n => n >= 30).map(n => n * 2);\nconsole.log(answer);",
+    "question": "Why can filter produce fewer items than map?",
+    "answer": "Filter excludes items whose callback result is falsy.",
+    "choices": [
+      "Map always removes duplicates.",
+      "Filter excludes items whose callback result is falsy.",
+      "Filter sorts the original array."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Web",
+    "title": "React components, props and state",
+    "level": "Foundation",
+    "intro": "A component is a function that describes a piece of interface. Props are values supplied by its parent. State is a component's memory between renders.",
+    "analogy": "Predict each example before running it. Then change one input and compare the new output with your prediction.",
+    "rules": [
+      "Use uppercase names for your own JSX components.",
+      "Read props as input values and update local state through a setter.",
+      "With a state update based on its previous value, pass a function to the setter."
+    ],
+    "examples": [
+      {
+        "code": "function JobCard({ company }) {\n  return <h2>{company}</h2>;\n}\nexport default function App() {\n  return <JobCard company=\"Acme\" />;\n}",
+        "output": "A heading reading Acme",
+        "why": "The parent passes company. The child reads it and renders it inside the heading."
+      },
+      {
+        "code": "import { useState } from \"react\";\nexport default function App() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(n => n + 1)}>{count}</button>;\n}",
+        "output": "A button that reads 0, then 1 after a click",
+        "why": "useState holds the number across renders. The event handler asks React to update it."
+      }
+    ],
+    "mistake": "onClick={setCount(count + 1)} calls the setter while rendering. Give onClick a function.",
+    "task": "In a React app, build a toggle that displays “Open” or “Closed” on a button.",
+    "solution": "import { useState } from \"react\";\nexport default function App() {\n  const [open, setOpen] = useState(false);\n  return <button onClick={() => setOpen(value => !value)}>{open ? \"Open\" : \"Closed\"}</button>;\n}",
+    "question": "When would you use state instead of a regular local variable?",
+    "answer": "Use state for a value that should persist across renders and affect the display.",
+    "choices": [
+      "Use state for every constant.",
+      "Use state for a value that should persist across renders and affect the display.",
+      "A regular variable always triggers a render when assigned."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Backend",
+    "title": "Build your first FastAPI endpoint",
+    "level": "Foundation",
+    "intro": "An endpoint connects an HTTP path and method to code. FastAPI reads a Python function’s parameters and can validate incoming values against their type annotations.",
+    "analogy": "Predict each example before running it. Then change one input and compare the new output with your prediction.",
+    "rules": [
+      "Install fastapi and uvicorn in a virtual environment, then save an example as main.py.",
+      "Run python -m uvicorn main:app and open http://127.0.0.1:8000/docs locally.",
+      "A path variable in braces must match a function parameter name."
+    ],
+    "examples": [
+      {
+        "code": "from fastapi import FastAPI\napp = FastAPI()\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}",
+        "output": "GET /health → 200, {\"status\":\"ok\"}",
+        "why": "The decorator maps GET /health to the function. FastAPI serializes the returned dictionary."
+      },
+      {
+        "code": "from fastapi import FastAPI\napp = FastAPI()\n\n@app.get(\"/applications/{application_id}\")\ndef application(application_id: int):\n    return {\"id\": application_id}",
+        "output": "GET /applications/3 → 200. GET /applications/abc → 422.",
+        "why": "FastAPI converts 3 to an integer and rejects abc before your handler runs."
+      }
+    ],
+    "mistake": "The example echoes an ID. Add a database lookup and return a 404 for a missing record in a real application.",
+    "task": "Add GET /applications that responds with an empty items list.",
+    "solution": "from fastapi import FastAPI\napp = FastAPI()\n\n@app.get(\"/applications\")\ndef applications():\n    return {\"items\": []}",
+    "question": "What happens if a path parameter declared as int cannot be converted?",
+    "answer": "FastAPI returns a validation error before calling the handler.",
+    "choices": [
+      "The server silently replaces it with zero.",
+      "FastAPI returns a validation error before calling the handler.",
+      "The request always returns an HTTP redirect."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Backend",
+    "title": "Build your first Flask route",
+    "level": "Foundation",
+    "intro": "Flask connects HTTP requests to Python functions. A route tells Flask how to match the URL. A view function returns the response for that route.",
+    "analogy": "Predict each example before running it. Then change one input and compare the new output with your prediction.",
+    "rules": [
+      "Install Flask in a virtual environment and save the code as app.py.",
+      "Run python -m flask --app app run for local practice.",
+      "In a Flask route such as /items/<int:item_id>, the converter matches integer segments and passes them into the function."
+    ],
+    "examples": [
+      {
+        "code": "from flask import Flask\napp = Flask(__name__)\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}",
+        "output": "GET /health → 200, {\"status\":\"ok\"}",
+        "why": "The app object holds the route registrations. Returning a dictionary creates a JSON response."
+      },
+      {
+        "code": "from flask import Flask\napp = Flask(__name__)\n\n@app.get(\"/items/<int:item_id>\")\ndef item(item_id):\n    return {\"id\": item_id}",
+        "output": "GET /items/7 → 200. GET /items/abc → 404.",
+        "why": "The integer converter matches 7. The path with abc does not match this route."
+      }
+    ],
+    "mistake": "Flask's development server is for local testing. Use a production server when deploying.",
+    "task": "Write a GET /ready route returning a JSON object with ready set to true.",
+    "solution": "from flask import Flask\napp = Flask(__name__)\n\n@app.get(\"/ready\")\ndef ready():\n    return {\"ready\": True}",
+    "question": "How does a Flask route connect a URL to Python?",
+    "answer": "It registers a view function for a URL pattern and one or more HTTP methods.",
+    "choices": [
+      "It creates a separate process for every URL.",
+      "It registers a view function for a URL pattern and one or more HTTP methods.",
+      "It converts every request into a database query."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Python",
+    "title": "Write tests before changing a function",
+    "level": "Foundation",
+    "intro": "A test checks observable behaviour. Give your function a known input and compare the returned result with the expected result.",
+    "analogy": "Treat a test as a small agreement. If the implementation changes but the agreement stays true, your callers still get the result they expect.",
+    "rules": [
+      "Test a typical input and at least one boundary case.",
+      "Use returning functions so tests can compare the result directly.",
+      "An assertion that fails raises AssertionError. Keep production input validation explicit."
+    ],
+    "examples": [
+      {
+        "code": "def count_open(statuses):\n    return statuses.count('Open')\n\nassert count_open(['Closed', 'Open', 'Open']) == 2\nprint('pass')",
+        "output": "pass",
+        "why": "The assertion checks the result before the program prints pass."
+      },
+      {
+        "code": "def count_open(statuses):\n    return statuses.count('Open')\n\nassert count_open([]) == 0\nprint('empty case passed')",
+        "output": "empty case passed",
+        "why": "The empty list has no matches. This catches implementations that assume an item exists."
+      }
+    ],
+    "mistake": "If you only test one example, a function with a hard-coded answer can pass.",
+    "task": "Write two assertions for a function that caps a mark at 100. Test 85 and 130.",
+    "solution": "def cap_mark(mark):\n    return min(mark, 100)\n\nassert cap_mark(85) == 85\nassert cap_mark(130) == 100",
+    "question": "What is a boundary test?",
+    "answer": "It checks behaviour at or near a limit where the result may change.",
+    "choices": [
+      "It checks only the most common input.",
+      "It checks behaviour at or near a limit where the result may change.",
+      "It checks the visual layout of the program."
+    ],
+    "correct": 1
   }
 ];

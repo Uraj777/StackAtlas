@@ -418,6 +418,23 @@ import { StudyState } from '../core/study-state';
       <!-- ===================== TAB 2: RESUME DEFENSE STUDIO ===================== -->
       @if (activeTab() === 'resume') {
         <div class="space-y-10" data-testid="resume-defense-studio">
+          <section class="rounded-xl border border-slate-300 dark:border-slate-700 p-5 sm:p-7" aria-labelledby="verified-project-evidence">
+            <h2 id="verified-project-evidence" class="text-xl font-semibold">Project answers backed by source code</h2>
+            <div class="mt-4 grid gap-5 md:grid-cols-2">
+              <article class="space-y-2">
+                <h3 class="font-semibold">TerraVault · Flask app factory</h3>
+                <p class="text-sm leading-6">The entry point calls <code>create_app</code>. The factory sets up SQLAlchemy, migrations, Flask-Login and CSRF protection, then registers main, wiki, admin and community blueprints.</p>
+                <p class="text-sm"><strong>Practise:</strong> Explain why you would initialize extensions inside a factory and how a blueprint gets its URL prefix.</p>
+                <p class="text-sm"><a class="underline" href="https://github.com/Uraj777/TerraVault/blob/deployment-ready/run.py" target="_blank" rel="noopener">Entry point</a> · <a class="underline" href="https://github.com/Uraj777/TerraVault/blob/deployment-ready/app/__init__.py" target="_blank" rel="noopener">Factory and registration</a></p>
+              </article>
+              <article class="space-y-2">
+                <h3 class="font-semibold">myMentor · FastAPI routing and health checks</h3>
+                <p class="text-sm leading-6">The app mounts goals, tasks and other routers under the configured API prefix. The health handler receives a database session through <code>Depends(get_db)</code> and tries a database query.</p>
+                <p class="text-sm"><strong>Practise:</strong> Explain what the database dependency supplies. Then propose how the readiness endpoint should respond when the database check fails.</p>
+                <p class="text-sm"><a class="underline" href="https://github.com/Uraj777/myMentor/blob/main/backend/app/main.py" target="_blank" rel="noopener">Routes and health handler</a></p>
+              </article>
+            </div>
+          </section>
           <section class="p-6 sm:p-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5">
             <p class="rounded-lg bg-amber-50 dark:bg-slate-800 p-4 text-sm leading-relaxed">These scripts are practice drafts. Check every technology, contribution and metric against your current resume and repository before saying it. Remove anything you cannot demonstrate.</p>
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
