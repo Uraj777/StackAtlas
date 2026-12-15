@@ -394,7 +394,7 @@ const APTITUDE_QUESTIONS: TimedMockQuestion[] = [
 ];
 
 function pickDomainQuestions(slugs: string[], count: number): TimedMockQuestion[] {
-  const all = flattenAllQuestions(DOMAIN_BOOKS);
+  const all = flattenAllQuestions(DOMAIN_BOOKS).filter(question => question.options.length === 4);
   const bySlug = new Map<string, TimedMockQuestion[]>();
   for (const slug of slugs) {
     const book = DOMAIN_BOOKS.find((b) => b.slug === slug);
