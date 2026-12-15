@@ -22,12 +22,12 @@ import {
 } from './study-engine';
 import { executeSqlOnFreshDb, verifyChallengeSql } from './sql-lab-engine';
 
-test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 50/50 mini-projects, visuals, worked examples, flashcards, resume defenses, and 350 interview MCQs', () => {
+test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 10 foundation chapters and 360 checkpoints', () => {
   assert.equal(DOMAIN_BOOKS.length, 13);
   const allChapters = DOMAIN_BOOKS.flatMap((d) => d.chapters);
-  assert.equal(allChapters.length, 50);
+  assert.equal(allChapters.length, 60);
   const allQuestions = flattenAllQuestions(DOMAIN_BOOKS);
-  assert.equal(allQuestions.length, 350);
+  assert.equal(allQuestions.length, 360);
 
   let resumeDefenseCount = 0;
   let sqlLabBannerCount = 0;
@@ -36,6 +36,12 @@ test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 50/5
     assert.ok(book.trackGroup, `Missing trackGroup for ${book.slug}`);
     assert.ok(book.trackLabel, `Missing trackLabel for ${book.slug}`);
     for (const ch of book.chapters) {
+      if (ch.foundationPractice) {
+        assert.equal(ch.foundationPractice.examples.length, 2);
+        assert.ok(ch.foundationPractice.solution);
+        assert.ok(ch.quiz.length);
+        continue;
+      }
       assert.ok(ch.plainEnglishGuide, `Missing plainEnglishGuide for ${ch.id}`);
       assert.ok(ch.plainEnglishGuide.glossary.length >= 5, `Short glossary for ${ch.id}`);
       assert.ok(ch.conceptVisual, `Missing conceptVisual for ${ch.id}`);
@@ -156,8 +162,8 @@ test('computeDomainProgress and computeOverallStats calculate completion and acc
   const completed = new Set<string>([
     getChapterKey('fullstack-java', 'jvm-concurrency'),
   ]);
-  const firstQ = javaBook.chapters[0].quiz[0];
-  const secondQ = javaBook.chapters[0].quiz[1];
+  const firstQ = javaBook.chapters.find((chapter) => !chapter.foundationPractice)!.quiz[0];
+  const secondQ = javaBook.chapters.find((chapter) => !chapter.foundationPractice)!.quiz[1];
 
   const answers: Record<string, number> = {
     [firstQ.id]: firstQ.correctIndex,
@@ -175,8 +181,8 @@ test('computeDomainProgress and computeOverallStats calculate completion and acc
   const overall = computeOverallStats(DOMAIN_BOOKS, completed, answers);
   assert.equal(overall.completedChapters, 1);
   assert.equal(overall.totalDomains, 13);
-  assert.equal(overall.totalChapters, 50);
-  assert.equal(overall.totalQuestions, 350);
+  assert.equal(overall.totalChapters, 60);
+  assert.equal(overall.totalQuestions, 360);
   assert.equal(overall.accuracyPercent, 50);
 });
 

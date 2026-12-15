@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/pyodide/v0.27.7/full/ blob:; connect-src https://cdn.jsdelivr.net/pyodide/v0.27.7/full/; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>Isolated Python Lab</title>
+<script type="text/plain" id="worker">
+const runtimeUrl = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+self.onmessage = async ({ data }) => {
+  const send = self.postMessage.bind(self);
+  try {
+    const { loadPyodide } = await import(runtimeUrl + 'pyodide.mjs');
+    const python = await loadPyodide({ indexURL: runtimeUrl });
+    send({ phase: 'ready' });
+    python.setStdout({ batched() {} });
+    python.setStderr({ batched() {} });
+    python.globals.set('_submission', data.code);
+    python.globals.set('_fixture', data.fixture);
+    python.globals.set('_cases_json', JSON.stringify(data.cases));
+    const result = python.runPython(`
+import json
+
+def grade(code, fixture, cases):
+    results = []
+    compiled = compile(code, "<your solution>", "exec")
+    helpers = compile(fixture, "<test helpers>", "exec")
+    for case in cases:
+        scope = {}
+        exec(helpers, scope)
+        try:
+            exec(compiled, scope)
+            actual = eval(case["expression"], scope)
+            expected = eval(case["expected"], {})
+            results.append({"pass": bool(actual == expected), "actual": repr(actual)[:400]})
+        except Exception as err:
+            results.append({"pass": False, "actual": (type(err).__name__ + ": " + str(err))[:400]})
+    return json.dumps(results)
+
+grade(_submission, _fixture, json.loads(_cases_json))
+`);
+    send({ phase: 'done', results: JSON.parse(result) });
+  } catch (error) {
+    send({ phase: 'error', message: String(error).slice(0, 1200) });
+  }
+};
+</script>
+<script>
+addEventListener('message', function start(event) {
+  if (event.source !== parent || !event.ports[0]) return;
+  removeEventListener('message', start);
+  const port = event.ports[0];
+  const url = URL.createObjectURL(new Blob([document.getElementById('worker').textContent], { type: 'text/javascript' }));
+  const worker = new Worker(url, { type: 'module' });
+  let timeout = setTimeout(() => finish({ phase: 'error', message: 'Python took too long to start. Check that the CDN is reachable.' }), 45000);
+
+  function finish(result) {
+    clearTimeout(timeout);
+    worker.terminate();
+    URL.revokeObjectURL(url);
+    port.postMessage(result);
+    port.close();
+  }
+  worker.onmessage = ({ data }) => {
+    if (data.phase === 'ready') {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => finish({ phase: 'error', message: 'Execution timed out. Look for an infinite loop or a missing base case.' }), 4000);
+      port.postMessage({ phase: 'ready' });
+    } else {
+      finish(data);
+    }
+  };
+  worker.onerror = (error) => finish({ phase: 'error', message: error.message || 'Could not start Python.' });
+  worker.postMessage(event.data);
+});
+</script>

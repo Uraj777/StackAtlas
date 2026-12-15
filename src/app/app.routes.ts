@@ -7,7 +7,8 @@ export const routes: Routes = [
   },
   {
     path: 'guided',
-    loadComponent: () => import('./pages/guided-foundations').then((m) => m.GuidedFoundationsPage),
+    redirectTo: 'book/foundation-python-oop/python-first-program',
+    pathMatch: 'full',
   },
   {
     path: 'book/:slug',

@@ -6,11 +6,12 @@ import {
   DsaTier,
   PYTHON_DRILLS,
 } from '../data/dsa-must75';
+import { PythonDsaLab } from '../components/python-dsa-lab';
 import { StudyState } from '../core/study-state';
 
 @Component({
   selector: 'app-practice-hub',
-  imports: [MatIconModule],
+  imports: [MatIconModule, PythonDsaLab],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-12 space-y-8">
@@ -318,67 +319,10 @@ import { StudyState } from '../core/study-state';
               }
             </div>
 
-            <!-- Interactive Live JS Scratchpad -->
-            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 class="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                    Live Browser Scratchpad (JavaScript)
-                  </h3>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                    Test your dry-run logic right here—write a <code class="font-tech">return</code> statement and click Run.
-                  </p>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button
-                    type="button"
-                    (click)="resetScratchpad()"
-                    class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
-                  >
-                    <mat-icon class="!text-[15px] !w-[15px] !h-[15px]">restart_alt</mat-icon>
-                    <span>Reset</span>
-                  </button>
-                  <button
-                    type="button"
-                    (click)="runScratchpad()"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-blue-600 text-white hover:bg-slate-800 dark:hover:bg-blue-500 whitespace-nowrap shrink-0"
-                  >
-                    <mat-icon class="!text-[15px] !w-[15px] !h-[15px]">play_arrow</mat-icon>
-                    <span>Run Code</span>
-                  </button>
-                </div>
-              </div>
-
-              <textarea
-                [value]="scratchCode()"
-                (input)="onScratchInput($event)"
-                rows="6"
-                spellcheck="false"
-                aria-label="JavaScript scratchpad editor"
-                class="w-full p-3.5 rounded-xl bg-slate-950 text-slate-100 font-tech text-xs leading-relaxed border border-slate-800 focus:outline-none focus:border-blue-500"
-              ></textarea>
-
-              @if (scratchOutput() !== null) {
-                <div
-                  class="px-4 py-3 rounded-lg border text-xs font-tech"
-                  [class.bg-emerald-50]="!scratchError()"
-                  [class.dark:bg-emerald-950/30]="!scratchError()"
-                  [class.border-emerald-200]="!scratchError()"
-                  [class.dark:border-emerald-900]="!scratchError()"
-                  [class.text-emerald-900]="!scratchError()"
-                  [class.dark:text-emerald-200]="!scratchError()"
-                  [class.bg-red-50]="scratchError()"
-                  [class.dark:bg-red-950/30]="scratchError()"
-                  [class.border-red-200]="scratchError()"
-                  [class.dark:border-red-900]="scratchError()"
-                  [class.text-red-800]="scratchError()"
-                  [class.dark:text-red-300]="scratchError()"
-                  data-testid="scratch-output"
-                >
-                  <span class="font-semibold mr-2">{{ scratchError() ? 'Error:' : 'Output:' }}</span>{{ scratchOutput() }}
-                </div>
-              }
-            </div>
+            <app-python-dsa-lab [problemId]="cur.id" (passed)="markTested($event)" />
+            <button type="button" (click)="nextProblem()" [disabled]="!canAdvance()"
+              class="rounded-lg bg-blue-700 px-4 py-2 text-white disabled:opacity-50">Next problem</button>
+            <p class="text-sm">Pass both Python cases to continue in sequence. Use the problem list to jump to a specific topic.</p>
           </section>
         </div>
       }
@@ -453,12 +397,10 @@ export class PracticeHubPage {
   readonly patterns = Array.from(new Set(DSA_MUST_75.map((p) => p.pattern))).sort();
 
   readonly activeProblem = signal<DsaProblem>(DSA_MUST_75[0]);
-  readonly showSolution = signal<boolean>(true);
+  readonly showSolution = signal<boolean>(false);
   readonly copiedFlag = signal<boolean>(false);
 
-  readonly scratchCode = signal<string>(DSA_MUST_75[0].jsStarter ?? this.defaultStarter(DSA_MUST_75[0]));
-  readonly scratchOutput = signal<string | null>(null);
-  readonly scratchError = signal<boolean>(false);
+  readonly passedThisSession = signal<string | null>(null);
 
   readonly filteredProblems = computed(() => {
     const tier = this.selectedTier();
@@ -504,36 +446,26 @@ export class PracticeHubPage {
 
   selectProblem(problem: DsaProblem): void {
     this.activeProblem.set(problem);
-    this.scratchCode.set(problem.jsStarter ?? this.defaultStarter(problem));
-    this.scratchOutput.set(null);
-    this.scratchError.set(false);
+    this.showSolution.set(false);
+    this.passedThisSession.set(null);
     this.copiedFlag.set(false);
   }
 
-  onScratchInput(event: Event): void {
-    const el = event.target as HTMLTextAreaElement;
-    this.scratchCode.set(el.value);
+  canAdvance(): boolean {
+    const index = this.filteredProblems().findIndex(problem => problem.id === this.activeProblem().id);
+    return this.passedThisSession() === this.activeProblem().id && index >= 0 && index < this.filteredProblems().length - 1;
   }
 
-  resetScratchpad(): void {
-    const cur = this.activeProblem();
-    this.scratchCode.set(cur.jsStarter ?? this.defaultStarter(cur));
-    this.scratchOutput.set(null);
-    this.scratchError.set(false);
+  markTested(id: string): void {
+    this.passedThisSession.set(id);
+    if (!this.state.isDsaSolved(id)) this.state.toggleDsaSolved(id);
   }
 
-  runScratchpad(): void {
-    try {
-      const fn = new Function(this.scratchCode());
-      const result = fn();
-      this.scratchError.set(false);
-      this.scratchOutput.set(
-        result === undefined ? 'Executed (no return value)' : JSON.stringify(result),
-      );
-    } catch (err) {
-      this.scratchError.set(true);
-      this.scratchOutput.set(err instanceof Error ? err.message : String(err));
-    }
+  nextProblem(): void {
+    if (!this.canAdvance()) return;
+    const list = this.filteredProblems();
+    const index = list.findIndex(problem => problem.id === this.activeProblem().id);
+    this.selectProblem(list[index + 1]);
   }
 
   copyText(text: string): void {
@@ -548,7 +480,4 @@ export class PracticeHubPage {
     return String(n).padStart(2, '0');
   }
 
-  private defaultStarter(problem: DsaProblem): string {
-    return `// Quick JS dry-run for #${problem.number}: ${problem.title}\n// Write your helper and return a sample test output:\nreturn "${problem.title} ready";`;
-  }
 }

@@ -38,7 +38,7 @@ interface TrackFilterOption {
           </div>
 
           <div class="mt-8 flex flex-wrap items-center gap-4">
-            <a routerLink="/guided" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl bg-blue-700 text-white hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2">Start from the basics</a>
+            <a [routerLink]="['/book', 'foundation-python-oop', 'python-first-program']" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl bg-blue-700 text-white hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2">Start from the basics</a>
             <a
               [routerLink]="resumeRoute()"
               class="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-xl bg-slate-900 dark:bg-blue-600 text-white hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
@@ -127,7 +127,7 @@ interface TrackFilterOption {
             Pair Core Foundation + any Specialized Stack with Must-75 DSA, Live SQL &amp; Timed Mocks
           </h2>
           <p class="text-sm text-slate-600 dark:text-slate-300">
-            Drill Tier 1–3 DSA patterns with a live JS runner, practise 25 SQL challenges in the browser, and
+            Drill Tier 1–3 DSA patterns with a Python test bench, practise 25 SQL challenges in the browser, and
             rehearse timed placement exams alongside your TerraVault &amp; myMentor resume defense.
           </p>
         </div>

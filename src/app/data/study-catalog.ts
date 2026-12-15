@@ -7,6 +7,7 @@ import {
   StudyPath,
   TrackGroup,
 } from '../core/models';
+import { GUIDED_LESSONS } from './guided-foundations';
 import { DOMAINS_FOUNDATION } from './domains-foundation';
 import { FOUNDATION_DBMS_EXTRA_CHAPTERS, FOUNDATION_PY_EXTRA_CHAPTERS } from './domains-foundation-extra';
 import { DOMAINS_PYTHON_BACKEND } from './domains-python-backend';
@@ -38,8 +39,40 @@ const ALL_DEPTH_PACKS: Record<string, ChapterDepthPack> = {
   ...DEPTH_CLOUD_SYSDESIGN,
 };
 
+const FOUNDATION_IDS: Record<string, string[]> = {
+  Python: ['python-first-program','python-variables-input','python-decisions','python-loops-collections','python-functions','python-files-tracker'],
+  SQL: ['sql-select-where','sql-first-joins'],
+  Java: ['java-first-program','java-first-classes'],
+};
+
+function foundationChapters(track: string, domainSlug: string): BookChapter[] {
+  return GUIDED_LESSONS.filter(lesson => lesson.track === track).map((lesson, index) => {
+    const id = FOUNDATION_IDS[track][index];
+    return {
+      id, number: String(index + 1), title: lesson.title, estimatedMinutes: 20,
+      mentalModel: lesson.intro, interviewerFocus: lesson.question,
+      concepts: [{ heading: 'How it works', body: lesson.analogy, steps: lesson.rules, keyTakeaway: lesson.rules[0] }],
+      diagram: {
+        id: id + '-examples', title: 'Trace the example', subtitle: lesson.title,
+        modes: [{ label: 'Read', description: 'Read the example.' }, { label: 'Predict', description: 'Predict the output.' }],
+        slider: { label: 'Example', unit: '', min: 1, max: 2, step: 1, defaultValue: 1 },
+        nodes: [], edges: [], steps: [],
+      },
+      comparisonTitle: '', comparisonHeaders: ['', '', ''], comparisonRows: [],
+      codeBlueprint: { title: 'Worked example', language: track.toLowerCase(), snippet: lesson.examples[0].code, explanation: lesson.examples[0].why },
+      pitfalls: [lesson.mistake],
+      quiz: [{ id: id + '-check', domainSlug, chapterId: id, difficulty: 'Foundational', prompt: lesson.question, options: lesson.choices, correctIndex: lesson.correct, rationale: lesson.answer }],
+      vivaPrompts: [{ id: id + '-viva', question: lesson.question, modelAnswer: lesson.answer, likelyFollowUp: 'Walk through one example and explain its result.' }],
+      foundationPractice: { examples: lesson.examples, task: lesson.task, solution: lesson.solution },
+    };
+  });
+}
+
 const PREPEND_CHAPTERS_BY_SLUG: Record<string, BookChapter[]> = {
   'cloud-devops': [CLOUD_DOCKER_CHAPTER],
+  'foundation-python-oop': foundationChapters('Python', 'foundation-python-oop'),
+  'foundation-dbms-os': foundationChapters('SQL', 'foundation-dbms-os'),
+  'fullstack-java': foundationChapters('Java', 'fullstack-java'),
 };
 
 const EXTRA_CHAPTERS_BY_SLUG: Record<string, BookChapter[]> = {
@@ -562,7 +595,8 @@ function enrichDomainBook(book: DomainBook): DomainBook {
   return {
     ...book,
     editionNumber: trackMeta?.editionNumber ?? book.editionNumber,
-    sprintHours: UPDATED_SPRINT_HOURS[book.slug] ?? book.sprintHours,
+    sprintHours: (UPDATED_SPRINT_HOURS[book.slug] ?? book.sprintHours)
+      + prependedChapters.filter(chapter => chapter.foundationPractice).reduce((hours, chapter) => hours + chapter.estimatedMinutes / 60, 0),
     trackGroup: book.trackGroup ?? trackMeta?.trackGroup,
     trackLabel: book.trackLabel ?? trackMeta?.trackLabel,
     chapters: combinedChapters.map((chapter, index) => {

@@ -15,6 +15,7 @@ import { StudyState } from '../core/study-state';
 import { InteractiveDiagram } from '../components/interactive-diagram';
 import { ConceptVisual } from '../components/concept-visual';
 import { ChapterQuiz } from '../components/chapter-quiz';
+import { handbookReadingSource } from '../data/handbook-sources';
 import { RichText } from '../components/rich-text';
 
 @Component({
@@ -471,9 +472,9 @@ import { RichText } from '../components/rich-text';
             }
 
             <!-- Interactive Two-Zone Visual Architecture Simulator -->
-            <div id="interactive-lab">
-              <app-interactive-diagram [spec]="chapter.diagram" />
-            </div>
+            @if (!chapter.foundationPractice) {
+              <div id="interactive-lab"><app-interactive-diagram [spec]="chapter.diagram" /></div>
+            }
 
             <!-- Bespoke Textbook Visual Infographic -->
             @if (chapter.conceptVisual; as visual) {
@@ -684,6 +685,27 @@ import { RichText } from '../components/rich-text';
               </section>
             }
 
+            @if (chapter.foundationPractice; as practice) {
+              <section class="space-y-5" aria-label="Worked examples and practice">
+                @for (example of practice.examples; track $index) {
+                  <article class="space-y-3 rounded-xl border border-slate-300 dark:border-slate-700 p-4 sm:p-5">
+                    <h2 class="text-xl font-semibold">Worked example {{ $index + 1 }}</h2>
+                    <pre class="overflow-x-auto rounded-lg bg-slate-950 text-white p-4 text-sm"><code>{{ example.code }}</code></pre>
+                    <p class="text-sm font-semibold">Expected result</p>
+                    <pre class="overflow-x-auto whitespace-pre-wrap text-sm">{{ example.output }}</pre>
+                    <p class="leading-7">{{ example.why }}</p>
+                  </article>
+                }
+                <article class="space-y-3 rounded-xl bg-blue-50 dark:bg-slate-800 p-4 sm:p-5">
+                  <h2 class="text-xl font-semibold">Try it yourself</h2>
+                  <p class="leading-7">{{ practice.task }}</p>
+                  <details>
+                    <summary class="cursor-pointer font-semibold">Reveal solution</summary>
+                    <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-950 text-white p-4 text-sm"><code>{{ practice.solution }}</code></pre>
+                  </details>
+                </article>
+              </section>
+            } @else {
             <!-- Architectural Trade-Off Comparison Table -->
             <section class="space-y-4" aria-label="Trade-off comparison matrix">
               <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">
@@ -755,6 +777,8 @@ import { RichText } from '../components/rich-text';
                 <app-rich-text [text]="chapter.codeBlueprint.explanation" />
               </p>
             </section>
+
+            }
 
             <!-- Common Fresher Interview Traps -->
             <section class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
@@ -833,12 +857,17 @@ import { RichText } from '../components/rich-text';
               </section>
             }
 
+            @if (readingSource(domain.slug); as source) {
+              <a class="inline-block underline text-blue-700 dark:text-blue-300" [href]="source.url" target="_blank" rel="noopener">{{ source.label }} ↗</a>
+            }
             <!-- End-of-Topic Interview Quiz, Oral Viva & Flashcards -->
+            <div id="chapter-checkpoint">
             <app-chapter-quiz
               [questions]="chapter.quiz"
               [vivaPrompts]="chapter.vivaPrompts"
               [flashcards]="chapter.flashcards ?? []"
             />
+            </div>
 
             <!-- Chapter Pagination Footer -->
             <nav
@@ -860,7 +889,9 @@ import { RichText } from '../components/rich-text';
                 <div></div>
               }
 
-              @if (nextChapter(); as next) {
+              @if (!checkpointReady()) {
+                <button type="button" (click)="scrollToSection('chapter-checkpoint')" class="rounded-xl bg-blue-700 px-4 py-3 text-white">Pass the checkpoint to continue (70%)</button>
+              } @else if (nextChapter(); as next) {
                 <a
                   [routerLink]="['/book', domain.slug, next.id]"
                   class="inline-flex items-center justify-end gap-2 px-4 py-3 rounded-xl bg-slate-900 dark:bg-blue-600 text-sm text-white hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors"
@@ -924,6 +955,16 @@ export class BookReaderPage {
     const chapterId = map?.get('chapterId') ?? undefined;
     return findChapter(DOMAIN_BOOKS, slug, chapterId);
   });
+
+  readonly checkpointReady = computed(() => {
+    const view = this.resolved();
+    if (!view || this.state.isCompleted(view.domain.slug, view.chapter.id)) return true;
+    const answers = this.state.quizAnswers();
+    return view.chapter.quiz.every((question) => answers[question.id] !== undefined)
+      && view.chapter.quiz.filter((question) => answers[question.id] === question.correctIndex).length >= Math.ceil(view.chapter.quiz.length * 0.7);
+  });
+
+  readonly readingSource = handbookReadingSource;
 
   readonly prevChapter = computed(() => {
     const view = this.resolved();

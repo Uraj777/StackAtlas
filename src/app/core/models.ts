@@ -228,6 +228,7 @@ export interface BookChapter {
   miniProject?: MiniProjectSpec;
   resumeDefense?: ResumeDefenseNote;
   sqlLabRecommended?: boolean;
+  foundationPractice?: { examples: { code: string; output: string; why: string }[]; task: string; solution: string };
   comparisonTitle: string;
   comparisonHeaders: [string, string, string];
   comparisonRows: ComparisonRow[];
