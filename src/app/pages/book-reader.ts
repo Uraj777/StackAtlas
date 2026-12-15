@@ -594,6 +594,7 @@ import { RichText } from '../components/rich-text';
                 </div>
 
                 <div class="p-6 space-y-4">
+                  <p class="rounded-lg bg-amber-50 dark:bg-slate-800 p-3 text-sm">This is a practice draft. Confirm project details and metrics before using them in an interview.</p>
                   <div class="space-y-1">
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Likely Interviewer Question
@@ -605,7 +606,7 @@ import { RichText } from '../components/rich-text';
 
                   <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                      Your 45-Second Spoken Answer
+                      Practice answer · verify before using
                     </p>
                     <p class="text-sm leading-relaxed text-slate-800 dark:text-slate-200">
                       <app-rich-text [text]="defense.spokenScript" />
@@ -614,7 +615,7 @@ import { RichText } from '../components/rich-text';
 
                   <div class="space-y-1.5">
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      Concrete Proof Points to Cite
+                      Claims to verify against your code and resume
                     </p>
                     <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 dark:text-slate-300">
                       @for (metric of defense.metricsToCite; track metric) {
