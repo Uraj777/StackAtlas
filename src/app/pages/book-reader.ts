@@ -244,6 +244,7 @@ import { RichText } from '../components/rich-text';
                   <button
                     type="button"
                     (click)="state.toggleCompleted(domain.slug, chapter.id)"
+                    [disabled]="!checkpointReady()"
                     [attr.aria-pressed]="completed"
                     class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0"
                     [class.bg-emerald-700]="completed"
@@ -894,6 +895,7 @@ import { RichText } from '../components/rich-text';
               } @else if (nextChapter(); as next) {
                 <a
                   [routerLink]="['/book', domain.slug, next.id]"
+                  (click)="completeCurrent()"
                   class="inline-flex items-center justify-end gap-2 px-4 py-3 rounded-xl bg-slate-900 dark:bg-blue-600 text-sm text-white hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors"
                 >
                   <div class="text-right">
@@ -987,6 +989,13 @@ export class BookReaderPage {
         this.cheatSheetOpen.set(false);
       }
     });
+  }
+
+  completeCurrent(): void {
+    const view = this.resolved();
+    if (view && this.checkpointReady() && !this.state.isCompleted(view.domain.slug, view.chapter.id)) {
+      this.state.toggleCompleted(view.domain.slug, view.chapter.id);
+    }
   }
 
   scrollToSection(sectionId: string): void {

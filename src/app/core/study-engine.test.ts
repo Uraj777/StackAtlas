@@ -22,12 +22,12 @@ import {
 } from './study-engine';
 import { executeSqlOnFreshDb, verifyChallengeSql } from './sql-lab-engine';
 
-test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 10 foundation chapters and 360 checkpoints', () => {
+test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 22 foundation chapters and 372 checkpoints', () => {
   assert.equal(DOMAIN_BOOKS.length, 13);
   const allChapters = DOMAIN_BOOKS.flatMap((d) => d.chapters);
-  assert.equal(allChapters.length, 60);
+  assert.equal(allChapters.length, 72);
   const allQuestions = flattenAllQuestions(DOMAIN_BOOKS);
-  assert.equal(allQuestions.length, 360);
+  assert.equal(allQuestions.length, 372);
 
   let resumeDefenseCount = 0;
   let sqlLabBannerCount = 0;
@@ -61,24 +61,24 @@ test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 10 f
 
   const sysDesignBook = DOMAIN_BOOKS.find((b) => b.slug === 'system-design');
   assert.ok(sysDesignBook);
-  assert.equal(sysDesignBook.chapters.length, 5);
+  assert.equal(sysDesignBook.chapters.length, 6);
 
   const cloudBook = DOMAIN_BOOKS.find((b) => b.slug === 'cloud-devops');
   assert.ok(cloudBook);
-  assert.equal(cloudBook.chapters.length, 4);
-  assert.equal(cloudBook.chapters[0].id, 'docker-deep-dive-compose');
+  assert.equal(cloudBook.chapters.length, 5);
+  assert.equal(cloudBook.chapters[0].id, 'docker-first-container');
   assert.deepEqual(
     cloudBook.chapters.map((c) => c.number),
-    ['01', '02', '03', '04'],
+    ['01', '02', '03', '04', '05'],
   );
 
   const hrBook = DOMAIN_BOOKS.find((b) => b.slug === 'hr-behavioral');
   assert.ok(hrBook);
-  assert.equal(hrBook.chapters.length, 3);
+  assert.equal(hrBook.chapters.length, 4);
 
   const itsmBook = DOMAIN_BOOKS.find((b) => b.slug === 'service-desk-itsm');
   assert.ok(itsmBook);
-  assert.equal(itsmBook.chapters.length, 3);
+  assert.equal(itsmBook.chapters.length, 4);
 
   assert.ok(STUDY_PATHS.length >= 10);
   for (const path of STUDY_PATHS) {
@@ -172,8 +172,8 @@ test('computeDomainProgress and computeOverallStats calculate completion and acc
 
   const progress = computeDomainProgress(javaBook, completed, answers);
   assert.equal(progress.completedCount, 1);
-  assert.equal(progress.totalChapters, 5);
-  assert.equal(progress.percentComplete, 20);
+  assert.equal(progress.totalChapters, 7);
+  assert.equal(progress.percentComplete, 14);
   assert.equal(progress.quizAnswered, 2);
   assert.equal(progress.quizCorrect, 1);
   assert.equal(progress.quizAccuracy, 50);
@@ -181,8 +181,8 @@ test('computeDomainProgress and computeOverallStats calculate completion and acc
   const overall = computeOverallStats(DOMAIN_BOOKS, completed, answers);
   assert.equal(overall.completedChapters, 1);
   assert.equal(overall.totalDomains, 13);
-  assert.equal(overall.totalChapters, 60);
-  assert.equal(overall.totalQuestions, 360);
+  assert.equal(overall.totalChapters, 72);
+  assert.equal(overall.totalQuestions, 372);
   assert.equal(overall.accuracyPercent, 50);
 });
 
@@ -193,7 +193,7 @@ test('gradeQuizAnswer, findChapter, and splitInlineCode behave deterministically
 
   const exact = findChapter(DOMAIN_BOOKS, 'system-design', 'mysql-internals-indexing-tuning');
   assert.ok(exact);
-  assert.equal(exact.chapterIndex, 3);
+  assert.equal(exact.chapterIndex, 4);
 
   const segments = splitInlineCode('Use `JOIN FETCH` instead of `LAZY` loops.');
   assert.deepEqual(segments, [

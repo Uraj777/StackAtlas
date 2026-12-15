@@ -41,7 +41,17 @@ const ALL_DEPTH_PACKS: Record<string, ChapterDepthPack> = {
 
 const FOUNDATION_IDS: Record<string, string[]> = {
   Python: ['python-first-program','python-variables-input','python-decisions','python-loops-collections','python-functions','python-files-tracker'],
-  SQL: ['sql-select-where','sql-first-joins'],
+  SQL: ['sql-select-where','sql-first-joins','os-process-thread-basics'],
+  AI: ['ml-first-evaluation'],
+  Security: ['security-first-permissions'],
+  Design: ['design-first-bottleneck'],
+  Data: ['data-batch-stream'],
+  HR: ['hr-first-project-story'],
+  Support: ['itsm-first-triage'],
+  Web: ['js-values-loops','html-css-first-page'],
+  Networks: ['network-first-connection'],
+  Backend: ['http-first-request'],
+  Containers: ['docker-first-container'],
   Java: ['java-first-program','java-first-classes'],
 };
 
@@ -69,10 +79,19 @@ function foundationChapters(track: string, domainSlug: string): BookChapter[] {
 }
 
 const PREPEND_CHAPTERS_BY_SLUG: Record<string, BookChapter[]> = {
-  'cloud-devops': [CLOUD_DOCKER_CHAPTER],
+  'cloud-devops': [...foundationChapters('Containers', 'cloud-devops'), CLOUD_DOCKER_CHAPTER],
   'foundation-python-oop': foundationChapters('Python', 'foundation-python-oop'),
   'foundation-dbms-os': foundationChapters('SQL', 'foundation-dbms-os'),
   'fullstack-java': foundationChapters('Java', 'fullstack-java'),
+  'ai-ml': foundationChapters('AI', 'ai-ml'),
+  cybersecurity: foundationChapters('Security', 'cybersecurity'),
+  'system-design': foundationChapters('Design', 'system-design'),
+  'big-data': foundationChapters('Data', 'big-data'),
+  'hr-behavioral': foundationChapters('HR', 'hr-behavioral'),
+  'service-desk-itsm': foundationChapters('Support', 'service-desk-itsm'),
+  'fullstack-js': foundationChapters('Web', 'fullstack-js'),
+  'network-security': foundationChapters('Networks', 'network-security'),
+  'branch-python-backend': foundationChapters('Backend', 'branch-python-backend'),
 };
 
 const EXTRA_CHAPTERS_BY_SLUG: Record<string, BookChapter[]> = {

@@ -350,6 +350,425 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       "Runs every method"
     ],
     "correct": 0
+  },
+  {
+    "track": "Web",
+    "title": "JavaScript values, conditions and loops",
+    "level": "Foundation",
+    "intro": "JavaScript runs instructions in a browser or a runtime such as Node.js. Start with values and decisions before studying the event loop.",
+    "analogy": "A condition decides which line of a recipe to follow. A loop repeats a step for a whole list of ingredients.",
+    "rules": [
+      "const declares a name you cannot reassign. let allows reassignment.",
+      "=== compares values without converting their types.",
+      "for...of visits the values in an array."
+    ],
+    "examples": [
+      {
+        "code": "const count = 3;\nconsole.log(count === \"3\");",
+        "output": "false",
+        "why": "3 is a number. The quoted value is a string."
+      },
+      {
+        "code": "let total = 0;\nfor (const sales of [2, 4, 1]) {\n  total += sales;\n}\nconsole.log(total);",
+        "output": "7",
+        "why": "The running total becomes 2, then 6, then 7."
+      }
+    ],
+    "mistake": "Use for...of for array values. for...in visits property names.",
+    "task": "Count how many scores are at least 60.",
+    "solution": "let passed = 0;\nfor (const score of [57, 65, 60]) {\n  if (score >= 60) passed++;\n}\nconsole.log(passed);",
+    "question": "What does === compare?",
+    "answer": "It compares without converting operand types.",
+    "choices": [
+      "It always converts numbers to strings.",
+      "It compares without converting operand types.",
+      "It assigns a value."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Web",
+    "title": "What HTML and CSS do",
+    "level": "Foundation",
+    "intro": "HTML labels the parts of a document. CSS describes their presentation. The browser builds the page from both.",
+    "analogy": "HTML is the content and room layout. CSS specifies how those rooms look.",
+    "rules": [
+      "Use headings and paragraphs to give the document structure.",
+      "A CSS selector chooses matching elements. A declaration sets a property value.",
+      "Give a form input a label whose for attribute matches its id."
+    ],
+    "examples": [
+      {
+        "code": "<main>\n  <h1>Job tracker</h1>\n  <p>Save your applications.</p>\n</main>",
+        "output": "A heading followed by a paragraph",
+        "why": "main identifies the main content. h1 labels the page heading."
+      },
+      {
+        "code": "<label for=\"company\">Company</label>\n<input id=\"company\" name=\"company\">\n<style>input { padding: 8px; }</style>",
+        "output": "A labelled field with padding",
+        "why": "The label connects to the input. The CSS selector applies spacing inside the field."
+      }
+    ],
+    "mistake": "A placeholder disappears when you type and does not replace a persistent label.",
+    "task": "Create a labelled role field and add a visible border.",
+    "solution": "<label for=\"role\">Role</label>\n<input id=\"role\" name=\"role\">\n<style>input { border: 2px solid #334155; }</style>",
+    "question": "Why should an input have an explicit label?",
+    "answer": "It gives assistive technologies a name and makes the field easier to identify.",
+    "choices": [
+      "It turns text into a number.",
+      "It gives assistive technologies a name and makes the field easier to identify.",
+      "It automatically validates the input."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Networks",
+    "title": "Connect two computers and follow a request",
+    "level": "Foundation",
+    "intro": "A network lets devices exchange data. Ethernet and Wi-Fi are ways to attach locally. IP addresses and routes help deliver data between networks.",
+    "analogy": "Each office room has a local name. The building address and roads tell you how to reach an office in another building.",
+    "rules": [
+      "Two computers can connect through a switch or a direct Ethernet link with compatible Ethernet hardware.",
+      "Devices on the same subnet can typically communicate locally. A router forwards traffic to other networks.",
+      "DNS resolves names into records such as IP addresses. HTTP describes the request and response."
+    ],
+    "examples": [
+      {
+        "code": "PC A: 192.168.10.10/24\nPC B: 192.168.10.11/24\nBoth connect to the same switch.",
+        "output": "Both are on the 192.168.10.0/24 subnet.",
+        "why": "Their first 24 address bits match. Local forwarding can work without a router if host settings allow it."
+      },
+      {
+        "code": "Browser requests a page at example.com",
+        "output": "DNS resolution may be followed by a connection and an HTTP request.",
+        "why": "Name resolution finds an address. A connection lets the browser send a request. The server returns a response."
+      }
+    ],
+    "mistake": "A successful DNS lookup only shows name resolution. It does not establish that the server responds.",
+    "task": "Explain how two laptops could share data without a Wi-Fi access point.",
+    "solution": "Connect both by Ethernet, assign distinct addresses on the same subnet if DHCP is unavailable, and verify both hosts allow the traffic.",
+    "question": "What forwards traffic between different IP networks?",
+    "answer": "A router forwards packets between IP networks.",
+    "choices": [
+      "A DNS record forwards packets.",
+      "A router forwards packets between IP networks.",
+      "A text editor forwards packets."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "SQL",
+    "title": "Processes, threads and waiting",
+    "level": "Foundation",
+    "intro": "When the OS runs a program, it creates a process. Threads are paths of execution inside a process. A thread can wait while another runs.",
+    "analogy": "A process is a kitchen with its supplies. Threads are cooks sharing that kitchen.",
+    "rules": [
+      "Processes normally have separate virtual address spaces.",
+      "Threads in one process share resources such as its address space.",
+      "The scheduler picks runnable work. Waiting for a disk does not consume a CPU core for the blocked thread."
+    ],
+    "examples": [
+      {
+        "code": "One browser tab requests data while another handles input.",
+        "output": "The browser can remain responsive while waiting for data.",
+        "why": "Execution can continue elsewhere while one task waits."
+      },
+      {
+        "code": "Shared count starts at 0.\nA reads 0. B reads 0.\nA writes 1. B writes 1.",
+        "output": "Final count is 1, despite two attempted increments.",
+        "why": "Read, add and write can interleave. Both workers calculated the same new value."
+      }
+    ],
+    "mistake": "A thread can share data with another thread. That convenience creates the need to coordinate writes.",
+    "task": "Describe one reason to use separate processes and one reason to use threads.",
+    "solution": "Processes provide stronger isolation. Threads can share memory and can be useful for concurrent work in one program.",
+    "question": "Why can threads have race conditions?",
+    "answer": "They can access shared data in an order that changes the result.",
+    "choices": [
+      "Threads never share memory.",
+      "They can access shared data in an order that changes the result.",
+      "The compiler adds one thread for every variable."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Backend",
+    "title": "HTTP requests, responses and JSON",
+    "level": "Foundation",
+    "intro": "A client asks a server for something. HTTP describes the method, path, headers and optional body of a request. The response contains a status and may include data.",
+    "analogy": "Ordering from a menu is a request. The kitchen sends your order or tells you why it cannot fulfil it.",
+    "rules": [
+      "GET asks for a representation. POST usually submits data for processing.",
+      "A JSON object has string keys and values such as strings, numbers, arrays or null.",
+      "200 is a successful response. 404 means the resource was not found or the server chose not to disclose it."
+    ],
+    "examples": [
+      {
+        "code": "GET /applications/7\nAccept: application/json",
+        "output": "200 OK with a JSON representation, if available",
+        "why": "The path identifies a resource. Accept expresses the format the client prefers."
+      },
+      {
+        "code": "POST /applications\nContent-Type: application/json\n\n{\"company\":\"Acme\"}",
+        "output": "201 Created if the server creates a resource",
+        "why": "Content-Type tells the server how to read the body. The JSON object provides a company."
+      }
+    ],
+    "mistake": "Content-Type describes the body being sent. Accept describes preferred response formats.",
+    "task": "Write a request to read application 42 and describe two possible results.",
+    "solution": "GET /applications/42. An existing accessible entry may return 200 and JSON. A missing entry can return 404.",
+    "question": "What does the HTTP status code tell the client?",
+    "answer": "It describes the outcome of the request.",
+    "choices": [
+      "It states the server programming language.",
+      "It describes the outcome of the request.",
+      "It contains the entire database row."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Containers",
+    "title": "Images, containers and ports",
+    "level": "Foundation",
+    "intro": "An image packages an application and its dependencies. A container is a running or stopped instance of an image. Port publishing makes a container service reachable from the host.",
+    "analogy": "An image is a saved recipe. Each container is a copy of the setup you can start independently.",
+    "rules": [
+      "docker pull retrieves an image.",
+      "docker run creates and starts a container from an image.",
+      "With -p 127.0.0.1:8080:80, port 8080 on the host loopback forwards to container port 80."
+    ],
+    "examples": [
+      {
+        "code": "docker run --rm hello-world",
+        "output": "A confirmation message, if Docker is running and can fetch the image",
+        "why": "The image runs one program and exits. --rm removes the exited container."
+      },
+      {
+        "code": "docker run --rm -p 127.0.0.1:8080:80 nginx",
+        "output": "A local web server at http://127.0.0.1:8080",
+        "why": "Nginx listens on port 80 inside the container. The host exposes it locally on port 8080."
+      }
+    ],
+    "mistake": "Restarting an image makes no sense because an image is a package. Start or restart a container.",
+    "task": "Start a local test server on host port 8081 and explain the two numbers.",
+    "solution": "docker run --rm -p 127.0.0.1:8081:80 nginx\n8081 belongs to the host. 80 belongs to the container.",
+    "question": "What is the difference between an image and a container?",
+    "answer": "An image is the package. A container is an instance created from it.",
+    "choices": [
+      "An image is a host port.",
+      "An image is the package. A container is an instance created from it.",
+      "A container is always a virtual machine."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "AI",
+    "title": "Labels, predictions and evaluation",
+    "intro": "A model learns a pattern from examples. A label is the answer attached to a training example. A prediction is the answer the model gives for a new example.",
+    "analogy": "An examiner lets you study practice questions and uses different questions in the final test.",
+    "rules": [
+      "Train with one set of examples and evaluate on a separate set.",
+      "Accuracy is correct predictions divided by total predictions.",
+      "Data leakage happens when a model gets information during training that would be unavailable at prediction time."
+    ],
+    "examples": [
+      {
+        "code": "Truth: spam, normal, spam, normal\nPredicted: spam, normal, normal, normal",
+        "output": "3 out of 4 correct",
+        "why": "The model misses the third message, so accuracy is 75%."
+      },
+      {
+        "code": "99 normal messages and 1 spam message\nModel always predicts normal",
+        "output": "99% accuracy and zero spam caught",
+        "why": "Accuracy alone hides the complete failure on spam."
+      }
+    ],
+    "level": "Foundation",
+    "mistake": "Do not choose a model by looking repeatedly at the final test answers. Use a separate validation set.",
+    "task": "Explain why a new set of messages is needed to estimate performance.",
+    "solution": "Use an unseen test set to measure how well the model generalizes.",
+    "question": "What problem does a separate test set catch?",
+    "answer": "It helps measure how the model handles unseen examples.",
+    "choices": [
+      "It helps measure how the model handles unseen examples.",
+      "It depends only on the number of users.",
+      "It can be decided without checking the facts."
+    ],
+    "correct": 0
+  },
+  {
+    "track": "Security",
+    "title": "Identity, permissions and least privilege",
+    "intro": "Authentication establishes who made a request. Authorization decides what that identity may do. A login alone gives the app a user identity.",
+    "analogy": "A building badge identifies you. Your clearance determines which doors open.",
+    "rules": [
+      "Check permission on the server for every protected action.",
+      "Prefer granting only the permissions needed for the task.",
+      "Use separate roles when ordinary users and administrators have different duties."
+    ],
+    "examples": [
+      {
+        "code": "Signed-in contributor requests Edit own draft",
+        "output": "Allow if the policy grants editing rights for that draft",
+        "why": "The server checks identity, action and ownership."
+      },
+      {
+        "code": "Signed-in reader requests Delete published article",
+        "output": "Deny if readers lack delete permission",
+        "why": "A valid login is insufficient for an administrator action."
+      }
+    ],
+    "level": "Foundation",
+    "mistake": "Hiding an action in the UI does not enforce authorization. The server must check the policy.",
+    "task": "Write three permission rules for a knowledge platform with reader, contributor and administrator roles.",
+    "solution": "Reader: view public articles. Contributor: edit own drafts. Administrator: approve submissions.",
+    "question": "What is the difference between authentication and authorization?",
+    "answer": "Authentication establishes identity. Authorization checks permissions.",
+    "choices": [
+      "Authentication establishes identity. Authorization checks permissions.",
+      "It depends only on the number of users.",
+      "It can be decided without checking the facts."
+    ],
+    "correct": 0
+  },
+  {
+    "track": "Design",
+    "title": "Latency, throughput and the first bottleneck",
+    "intro": "Latency is how long one operation takes. Throughput is how many operations finish per unit of time. A bottleneck is the stage that limits progress.",
+    "analogy": "At a cafe, your wait is latency. The number of orders served per minute is throughput.",
+    "rules": [
+      "Measure latency with a clock or report a percentile across requests.",
+      "Measure throughput in a unit such as requests per second.",
+      "Measure each stage before deciding what to optimize."
+    ],
+    "examples": [
+      {
+        "code": "Request: app 20 ms + database 80 ms + response 20 ms",
+        "output": "120 ms total in this sequential example",
+        "why": "The database accounts for most of the elapsed time."
+      },
+      {
+        "code": "App can process 200 requests/s. Database can process 50 requests/s.",
+        "output": "At most 50 requests/s if each request needs one database operation",
+        "why": "The database limits the shared pipeline under these assumptions."
+      }
+    ],
+    "level": "Foundation",
+    "mistake": "A faster frontend alone may leave server throughput unchanged when the database limits it.",
+    "task": "A 100 ms endpoint spends 70 ms reading data. Name one measurement to collect before adding a cache.",
+    "solution": "Collect query times and how often the same data is requested. Use them to judge whether caching would help.",
+    "question": "What does p95 latency describe?",
+    "answer": "About 95% of measured requests finished at or below that latency.",
+    "choices": [
+      "About 95% of measured requests finished at or below that latency.",
+      "It depends only on the number of users.",
+      "It can be decided without checking the facts."
+    ],
+    "correct": 0
+  },
+  {
+    "track": "Data",
+    "title": "Records, batches and streams",
+    "intro": "A record describes one item or event. A batch is a group processed together. A stream is a sequence of events handled as they arrive.",
+    "analogy": "A weekly bank statement groups a week's activity. A payment alert arrives after an individual event.",
+    "rules": [
+      "A batch is suitable when delayed results are acceptable.",
+      "A stream is useful when the result must reflect events quickly.",
+      "Give repeated events identifiers so downstream code can distinguish retries from new events."
+    ],
+    "examples": [
+      {
+        "code": "Orders at 09:00 and 10:00\nDaily report runs at midnight",
+        "output": "Both orders are included in one daily batch",
+        "why": "The report reads a bounded period together."
+      },
+      {
+        "code": "Order A arrives twice with the same event ID",
+        "output": "One logical order after deduplication",
+        "why": "The event ID identifies a repeated delivery."
+      }
+    ],
+    "level": "Foundation",
+    "mistake": "Arrival order can differ from event time. Use event timestamps when that distinction matters.",
+    "task": "Choose batch or streaming for a daily sales reconciliation and for urgent checkout alerts.",
+    "solution": "Daily reconciliation can use a batch. Urgent alerts benefit from streaming.",
+    "question": "What is a useful advantage of batch processing?",
+    "answer": "It can process a bounded group together when immediate results are unnecessary.",
+    "choices": [
+      "It can process a bounded group together when immediate results are unnecessary.",
+      "It depends only on the number of users.",
+      "It can be decided without checking the facts."
+    ],
+    "correct": 0
+  },
+  {
+    "track": "HR",
+    "title": "Tell a truthful project story",
+    "intro": "A project answer should give the interviewer enough detail to understand your own work. Describe the situation, task, actions and result using evidence you can show.",
+    "analogy": "A before-and-after photo answers more questions when you identify what actually changed.",
+    "rules": [
+      "Describe your role before describing the team's accomplishments.",
+      "Give one specific action and explain why you chose it.",
+      "Use a result you can explain or show, such as a commit, test or review."
+    ],
+    "examples": [
+      {
+        "code": "Prompt: Tell me about a project challenge.",
+        "output": "Describe a real defect, your diagnosis, the patch and how you verified it.",
+        "why": "The interviewer can ask about each stage and see the evidence."
+      },
+      {
+        "code": "Prompt: What would you improve?",
+        "output": "Name a limitation and describe a realistic next change.",
+        "why": "Separate an implemented contribution from an improvement you would propose."
+      }
+    ],
+    "level": "Foundation",
+    "mistake": "Avoid memorizing exact metrics from a draft if you cannot explain where the numbers came from.",
+    "task": "Pick a change you personally made. Write four sentences covering situation, task, action and result.",
+    "solution": "For each sentence, point to one detail you can verify in a commit, test or work record.",
+    "question": "What makes a project answer credible?",
+    "answer": "A clear personal contribution backed by a result you can explain.",
+    "choices": [
+      "A clear personal contribution backed by a result you can explain.",
+      "It depends only on the number of users.",
+      "It can be decided without checking the facts."
+    ],
+    "correct": 0
+  },
+  {
+    "track": "Support",
+    "title": "Triage a support ticket",
+    "intro": "Triage means collecting enough information to route and prioritize a report. An incident is an interruption. A service request is a request for a standard service.",
+    "analogy": "At a clinic, the first assessment determines who needs attention and who should handle it.",
+    "rules": [
+      "Ask what changed, who is affected and when the issue started.",
+      "Impact asks how many or how much is affected. Urgency asks how fast action is needed.",
+      "Escalate with clear observations, actions already tried and the expected next update."
+    ],
+    "examples": [
+      {
+        "code": "Ten staff members cannot sign in after a deployment.",
+        "output": "Treat it as a potentially broad incident.",
+        "why": "Confirm scope and timing before assigning priority."
+      },
+      {
+        "code": "A staff member requests access to a shared folder.",
+        "output": "Treat it as a standard access request.",
+        "why": "Follow the approval workflow before granting access."
+      }
+    ],
+    "level": "Foundation",
+    "mistake": "A caller's urgency is one input. Verify business impact and follow the team's priority matrix.",
+    "task": "Draft a handoff for a single user who cannot access the VPN.",
+    "solution": "Include device and error, time it started, whether others are affected, what you checked and who owns the next step.",
+    "question": "How does an incident differ from a service request?",
+    "answer": "An incident disrupts a service. A service request asks for a standard action.",
+    "choices": [
+      "An incident disrupts a service. A service request asks for a standard action.",
+      "It depends only on the number of users.",
+      "It can be decided without checking the facts."
+    ],
+    "correct": 0
   }
 ];
-

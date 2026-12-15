@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/pyodide/v0.27.7/full/ blob:; connect-src https://cdn.jsdelivr.net/pyodide/v0.27.7/full/; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net/pyodide/v0.27.7/full/ blob:; connect-src https://cdn.jsdelivr.net/pyodide/v0.27.7/full/; worker-src blob:; base-uri 'none'; form-action 'none'">
 <title>Isolated Python Lab</title>
 <script type="text/plain" id="worker">
 const runtimeUrl = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 self.onmessage = async ({ data }) => {
   const send = self.postMessage.bind(self);
   try {
-    const { loadPyodide } = await import(runtimeUrl + 'pyodide.mjs');
+    importScripts(runtimeUrl + 'pyodide.js');
     const python = await loadPyodide({ indexURL: runtimeUrl });
     send({ phase: 'ready' });
     python.setStdout({ batched() {} });
@@ -49,7 +49,7 @@ addEventListener('message', function start(event) {
   removeEventListener('message', start);
   const port = event.ports[0];
   const url = URL.createObjectURL(new Blob([document.getElementById('worker').textContent], { type: 'text/javascript' }));
-  const worker = new Worker(url, { type: 'module' });
+  const worker = new Worker(url);
   let timeout = setTimeout(() => finish({ phase: 'error', message: 'Python took too long to start. Check that the CDN is reachable.' }), 45000);
 
   function finish(result) {

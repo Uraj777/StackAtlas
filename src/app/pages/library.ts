@@ -64,7 +64,7 @@ interface TrackFilterOption {
           >
             @if (!heroImageFailed()) {
               <img
-                src="/src/assets/images/hero_knowledge_atlas_1797277884727.jpg"
+                src="src/assets/images/hero_knowledge_atlas_1797277884727.jpg"
                 alt="Open technical engineering handbook with layered schematic blueprints on a drafting desk"
                 referrerpolicy="no-referrer"
                 (error)="heroImageFailed.set(true)"

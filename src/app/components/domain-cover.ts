@@ -10,7 +10,7 @@ import { DomainBook } from '../core/models';
     >
       @if (domain().coverImage && !imageFailed()) {
         <img
-          [src]="domain().coverImage"
+          [src]="domain().coverImage?.startsWith('/') ? domain().coverImage?.slice(1) : domain().coverImage"
           [alt]="domain().title + ' technical editorial cover illustration'"
           referrerpolicy="no-referrer"
           (error)="imageFailed.set(true)"
