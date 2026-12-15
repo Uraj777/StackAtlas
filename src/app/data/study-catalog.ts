@@ -674,7 +674,7 @@ export const STUDY_PATHS: StudyPath[] = [
     id: 'python-backend-sprint',
     roleTitle: 'Python Backend Engineer (FastAPI, Flask & Auth)',
     summary:
-      'A high-impact 4-hour backend sprint tailored to myMentor & TerraVault: FastAPI async & Pydantic DI, Flask App Factory + Gunicorn, JWT/Argon2/RBAC security, and SQLAlchemy 2.0 + pytest.',
+      'A backend review using myMentor & TerraVault: FastAPI async & Pydantic DI, Flask App Factory + Gunicorn, JWT/Argon2/RBAC security, and SQLAlchemy 2.0 + pytest.',
     totalHours: 4.0,
     steps: [
       { domainSlug: 'branch-python-backend', chapterId: 'fastapi-pydantic-async-di', whyItMatters: 'Defend myMentor: Modular Monolith, Pydantic v2, async event loop & Depends().' },
@@ -687,7 +687,7 @@ export const STUDY_PATHS: StudyPath[] = [
     id: 'java-backend-sprint',
     roleTitle: 'Java Backend & Spring Boot Microservices Engineer',
     summary:
-      'A complete 4.5-hour sprint tailored to StoreBook & Capgemini Exceller: Core Java Collections & Streams, JVM/GC, Spring Boot IoC, Hibernate N+1, and Eureka + API Gateway + Stateless JWT.',
+      'A StoreBook-focused review of Core Java Collections & Streams, JVM/GC, Spring Boot IoC, Hibernate N+1, and Eureka + API Gateway + Stateless JWT.',
     totalHours: 4.5,
     steps: [
       { domainSlug: 'fullstack-java', chapterId: 'java-collections-streams-exceptions', whyItMatters: 'Core Java screening: HashMap Treeification, ConcurrentHashMap & Streams.' },
@@ -700,7 +700,7 @@ export const STUDY_PATHS: StudyPath[] = [
     id: 'system-design-mysql-sprint',
     roleTitle: 'System Design & MySQL Deep-Dive (4–7 LPA Backend)',
     summary:
-      'A focused 5-hour sprint covering Redis caching, consistent hashing, rate limiters, InnoDB B+Tree EXPLAIN tuning, real-world case studies (TinyURL, StoreBook, myMentor), and the 25-Query Live SQL Lab.',
+      'Review Redis caching, consistent hashing, rate limiters, InnoDB B+Tree EXPLAIN tuning, real-world case studies (TinyURL, StoreBook, myMentor), and the 25-Query Live SQL Lab.',
     totalHours: 5.0,
     steps: [
       { domainSlug: 'system-design', chapterId: 'mysql-internals-indexing-tuning', whyItMatters: 'InnoDB clustered/secondary indexes, E-R-S composite order & EXPLAIN.' },
@@ -713,7 +713,7 @@ export const STUDY_PATHS: StudyPath[] = [
     id: 'cloud-docker-devops-sprint',
     roleTitle: 'Cloud, Docker & DevOps Engineer (Resume-Focused)',
     summary:
-      'Dedicated 4.5-hour container & cloud sprint anchored by the full Docker Deep-Dive (layers, multi-stage builds, Compose networking, volumes) plus Kubernetes probes, CI/CD, and VPC observability.',
+      'Review the full Docker Deep-Dive (layers, multi-stage builds, Compose networking, volumes) plus Kubernetes probes, CI/CD, and VPC observability.',
     totalHours: 4.5,
     steps: [
       { domainSlug: 'cloud-devops', chapterId: 'docker-deep-dive-compose', whyItMatters: 'Defend Docker on your resume: layer caching, multi-stage builds, Compose DNS & volumes.' },
@@ -726,7 +726,7 @@ export const STUDY_PATHS: StudyPath[] = [
     id: 'ml-applied-ai-sprint',
     roleTitle: 'AI / Machine Learning & GenAI RAG Engineer',
     summary:
-      'A crisp 4.5-hour sprint from bias-variance and Transformer self-attention through production Hybrid RAG (pgvector + BM25 + Reranker + Prompt Injection) and MLOps drift.',
+      'Review bias-variance and Transformer self-attention through production Hybrid RAG (pgvector + BM25 + Reranker + Prompt Injection) and MLOps drift.',
     totalHours: 4.5,
     steps: [
       { domainSlug: 'ai-ml', chapterId: 'supervised-optimization', whyItMatters: 'Diagnosing overfitting, L1/L2, and leak-free pipelines.' },
@@ -739,7 +739,7 @@ export const STUDY_PATHS: StudyPath[] = [
     id: 'cyber-netsec-sprint',
     roleTitle: 'Cybersecurity, SOC & Network Engineering Analyst',
     summary:
-      'A 4.5-hour defense & network sprint spanning OWASP Top 10, SOC/SIEM & NIST Incident Response, IPv4 CIDR subnetting + 6-step CLI triage, and TLS 1.3 / Zero Trust mTLS.',
+      'Review OWASP Top 10, SOC/SIEM & NIST Incident Response, IPv4 CIDR subnetting + 6-step CLI triage, and TLS 1.3 / Zero Trust mTLS.',
     totalHours: 4.5,
     steps: [
       { domainSlug: 'cybersecurity', chapterId: 'owasp-top-10', whyItMatters: 'Defeating IDOR, SQLi, XSS, CSRF, SSRF & secret hygiene.' },
@@ -752,7 +752,7 @@ export const STUDY_PATHS: StudyPath[] = [
     id: 'big-data-sprint',
     roleTitle: 'Big Data & Distributed Data Engineer',
     summary:
-      'Master columnar Parquet & Lakehouse tables, Spark DAG shuffles & skew mitigation, and Kafka consumer groups & idempotency in 3.5 hours.',
+      'Master columnar Parquet & Lakehouse tables, Spark DAG shuffles & skew mitigation, and Kafka consumer groups & idempotency.',
     totalHours: 3.5,
     steps: [
       { domainSlug: 'big-data', chapterId: 'storage-lambda-kappa', whyItMatters: 'Columnar Parquet pruning, Iceberg ACID, and Watermarks.' },
@@ -764,7 +764,7 @@ export const STUDY_PATHS: StudyPath[] = [
     id: 'fullstack-cloud-sprint',
     roleTitle: 'Full Stack TypeScript & Cloud SDE',
     summary:
-      'Covers the JS Event Loop, SQL composite B-Tree indexes, Docker Deep-Dive & Compose, and distributed Rate Limiters in 4 hours.',
+      'Covers the JS Event Loop, SQL composite B-Tree indexes, Docker Deep-Dive & Compose, and distributed Rate Limiters.',
     totalHours: 4.0,
     steps: [
       { domainSlug: 'fullstack-js', chapterId: 'js-event-loop', whyItMatters: 'Microtasks vs. macrotasks, libuv non-blocking I/O, debounce.' },
@@ -777,7 +777,7 @@ export const STUDY_PATHS: StudyPath[] = [
     id: 'hr-placement-readiness-sprint',
     roleTitle: 'HR, Behavioral & Resume Defense (4–7 LPA Final Round)',
     summary:
-      'A crisp 3-hour final-round rehearsal: 90-second STAR stories, grilling defense for TerraVault, myMentor, StoreBook & Banking Digest, plus Indian CTC vs. In-Hand & service-bond clarity.',
+      'Rehearse 90-second STAR stories, grilling defense for TerraVault, myMentor, StoreBook & Banking Digest, plus Indian CTC vs. In-Hand & service-bond clarity.',
     totalHours: 3.0,
     steps: [
       { domainSlug: 'hr-behavioral', chapterId: 'star-method-behavioral', whyItMatters: '60-second intro, STAR story bank & honest weakness framing.' },
@@ -789,7 +789,7 @@ export const STUDY_PATHS: StudyPath[] = [
     id: 'service-desk-itsm-sprint',
     roleTitle: 'Service Desk, ITSM & ServiceNow Support Engineer',
     summary:
-      'A focused 3.5-hour fresher support track covering ITIL 4 Incident/Problem/Change + Priority Matrix, ServiceNow tables/CMDB/SLAs, and Active Directory/M365/DNS L1 triage.',
+      'Review ITIL 4 Incident/Problem/Change + Priority Matrix, ServiceNow tables/CMDB/SLAs, and Active Directory/M365/DNS L1 triage.',
     totalHours: 3.5,
     steps: [
       { domainSlug: 'service-desk-itsm', chapterId: 'itil-incident-problem-change', whyItMatters: 'Incident vs. Problem vs. Request vs. Change, Impact×Urgency & CAB.' },

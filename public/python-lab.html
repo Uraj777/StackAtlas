@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net/pyodide/v0.27.7/full/ blob:; connect-src https://cdn.jsdelivr.net/pyodide/v0.27.7/full/; worker-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://uraj777.github.io/StackAtlas/python-runtime/0.27.7/ http://localhost:3000/python-runtime/0.27.7/ http://127.0.0.1:3000/python-runtime/0.27.7/ blob:; connect-src https://uraj777.github.io/StackAtlas/python-runtime/0.27.7/ http://localhost:3000/python-runtime/0.27.7/ http://127.0.0.1:3000/python-runtime/0.27.7/; worker-src data:; base-uri 'none'; form-action 'none'">
 <title>Isolated Python Lab</title>
 <script type="text/plain" id="worker">
-const runtimeUrl = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+
 self.onmessage = async ({ data }) => {
   const send = self.postMessage.bind(self);
   try {
+    const runtimeUrl = data.runtimeUrl;
     importScripts(runtimeUrl + 'pyodide.js');
     const python = await loadPyodide({ indexURL: runtimeUrl });
     send({ phase: 'ready' });
@@ -49,8 +50,15 @@ addEventListener('message', function start(event) {
   removeEventListener('message', start);
   const port = event.ports[0];
   const source = document.getElementById('worker').textContent;
-  const worker = new Worker('data:text/javascript;charset=utf-8,' + encodeURIComponent(source));
-  let timeout = setTimeout(() => finish({ phase: 'error', message: 'Python took too long to start. Check that the CDN is reachable.' }), 45000);
+  let worker;
+  try {
+    worker = new Worker('data:text/javascript;charset=utf-8,' + encodeURIComponent(source));
+  } catch (error) {
+    port.postMessage({ phase: 'error', message: 'Browser could not create a Python worker: ' + String(error) });
+    port.close();
+    return;
+  }
+  let timeout = setTimeout(() => finish({ phase: 'error', message: 'Python took too long to start. Check your connection and try again.' }), 45000);
 
   function finish(result) {
     clearTimeout(timeout);
@@ -68,6 +76,6 @@ addEventListener('message', function start(event) {
     }
   };
   worker.onerror = (error) => finish({ phase: 'error', message: error.message || 'Could not start Python.' });
-  worker.postMessage(event.data);
+  worker.postMessage({ ...event.data, runtimeUrl: new URL('python-runtime/0.27.7/', location.href).href });
 });
 </script>

@@ -1,3 +1,4 @@
+import { bookStudyMinutes, formatStudyTime } from '../core/study-time';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -76,7 +77,7 @@ import { RichText } from '../components/rich-text';
                   {{ domain.title }}
                 </h2>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 font-tech tabular-nums">
-                  {{ domain.editionNumber }} · {{ domain.sprintHours }} hr sprint · {{ domainProgress.percentComplete }}% done
+                  {{ studyTime(domain) }} estimated · {{ domainProgress.percentComplete }}% done
                 </p>
               </div>
 
@@ -183,7 +184,7 @@ import { RichText } from '../components/rich-text';
                       >
                         <span class="truncate">{{ book.shortTitle }}</span>
                         <span class="font-tech tabular-nums text-[11px] text-slate-400">
-                          {{ book.sprintHours }}h
+                          {{ studyTime(book) }}
                         </span>
                       </a>
                     }
@@ -944,6 +945,7 @@ export class BookReaderPage {
   readonly state = inject(StudyState);
 
   readonly allBooks = DOMAIN_BOOKS;
+  readonly studyTime = (book: (typeof DOMAIN_BOOKS)[number]) => formatStudyTime(bookStudyMinutes(book));
   readonly mobileTocOpen = signal(false);
   readonly copied = signal(false);
   readonly cheatSheetOpen = signal(false);

@@ -43,6 +43,14 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Build Angular app
         run: bunx ng build --configuration production --base-href /StackAtlas/
+      - name: Package the Python runtime
+        run: |
+          runtime=dist/app/browser/python-runtime/0.27.7
+          mkdir -p "$runtime"
+          archive=$(npm pack pyodide@0.27.7 --silent --pack-destination "$RUNNER_TEMP")
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$runtime" --strip-components=1 \
+            package/pyodide.js package/pyodide.asm.js package/pyodide.asm.wasm \
+            package/pyodide-lock.json package/python_stdlib.zip
       - name: Add SPA route fallback
         run: cp dist/app/browser/index.html dist/app/browser/404.html
       - name: Upload artifact

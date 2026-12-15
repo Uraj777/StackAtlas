@@ -89,7 +89,7 @@ export class PythonDsaLab implements OnDestroy {
     }
     this.running.set(true);
     this.results.set([]);
-    this.status.set('Starting Python. The first run downloads the runtime.');
+    this.status.set('Starting Python. The first run loads the Python runtime.');
     const frame = document.createElement('iframe');
     frame.hidden = true;
     frame.title = 'Python runner';

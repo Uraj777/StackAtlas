@@ -1,3 +1,4 @@
+import { bookStudyMinutes, formatStudyTime } from '../core/study-time';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -37,20 +38,22 @@ interface TrackFilterOption {
 
           <div class="mt-8 flex flex-wrap items-center gap-4">
             <a [routerLink]="['/book', 'foundation-python-oop', 'python-first-program']" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl bg-blue-700 text-white hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2">Start from the basics</a>
+            @if (state.lastVisited()) {
             <a
               [routerLink]="resumeRoute()"
               class="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-xl bg-slate-900 dark:bg-blue-600 text-white hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">menu_book</mat-icon>
-              <span>{{ state.lastVisited() ? 'Resume Handbook' : 'Start Day 1 Foundation' }}</span>
+              <span>Resume last chapter</span>
             </a>
+            }
 
             <a
               routerLink="/paths"
               class="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
             >
               <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">calendar_view_week</mat-icon>
-              <span>Open 7-Day Parallel Planner</span>
+              <span>View study planner</span>
             </a>
           </div>
         </div>
@@ -179,7 +182,7 @@ interface TrackFilterOption {
                 [class.text-slate-600]="selectedTrack() !== tab.id"
                 [class.dark:text-slate-400]="selectedTrack() !== tab.id"
               >
-                {{ tab.label }}
+                {{ tab.label }} · {{ groupTime(tab.id) }}
               </button>
             }
           </div>
@@ -253,9 +256,9 @@ interface TrackFilterOption {
                     <div class="mt-1 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-tech tabular-nums">
                       <span>{{ domain.editionNumber }}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{{ domain.sprintHours }} hr sprint</span>
+                      <span>{{ studyTime(domain) }}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{{ domain.chapters.length }} ch</span>
+                      <span>{{ domain.chapters.length }} chapters</span>
                     </div>
 
                     <h2 class="mt-2 text-lg font-semibold text-slate-900 dark:text-slate-100 leading-snug">
@@ -337,75 +340,22 @@ interface TrackFilterOption {
         }
       </section>
 
-      <!-- How Every Handbook Is Structured -->
-      <section class="pt-10 border-t border-slate-200 dark:border-slate-800">
-        <div class="max-w-2xl">
-          <p class="text-xs font-medium text-blue-700 dark:text-blue-400">
-            Built for CSE Freshers Targeting 4–7 LPA Roles
-          </p>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-slate-100">
-            Four structured stages inside every chapter
-          </h2>
-        </div>
-
-        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div class="space-y-2">
-            <p class="text-xs font-tech font-semibold text-blue-700 dark:text-blue-400">01.</p>
-            <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">
-              Plain-English Intuition &amp; Diagrams
-            </h3>
-            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Start with real-world analogies, a 5-term glossary, an interactive system simulator,
-              and a textbook SVG graphic before diving into deep internals.
-            </p>
-          </div>
-
-          <div class="space-y-2">
-            <p class="text-xs font-tech font-semibold text-blue-700 dark:text-blue-400">02.</p>
-            <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">
-              Worked Problems &amp; Code Blueprints
-            </h3>
-            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Trace exact whiteboard interview problems step by step alongside trade-off comparison
-              tables and clean production snippets.
-            </p>
-          </div>
-
-          <div class="space-y-2">
-            <p class="text-xs font-tech font-semibold text-blue-700 dark:text-blue-400">03.</p>
-            <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">
-              Hands-On Mini-Projects
-            </h3>
-            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Convert theory into real deliverables—from a Python CLI tracker and 3NF checkout SQL
-              schema to a deadlock-free transfer simulator.
-            </p>
-          </div>
-
-          <div class="space-y-2">
-            <p class="text-xs font-tech font-semibold text-blue-700 dark:text-blue-400">04.</p>
-            <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">
-              Quizzes, Viva Prompts &amp; Flashcards
-            </h3>
-            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Lock in retention with 7 scenario MCQs, 5 spoken viva answers with likely follow-ups,
-              and rapid-recall flashcards after every topic.
-            </p>
-          </div>
-        </div>
-      </section>
     </div>
   `,
 })
 export class LibraryPage {
   readonly state = inject(StudyState);
   readonly totalVolumes = DOMAIN_BOOKS.length;
+  readonly studyTime = (book: (typeof DOMAIN_BOOKS)[number]) => formatStudyTime(bookStudyMinutes(book));
+  readonly groupTime = (track: TrackFilterOption['id']) => formatStudyTime(
+    filterDomains(DOMAIN_BOOKS, 'All', '', track).reduce((total, { domain }) => total + bookStudyMinutes(domain), 0),
+  );
 
   readonly trackFilters: TrackFilterOption[] = [
     { id: 'All', label: `All Tracks (${DOMAIN_BOOKS.length})` },
-    { id: 'core-foundation', label: 'Core Foundation (7d)' },
-    { id: 'backend-tracks', label: 'Backend Branches' },
-    { id: 'specialized', label: 'Specialized Stacks' },
+    { id: 'core-foundation', label: 'Core foundations' },
+    { id: 'backend-tracks', label: 'Backend tracks' },
+    { id: 'specialized', label: 'Specialized tracks' },
   ];
 
   readonly selectedTrack = signal<TrackGroup | 'backend-tracks' | 'All'>('All');

@@ -1,3 +1,4 @@
+import { formatStudyTime, plannerStudyMinutes, roleStudyMinutes } from '../core/study-time';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -16,7 +17,7 @@ import { StudyState } from '../core/study-state';
         <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="max-w-2xl space-y-3">
             <p class="text-xs font-medium text-blue-700 dark:text-blue-400">
-              Parallel Multi-Track Planner · 4–6 Hours / Day
+              Study planner
             </p>
             <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               7-Day Core Foundation + Side-by-Side Parallel Track
@@ -90,7 +91,7 @@ import { StudyState } from '../core/study-state';
             <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <p class="text-xs font-tech tabular-nums text-blue-700 dark:text-blue-400">
-                  Day 0{{ dayPlan.day }} of 07 · {{ dayPlan.hoursLabel }} total target
+                  Day {{ dayPlan.day }} · {{ dayStudyTime(dayPlan) }} core study
                 </p>
                 <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-100 mt-0.5">
                   {{ dayPlan.title }}
@@ -139,7 +140,7 @@ import { StudyState } from '../core/study-state';
                               {{ session.label }}
                             </p>
                             <p class="text-xs font-tech tabular-nums text-slate-500 dark:text-slate-400 mt-1">
-                              {{ session.estimatedMinutes }} min deep study + mini-project + 7 MCQs
+                              {{ formatTime(session.estimatedMinutes) }} estimated
                             </p>
                           </div>
                         </button>
@@ -279,7 +280,7 @@ import { StudyState } from '../core/study-state';
       <section class="pt-10 border-t border-slate-200 dark:border-slate-800 space-y-8" aria-label="Last-minute role sprints">
         <header class="max-w-2xl space-y-2">
           <p class="text-xs font-medium text-blue-700 dark:text-blue-400">
-            Last-Minute 2–4 Hour Role Blueprints
+            Interview tracks by role
           </p>
           <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
             Got a domain interview tomorrow? Run a focused cram sprint.
@@ -299,9 +300,7 @@ import { StudyState } from '../core/study-state';
               <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 <div class="max-w-2xl">
                   <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-tech tabular-nums">
-                    <span>Sprint 0{{ pIdx + 1 }}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{{ path.totalHours }} hr total</span>
+                    <span>{{ roleStudyTime(path) }} estimated</span>
                     <span aria-hidden="true">·</span>
                     <span>{{ completedInPath }}/{{ path.steps.length }} completed</span>
                   </div>
@@ -333,7 +332,7 @@ import { StudyState } from '../core/study-state';
                     >
                       <div>
                         <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 font-tech tabular-nums">
-                          <span>Step {{ sIdx + 1 }} · {{ found.chapter.estimatedMinutes }}m</span>
+                          <span>Step {{ sIdx + 1 }} · {{ formatTime(found.chapter.estimatedMinutes) }}</span>
                           <mat-icon
                             class="!text-[16px] !w-[16px] !h-[16px]"
                             [class.text-emerald-600]="done"
@@ -369,6 +368,10 @@ import { StudyState } from '../core/study-state';
 export class StudyPathsPage {
   readonly state = inject(StudyState);
   readonly foundationDays = FOUNDATION_7DAY_PLAN;
+  readonly formatTime = formatStudyTime;
+  readonly roleStudyTime = (path: (typeof STUDY_PATHS)[number]) => formatStudyTime(roleStudyMinutes(path, DOMAIN_BOOKS));
+  readonly dayStudyTime = (day: (typeof FOUNDATION_7DAY_PLAN)[number]) => formatStudyTime(plannerStudyMinutes(day));
+
   readonly paths = STUDY_PATHS;
 
   readonly selectedDay = signal<number>(1);
