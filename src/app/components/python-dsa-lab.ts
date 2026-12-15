@@ -16,6 +16,7 @@ interface SandboxMessage { phase: string; message?: string; results?: CaseResult
       <div class="flex flex-wrap gap-2">
         <button type="button" (click)="run()" [disabled]="running()" class="rounded-lg bg-blue-700 px-4 py-2 text-white disabled:opacity-50">Run Python tests</button>
         <button type="button" (click)="reset()" class="rounded-lg border px-4 py-2">Reset code</button>
+        <button type="button" (click)="download()" class="rounded-lg border px-4 py-2">Download Python tests</button>
         @if (running()) {
           <button type="button" (click)="stop()" class="rounded-lg border px-4 py-2">Stop</button>
         }
@@ -111,7 +112,7 @@ export class PythonDsaLab implements OnDestroy {
         this.status.set(good + ' / ' + cases.length + ' cases passed.');
         if (good === cases.length) this.passed.emit(id);
       } else {
-        this.status.set(data.message || 'The Python runner returned an invalid result.');
+        this.status.set((data.message || 'The Python runner returned an invalid result.') + ' You can download the same tests to run with Python 3.');
       }
     };
     frame.addEventListener('load', () => {
@@ -122,6 +123,40 @@ export class PythonDsaLab implements OnDestroy {
       this.status.set('The Python runner did not respond. Try again.');
     }, 55000);
     document.body.append(frame);
+  }
+
+  download(): void {
+    const casesJson = JSON.stringify(this.exercise().cases);
+    const script = [
+      '# Run with python stackatlas-' + this.problemId() + '.py',
+      '# The test helpers below provide the list, tree and graph fixtures.',
+      PYTHON_FIXTURE,
+      '# --- Edit your solution below ---',
+      this.code(),
+      '# --- Test cases ---',
+      'import json as _atlas_json',
+      'cases = _atlas_json.loads(' + JSON.stringify(casesJson) + ')',
+      '',
+      'passed = 0',
+      'for index, case in enumerate(cases, 1):',
+      '    try:',
+      '        actual = eval(case["expression"])',
+      '        expected = eval(case["expected"], {})',
+      '        ok = actual == expected',
+      '        passed += bool(ok)',
+      '        print(f"Case {index}: {\'PASS\' if ok else \'FAIL\'} | expected {expected!r}, received {actual!r}")',
+      '    except Exception as error:',
+      '        print(f"Case {index}: FAIL | {type(error).__name__}: {error}")',
+      'print(f"{passed}/{len(cases)} cases passed")',
+      'raise SystemExit(0 if passed == len(cases) else 1)',
+      '',
+    ].join('\n');
+    const url = URL.createObjectURL(new Blob([script], { type: 'text/plain' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'stackatlas-' + this.problemId() + '.py';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   stop(): void {
