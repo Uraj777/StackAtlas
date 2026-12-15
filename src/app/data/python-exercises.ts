@@ -10,8 +10,8 @@ export const PYTHON_EXERCISES: Record<string, PythonExercise> = {
         "expected": "[0,1]"
       },
       {
-        "expression": "two_sum([3,3], 6)",
-        "expected": "[0,1]"
+        "expression": "two_sum([-4,3,3], 6)",
+        "expected": "[1,2]"
       }
     ]
   },
