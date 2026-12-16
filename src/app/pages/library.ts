@@ -113,7 +113,7 @@ interface TrackFilterOption {
                     [style.backgroundPosition]="coverPositions[domain.slug] ?? '100% 100%'"></div>
 
                   <div class="p-5">
-                    <p class="text-xs text-slate-600 dark:text-slate-300">{{ studyTime(domain) }} · {{ domain.chapters.length }} chapters</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300">{{ domain.chapters.length }} chapters · {{ studyTime(domain) }} with practice</p>
                     <h2 class="mt-2 text-lg font-semibold text-slate-900 dark:text-slate-100 leading-snug">
                       <a
                         [routerLink]="['/book', domain.slug, domain.chapters[0].id]"

@@ -1,3 +1,4 @@
+import { STUDY_CHAPTER_EXPANSIONS } from '../data/study-chapter-expansions';
 import { LEARNING_SEQUENCES } from '../data/learning-sequences';
 import { WORKED_LESSONS } from '../data/worked-lessons';
 import { INTERVIEW_DEEP_DIVES } from '../data/interview-deep-dives';
@@ -86,7 +87,7 @@ import { RichText } from '../components/rich-text';
                   {{ domain.title }}
                 </h2>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 font-tech tabular-nums">
-                  {{ studyTime(domain) }} estimated · {{ domainProgress.percentComplete }}% done
+                  {{ studyTime(domain) }} plan incl. practice · {{ domainProgress.percentComplete }}% done
                 </p>
               </div>
 
@@ -143,7 +144,7 @@ import { RichText } from '../components/rich-text';
                             [class.text-slate-500]="!active"
                             [class.dark:text-slate-400]="!active"
                           >
-                            {{ ch.estimatedMinutes }} min · {{ ch.quiz.length }} Qs · {{ ch.vivaPrompts.length }} Viva
+                            {{ ch.quiz.length }} checkpoint questions
                           </div>
                         </div>
                       </a>
@@ -158,6 +159,9 @@ import { RichText } from '../components/rich-text';
                   Inside This Chapter
                 </p>
                 <div class="flex flex-col gap-1 text-xs">
+                  @if (chapterExpansions[chapter.id]) {
+                    <button type="button" (click)="scrollToSection('chapter-teaching')" class="text-left px-2 py-1 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Read the lesson</button>
+                  }
                   @if (workedLessons[chapter.id]) {
                     <button type="button" (click)="scrollToSection('guided-walkthrough')" class="text-left px-2 py-1 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Guided walkthrough</button>
                   }
@@ -221,8 +225,6 @@ import { RichText } from '../components/rich-text';
                   <span>{{ domain.title }}</span>
                   <span aria-hidden="true">/</span>
                   <span>Chapter {{ chapter.number }}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{{ chapter.estimatedMinutes }} min study</span>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
@@ -430,6 +432,37 @@ import { RichText } from '../components/rich-text';
                 </div>
               }
             </header>
+
+            @if (chapterExpansions[chapter.id]; as lesson) {
+              <section id="chapter-teaching" aria-labelledby="chapter-teaching-title"
+                class="space-y-7 rounded-2xl border border-slate-200 bg-white px-4 py-6 text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 sm:p-8">
+                <h2 id="chapter-teaching-title" class="text-2xl font-semibold leading-tight">{{ lesson.title }}</h2>
+                @for (part of lesson.sections; track part.heading; let index = $index) {
+                  <div class="max-w-prose space-y-2">
+                    <h3 class="text-lg font-semibold">{{ part.heading }}</h3>
+                    <p class="text-slate-700 dark:text-slate-200 leading-relaxed"><app-rich-text [text]="part.body" /></p>
+                  </div>
+                  @if (index === 0 && lesson.example; as example) {
+                    <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                      <h3 class="px-4 pt-3 pb-2 text-sm font-semibold">Worked example</h3>
+                      <pre class="max-w-full overflow-x-auto bg-slate-950 px-4 py-3 text-sm leading-relaxed text-slate-100"><code>{{ example.code }}</code></pre>
+                      <div class="px-4 py-3 bg-slate-50 dark:bg-slate-950">
+                        <p class="text-sm font-semibold">Expected result</p>
+                        <pre class="mt-1 whitespace-pre-wrap break-words text-sm">{{ example.output }}</pre>
+                      </div>
+                    </div>
+                  }
+                }
+                <div class="max-w-prose border-t border-slate-200 dark:border-slate-700 pt-4 space-y-2">
+                  <h3 class="text-lg font-semibold">Try a variation before moving on</h3>
+                  <p class="leading-relaxed"><app-rich-text [text]="lesson.question" /></p>
+                  <details class="rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2">
+                    <summary class="cursor-pointer font-semibold text-blue-800 dark:text-blue-300">Show the answer and why</summary>
+                    <p class="mt-2 leading-relaxed"><app-rich-text [text]="lesson.answer" /></p>
+                  </details>
+                </div>
+              </section>
+            }
 
             @if (workedLessons[chapter.id]; as worked) {
               <section id="guided-walkthrough" aria-labelledby="walkthrough-heading"
@@ -1056,6 +1089,7 @@ export class BookReaderPage {
   });
 
   readonly workedLessons = WORKED_LESSONS;
+  readonly chapterExpansions = STUDY_CHAPTER_EXPANSIONS;
   readonly chapterModules = computed(() => {
     const domain = this.resolved()?.domain;
     if (!domain) return [];

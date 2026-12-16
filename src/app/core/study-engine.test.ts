@@ -1,3 +1,4 @@
+import { STUDY_CHAPTER_EXPANSIONS } from '../data/study-chapter-expansions';
 import { LEARNING_SEQUENCES } from '../data/learning-sequences';
 import { WORKED_LESSONS } from '../data/worked-lessons';
 import { HANDBOOK_INTERVIEW_ENTRY, INTERVIEW_DEEP_DIVES } from '../data/interview-deep-dives';
@@ -392,5 +393,20 @@ test('every Study chapter appears once in the handbook learning sequence', () =>
   for (const [id, worked] of Object.entries(WORKED_LESSONS)) {
     assert.ok(ids.has(id), id);
     assert.ok(worked.steps.length >= 3 && worked.prompt && worked.answer && worked.interview, id);
+  }
+});
+
+test('each Study chapter has expanded teaching or a prior guided walkthrough', () => {
+  const chapters = new Set(DOMAIN_BOOKS.flatMap(book => book.chapters.map(chapter => chapter.id)));
+  for (const [chapterId, lesson] of Object.entries(STUDY_CHAPTER_EXPANSIONS)) {
+    assert.ok(chapters.has(chapterId), chapterId);
+    assert.ok(lesson.sections.length >= 4 && lesson.question && lesson.answer, chapterId);
+    assert.ok(lesson.sections.every(section => section.body.split(/\s+/).length >= 30), chapterId);
+    if (lesson.example) assert.ok(lesson.example.code && lesson.example.output, chapterId);
+  }
+  for (const book of DOMAIN_BOOKS) {
+    for (const chapter of book.chapters) {
+      assert.ok(STUDY_CHAPTER_EXPANSIONS[chapter.id] || WORKED_LESSONS[chapter.id], chapter.id);
+    }
   }
 });
