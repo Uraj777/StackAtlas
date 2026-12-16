@@ -1172,5 +1172,113 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       "It skips half of the input values."
     ],
     "correct": 1
+  },
+  {
+    "track": "AI",
+    "title": "Read a confusion matrix before choosing a metric",
+    "level": "Foundation",
+    "intro": "A binary classifier predicts a positive or negative label. A confusion matrix compares those predictions with the real labels. Start by counting the four possible outcomes before choosing a metric.",
+    "analogy": "Imagine sorting incoming messages and auditing the result. You need to know which unwanted messages were caught and which legitimate messages were flagged.",
+    "rules": [
+      "True positive means a positive prediction was correct. False positive means an actual negative was flagged.",
+      "Precision answers: of the items flagged, how many were really positive? Use TP / (TP + FP).",
+      "Recall answers: of all actual positives, how many were caught? Use TP / (TP + FN).",
+      "When positives are rare, high accuracy can hide a model that catches very few positives. Pick a metric based on the cost of misses and false alarms."
+    ],
+    "examples": [
+      {
+        "code": "tp, fp, fn = 8, 2, 4\nprint(round(tp / (tp + fp), 2))\nprint(round(tp / (tp + fn), 2))",
+        "output": "0.8\n0.67",
+        "why": "Ten items were flagged and eight were correct. Twelve positives actually existed and eight were caught."
+      },
+      {
+        "code": "all_cases, actual_positives = 100, 5\nprint((all_cases - actual_positives) / all_cases)\nprint(0 / actual_positives)",
+        "output": "0.95\n0.0",
+        "why": "A classifier that predicts negative every time gets 95% accuracy while missing all five positives."
+      }
+    ],
+    "mistake": "Precision and recall use different denominators. Write down which group is being counted before dividing.",
+    "task": "Define precision(tp, fp). Return the ratio of correct flags to all flags, or 0.0 if there are no flags.",
+    "solution": "def precision(tp, fp):\n    flagged = tp + fp\n    return tp / flagged if flagged else 0.0",
+    "question": "Which metric reflects the fraction of actual positives that were caught?",
+    "answer": "Recall uses actual positives in the denominator.",
+    "choices": [
+      "Precision",
+      "Recall",
+      "Overall accuracy"
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Security",
+    "title": "Test resource ownership on the server",
+    "level": "Foundation",
+    "intro": "Authentication establishes who you are. Authorization decides whether your identity can perform this action on this resource. Ownership checks belong on the server wherever a request reads or changes personal records.",
+    "analogy": "Showing an ID proves your identity at a library. A librarian still needs to check whether a particular borrowing record belongs to you.",
+    "rules": [
+      "Use the authenticated identity supplied by the server-side session or token verification.",
+      "Check ownership or an explicitly allowed role before returning or changing the record.",
+      "Test an owner, an unrelated authenticated user, and an unauthenticated user. Include missing records in service tests.",
+      "Describe what your endpoint returns for unauthenticated and unauthorized requests. Avoid disclosing private record details unnecessarily."
+    ],
+    "examples": [
+      {
+        "code": "def can_read(user_id, owner_id):\n    return user_id is not None and user_id == owner_id\n\nprint(can_read(3, 3))\nprint(can_read(4, 3))",
+        "output": "True\nFalse",
+        "why": "The same record is accessible to its owner but denied to another authenticated identity."
+      },
+      {
+        "code": "print(can_read(None, 3))\nprint(can_read(None, None))",
+        "output": "False\nFalse",
+        "why": "The explicit authentication check rejects a missing identity before comparing IDs."
+      }
+    ],
+    "mistake": "Hiding an edit button affects the interface. The server still needs to check permission for the request.",
+    "task": "Implement can_read(user_id, owner_id). Allow access only for an authenticated owner.",
+    "solution": "def can_read(user_id, owner_id):\n    return user_id is not None and user_id == owner_id",
+    "question": "Where should a backend verify permission to read a private record?",
+    "answer": "The server must authorize access for the specific record before sending it.",
+    "choices": [
+      "Only in the UI",
+      "On the server before returning the record",
+      "Only during account creation"
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Networks",
+    "title": "IP addresses and ports identify different things",
+    "level": "Foundation",
+    "intro": "An IP address identifies a network interface for routing. A transport port helps a machine deliver traffic to the service that listens for it. You can reach a host while a specific service on it remains unavailable.",
+    "analogy": "An IP address gets a parcel to a building. The port is the desk where a particular service receives it.",
+    "rules": [
+      "On one host, two services can often listen on different ports at the same time.",
+      "HTTP defaults to port 80 and HTTPS to port 443 when the URL omits the port.",
+      "A port in a URL overrides the scheme default. localhost is the local host, so a local Flask server usually uses a separate development port.",
+      "In an interview, trace the URL, name resolution, connection to the destination, then the app request."
+    ],
+    "examples": [
+      {
+        "code": "from urllib.parse import urlsplit\nu = urlsplit('https://example.org:8443/books')\nprint(u.hostname, u.port, u.path)",
+        "output": "example.org 8443 /books",
+        "why": "The URL parser reads the hostname, explicit port and path. Parsing alone does not open a network connection."
+      },
+      {
+        "code": "from urllib.parse import urlsplit\nu = urlsplit('http://127.0.0.1/jobs')\nprint(u.port if u.port is not None else 80)",
+        "output": "80",
+        "why": "The URL omits the port, so the conventional HTTP port is used."
+      }
+    ],
+    "mistake": "Avoid assuming that success on one service means all ports on a host are available.",
+    "task": "Implement target_port(url). Use an explicit port when present. Otherwise use 443 for HTTPS and 80 for HTTP.",
+    "solution": "from urllib.parse import urlsplit\n\ndef target_port(url):\n    parts = urlsplit(url)\n    if parts.port is not None:\n        return parts.port\n    return 443 if parts.scheme == 'https' else 80",
+    "question": "What does port 8443 in an HTTPS URL indicate?",
+    "answer": "The client should connect to port 8443 instead of using the default port.",
+    "choices": [
+      "The host is on a different subnet.",
+      "The URL explicitly selects destination port 8443.",
+      "DNS changes the port to 443."
+    ],
+    "correct": 1
   }
 ];

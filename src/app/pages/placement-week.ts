@@ -17,7 +17,7 @@ import { formatStudyTime } from '../core/study-time';
           <div class="p-6 sm:p-10 lg:p-12">
             <p class="text-xs font-semibold uppercase tracking-widest text-cyan-200">Fresher software engineering</p>
             <h1 class="mt-3 max-w-xl text-4xl font-semibold tracking-tight sm:text-5xl">Your seven-day interview plan</h1>
-            <p class="mt-4 max-w-md text-base leading-7 text-slate-200">Build confidence in Python, SQL, frontend, HTTP and Java. Finish the week with a timed mock and three project stories you can explain.</p>
+            <p class="mt-4 max-w-md text-base leading-7 text-slate-200">Build confidence in Python, SQL, frontend, HTTP and Java. Finish the week with a timed mock and practise defending your projects.</p>
             @if (next(); as item) {
               <a class="mt-7 inline-flex rounded-xl bg-cyan-200 px-5 py-3 font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4"
                 [routerLink]="item.route" [queryParams]="item.query">{{ started() ? 'Continue studying' : 'Start studying' }}</a>
@@ -86,9 +86,9 @@ import { formatStudyTime } from '../core/study-time';
           </section>
         </div>
         <section class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-200 pt-4 text-sm dark:border-slate-700">
-          <h2 class="font-semibold">After day seven</h2>
-          <a class="underline" routerLink="/book/branch-python-backend">Python backend</a>
-          <a class="underline" routerLink="/book/fullstack-java">Java and Spring Boot</a>
+          <h2 class="font-semibold">After day seven · 2–3 h per day</h2>
+          <a class="underline" routerLink="/book/branch-python-backend">First, deepen Python backend</a>
+          <a class="underline" routerLink="/book/fullstack-java">Then, deepen Java and Spring Boot</a>
           <a class="underline" routerLink="/library">Explore role-specific subjects</a>
         </section>
       }

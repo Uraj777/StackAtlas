@@ -28,10 +28,10 @@ import { RichText } from './rich-text';
             End-of-Topic Interview Checkpoint
           </p>
           <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mt-1">
-            Verify 100% Interview Readiness
+            Check your understanding
           </h2>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Test deep recall with real interview MCQs, practice spoken viva answers, and flip rapid-fire revision cards.
+            Answer the checkpoint, then practise explaining the concept aloud.
           </p>
         </div>
 

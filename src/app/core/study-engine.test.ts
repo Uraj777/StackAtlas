@@ -23,12 +23,12 @@ import {
 } from './study-engine';
 import { executeSqlOnFreshDb, verifyChallengeSql } from './sql-lab-engine';
 
-test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 33 foundation chapters and 383 checkpoints', () => {
+test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 36 foundation chapters and 386 checkpoints', () => {
   assert.equal(DOMAIN_BOOKS.length, 13);
   const allChapters = DOMAIN_BOOKS.flatMap((d) => d.chapters);
-  assert.equal(allChapters.length, 83);
+  assert.equal(allChapters.length, 86);
   const allQuestions = flattenAllQuestions(DOMAIN_BOOKS);
-  assert.equal(allQuestions.length, 383);
+  assert.equal(allQuestions.length, 386);
 
   let resumeDefenseCount = 0;
   let sqlLabBannerCount = 0;
@@ -182,8 +182,8 @@ test('computeDomainProgress and computeOverallStats calculate completion and acc
   const overall = computeOverallStats(DOMAIN_BOOKS, completed, answers);
   assert.equal(overall.completedChapters, 1);
   assert.equal(overall.totalDomains, 13);
-  assert.equal(overall.totalChapters, 83);
-  assert.equal(overall.totalQuestions, 383);
+  assert.equal(overall.totalChapters, 86);
+  assert.equal(overall.totalQuestions, 386);
   assert.equal(overall.accuracyPercent, 50);
 });
 
@@ -232,8 +232,8 @@ test('evaluateDiagramSimulation responds dynamically across Foundation, Backend,
   assert.equal(dockerCold.status, 'critical');
   assert.equal(dockerCached.status, 'nominal');
 
-  const ragNaive = evaluateDiagramSimulation('ai-rag-pipeline', 2, 0, 83);
-  const ragHybrid = evaluateDiagramSimulation('ai-rag-pipeline', 2, 1, 83);
+  const ragNaive = evaluateDiagramSimulation('ai-rag-pipeline', 2, 0, 86);
+  const ragHybrid = evaluateDiagramSimulation('ai-rag-pipeline', 2, 1, 86);
   assert.equal(ragNaive.status, 'critical');
   assert.equal(ragHybrid.status, 'nominal');
 

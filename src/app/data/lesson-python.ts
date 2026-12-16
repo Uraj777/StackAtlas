@@ -145,6 +145,57 @@ export const LESSON_PYTHON: Record<string, PythonExercise> = {
         "expected": "False"
       }
     ]
+  },
+  "ml-confusion-matrix-basics": {
+    "starter": "def precision(tp, fp):\n    pass",
+    "cases": [
+      {
+        "expression": "precision(8, 2)",
+        "expected": "0.8"
+      },
+      {
+        "expression": "precision(0, 0)",
+        "expected": "0.0"
+      },
+      {
+        "expression": "precision(3, 0)",
+        "expected": "1.0"
+      }
+    ]
+  },
+  "security-test-record-ownership": {
+    "starter": "def can_read(user_id, owner_id):\n    pass",
+    "cases": [
+      {
+        "expression": "can_read(3, 3)",
+        "expected": "True"
+      },
+      {
+        "expression": "can_read(4, 3)",
+        "expected": "False"
+      },
+      {
+        "expression": "can_read(None, None)",
+        "expected": "False"
+      }
+    ]
+  },
+  "network-ip-ports": {
+    "starter": "from urllib.parse import urlsplit\n\ndef target_port(url):\n    pass",
+    "cases": [
+      {
+        "expression": "target_port('https://example.org:8443/books')",
+        "expected": "8443"
+      },
+      {
+        "expression": "target_port('https://example.org/books')",
+        "expected": "443"
+      },
+      {
+        "expression": "target_port('http://127.0.0.1/jobs')",
+        "expected": "80"
+      }
+    ]
   }
 };
 
