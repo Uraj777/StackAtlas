@@ -1,3 +1,5 @@
+import { LEARNING_SEQUENCES } from '../data/learning-sequences';
+import { WORKED_LESSONS } from '../data/worked-lessons';
 import { HANDBOOK_INTERVIEW_ENTRY, INTERVIEW_DEEP_DIVES } from '../data/interview-deep-dives';
 import { PLACEMENT_WEEK } from '../data/placement-week';
 import test from 'node:test';
@@ -195,7 +197,7 @@ test('gradeQuizAnswer, findChapter, and splitInlineCode behave deterministically
 
   const exact = findChapter(DOMAIN_BOOKS, 'system-design', 'mysql-internals-indexing-tuning');
   assert.ok(exact);
-  assert.equal(exact.chapterIndex, 4);
+  assert.equal(exact.domain.chapters[exact.chapterIndex].id, 'mysql-internals-indexing-tuning');
 
   const segments = splitInlineCode('Use `JOIN FETCH` instead of `LAZY` loops.');
   assert.deepEqual(segments, [
@@ -375,5 +377,20 @@ test('each handbook opens a valid interview drill with a worked scenario and two
     assert.ok(validChapterIds.has(chapterId), chapterId);
     assert.ok(dive.followUps.length >= 2, chapterId);
     assert.ok(dive.walkthrough && dive.rubric, chapterId);
+  }
+});
+
+test('every Study chapter appears once in the handbook learning sequence', () => {
+  const ids = new Set<string>();
+  for (const book of DOMAIN_BOOKS) {
+    const arranged = LEARNING_SEQUENCES[book.slug].flatMap(module => module.ids);
+    assert.equal(arranged.length, new Set(arranged).size, book.slug);
+    assert.deepEqual(book.chapters.map(chapter => chapter.id), arranged, book.slug);
+    assert.ok(book.chapters.some(chapter => WORKED_LESSONS[chapter.id]), book.slug);
+    arranged.forEach(id => ids.add(id));
+  }
+  for (const [id, worked] of Object.entries(WORKED_LESSONS)) {
+    assert.ok(ids.has(id), id);
+    assert.ok(worked.steps.length >= 3 && worked.prompt && worked.answer && worked.interview, id);
   }
 });

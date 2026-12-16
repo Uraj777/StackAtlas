@@ -1,3 +1,5 @@
+import { LEARNING_SEQUENCES } from '../data/learning-sequences';
+import { WORKED_LESSONS } from '../data/worked-lessons';
 import { INTERVIEW_DEEP_DIVES } from '../data/interview-deep-dives';
 import { LOCAL_LESSONS, type LocalLessonExercise } from '../data/local-lesson-exercises';
 import { LessonCodeLab } from '../components/lesson-code-lab';
@@ -102,45 +104,51 @@ import { RichText } from '../components/rich-text';
                 </div>
               </div>
 
-              <nav class="space-y-1.5" aria-label="Chapters in this book">
-                @for (ch of domain.chapters; track ch.id) {
-                  @let active = ch.id === chapter.id;
-                  @let chDone = state.isCompleted(domain.slug, ch.id);
-                  <a
-                    [routerLink]="['/book', domain.slug, ch.id]"
-                    (click)="mobileTocOpen.set(false)"
-                    class="flex items-start gap-2.5 px-3 py-2.5 rounded-lg text-xs transition-colors"
-                    [class.bg-slate-900]="active"
-                    [class.dark:bg-blue-600]="active"
-                    [class.text-white]="active"
-                    [class.text-slate-700]="!active"
-                    [class.dark:text-slate-300]="!active"
-                    [class.hover:bg-slate-100]="!active"
-                    [class.dark:hover:bg-slate-800]="!active"
-                  >
-                    <mat-icon
-                      class="!text-[16px] !w-[16px] !h-[16px] mt-0.5 shrink-0"
-                      [class.text-emerald-400]="chDone && active"
-                      [class.text-emerald-600]="chDone && !active"
-                      [class.dark:text-emerald-400]="chDone && !active"
-                      [class.text-slate-400]="!chDone && !active"
-                    >
-                      {{ chDone ? 'check_circle' : 'radio_button_unchecked' }}
-                    </mat-icon>
-                    <div class="min-w-0">
-                      <div class="font-medium leading-snug">
-                        {{ ch.number }}. {{ ch.title }}
-                      </div>
-                      <div
-                        class="text-[11px] font-tech tabular-nums mt-0.5"
-                        [class.text-slate-300]="active"
-                        [class.text-slate-500]="!active"
-                        [class.dark:text-slate-400]="!active"
+              <nav class="space-y-4" aria-label="Chapters in this book">
+                @for (module of chapterModules(); track module.title) {
+                  <section>
+                    <h3 class="px-3 pb-1 text-xs font-semibold text-slate-700 dark:text-slate-300">{{ module.title }}</h3>
+                    @for (ch of module.chapters; track ch.id) {
+                      @let active = ch.id === chapter.id;
+                      @let chDone = state.isCompleted(domain.slug, ch.id);
+                      <a
+                        [routerLink]="['/book', domain.slug, ch.id]"
+                        (click)="mobileTocOpen.set(false)"
+                        [attr.aria-current]="active ? 'page' : null"
+                        class="flex items-start gap-2.5 px-3 py-2.5 rounded-lg text-xs transition-colors"
+                        [class.bg-slate-900]="active"
+                        [class.dark:bg-blue-600]="active"
+                        [class.text-white]="active"
+                        [class.text-slate-700]="!active"
+                        [class.dark:text-slate-300]="!active"
+                        [class.hover:bg-slate-100]="!active"
+                        [class.dark:hover:bg-slate-800]="!active"
                       >
-                        {{ ch.estimatedMinutes }} min · {{ ch.quiz.length }} Qs · {{ ch.vivaPrompts.length }} Viva
-                      </div>
-                    </div>
-                  </a>
+                        <mat-icon
+                          class="!text-[16px] !w-[16px] !h-[16px] mt-0.5 shrink-0"
+                          [class.text-emerald-400]="chDone && active"
+                          [class.text-emerald-600]="chDone && !active"
+                          [class.dark:text-emerald-400]="chDone && !active"
+                          [class.text-slate-400]="!chDone && !active"
+                        >
+                          {{ chDone ? 'check_circle' : 'radio_button_unchecked' }}
+                        </mat-icon>
+                        <div class="min-w-0">
+                          <div class="font-medium leading-snug">
+                            {{ ch.number }}. {{ ch.title }}
+                          </div>
+                          <div
+                            class="text-[11px] font-tech tabular-nums mt-0.5"
+                            [class.text-slate-300]="active"
+                            [class.text-slate-500]="!active"
+                            [class.dark:text-slate-400]="!active"
+                          >
+                            {{ ch.estimatedMinutes }} min · {{ ch.quiz.length }} Qs · {{ ch.vivaPrompts.length }} Viva
+                          </div>
+                        </div>
+                      </a>
+                    }
+                  </section>
                 }
               </nav>
 
@@ -150,6 +158,9 @@ import { RichText } from '../components/rich-text';
                   Inside This Chapter
                 </p>
                 <div class="flex flex-col gap-1 text-xs">
+                  @if (workedLessons[chapter.id]) {
+                    <button type="button" (click)="scrollToSection('guided-walkthrough')" class="text-left px-2 py-1 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Guided walkthrough</button>
+                  }
                   <button type="button" (click)="scrollToSection('plain-english')" class="text-left px-2 py-1 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                     01. Simple Intro &amp; Glossary
                   </button>
@@ -419,6 +430,37 @@ import { RichText } from '../components/rich-text';
                 </div>
               }
             </header>
+
+            @if (workedLessons[chapter.id]; as worked) {
+              <section id="guided-walkthrough" aria-labelledby="walkthrough-heading"
+                class="rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/60 dark:bg-slate-900 px-4 py-5 sm:p-7 space-y-5 scroll-mt-24">
+                <div class="space-y-2">
+                  <p class="text-sm font-semibold text-blue-800 dark:text-blue-300">Guided walkthrough</p>
+                  <h2 id="walkthrough-heading" class="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-50">{{ worked.title }}</h2>
+                  <p class="text-base leading-relaxed text-slate-700 dark:text-slate-200">{{ worked.concept }}</p>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-slate-900 dark:text-slate-100">Work through the example</h3>
+                  <ol class="list-decimal pl-6 mt-2 space-y-2 text-base leading-relaxed text-slate-700 dark:text-slate-200">
+                    @for (step of worked.steps; track $index) {
+                      <li class="pl-1"><app-rich-text [text]="step" /></li>
+                    }
+                  </ol>
+                </div>
+                <div class="space-y-2">
+                  <h3 class="font-semibold text-slate-900 dark:text-slate-100">Try a variation</h3>
+                  <p class="text-base leading-relaxed text-slate-700 dark:text-slate-200">{{ worked.prompt }}</p>
+                  <details class="border border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-lg p-3">
+                    <summary class="cursor-pointer font-semibold text-blue-800 dark:text-blue-300">Show the reasoning</summary>
+                    <p class="mt-2 text-base leading-relaxed text-slate-700 dark:text-slate-200">{{ worked.answer }}</p>
+                  </details>
+                </div>
+                <div class="space-y-2 border-t border-blue-200 dark:border-slate-700 pt-4">
+                  <h3 class="font-semibold text-slate-900 dark:text-slate-100">How to explain this in an interview</h3>
+                  <p class="text-base leading-relaxed text-slate-700 dark:text-slate-200">{{ worked.interview }}</p>
+                </div>
+              </section>
+            }
 
             <!-- Plain-English Intuition, Everyday Analogy & Fresher Glossary -->
             @if (chapter.plainEnglishGuide; as guide) {
@@ -1011,6 +1053,22 @@ export class BookReaderPage {
     const slug = map?.get('slug') ?? DOMAIN_BOOKS[0].slug;
     const chapterId = map?.get('chapterId') ?? undefined;
     return findChapter(DOMAIN_BOOKS, slug, chapterId);
+  });
+
+  readonly workedLessons = WORKED_LESSONS;
+  readonly chapterModules = computed(() => {
+    const domain = this.resolved()?.domain;
+    if (!domain) return [];
+    const sequence = LEARNING_SEQUENCES[domain.slug] ?? [];
+    const assigned = new Set(sequence.flatMap(module => module.ids));
+    const modules = sequence.map(module => ({
+      title: module.title,
+      chapters: domain.chapters.filter(chapter => module.ids.includes(chapter.id))
+    })).filter(module => module.chapters.length > 0);
+    const remaining = domain.chapters.filter(chapter => !assigned.has(chapter.id));
+    return remaining.length
+      ? [...modules, { title: 'More chapters', chapters: remaining }]
+      : modules;
   });
 
   private readonly query = toSignal(this.route.queryParamMap);

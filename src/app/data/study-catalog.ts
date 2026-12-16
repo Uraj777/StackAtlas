@@ -1,3 +1,4 @@
+import { LEARNING_SEQUENCES } from './learning-sequences';
 import {
   BookChapter,
   ChapterDepthPack,
@@ -667,7 +668,17 @@ export const DOMAIN_BOOKS: DomainBook[] = [
   ...DOMAINS_BIGDATA_NETSEC,
   DOMAIN_HR_BEHAVIORAL,
   DOMAIN_SERVICE_DESK,
-].map(enrichDomainBook);
+].map(enrichDomainBook).map((book) => {
+  const sequence = LEARNING_SEQUENCES[book.slug];
+  if (!sequence) return book;
+  const positions = new Map(sequence.flatMap(module => module.ids).map((id, index) => [id, index]));
+  const order = (id: string) => positions.get(id) ?? book.chapters.length;
+  const chapters = [...book.chapters].sort((left, right) => order(left.id) - order(right.id));
+  return {
+    ...book,
+    chapters: chapters.map((chapter, index) => ({ ...chapter, number: String(index + 1).padStart(2, '0') }))
+  };
+});
 
 export const STUDY_PATHS: StudyPath[] = [
   {
