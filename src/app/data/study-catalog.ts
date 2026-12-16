@@ -40,7 +40,7 @@ const ALL_DEPTH_PACKS: Record<string, ChapterDepthPack> = {
 };
 
 const FOUNDATION_IDS: Record<string, string[]> = {
-  Python: ['python-first-program','python-variables-input','python-decisions','python-loops-collections','python-functions','python-files-tracker','python-first-class','python-first-tests'],
+  Python: ['python-first-program','python-variables-input','python-decisions','python-loops-collections','python-functions','python-files-tracker','python-first-class','python-first-tests','dsa-first-complexity'],
   SQL: ['sql-select-where','sql-first-joins','sql-first-grouping','os-process-thread-basics'],
   AI: ['ml-first-evaluation'],
   Security: ['security-first-permissions'],

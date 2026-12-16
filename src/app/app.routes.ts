@@ -3,6 +3,10 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
+    loadComponent: () => import('./pages/placement-week').then((m) => m.PlacementWeekPage),
+  },
+  {
+    path: 'library',
     loadComponent: () => import('./pages/library').then((m) => m.LibraryPage),
   },
   {
@@ -20,7 +24,8 @@ export const routes: Routes = [
   },
   {
     path: 'paths',
-    loadComponent: () => import('./pages/study-paths').then((m) => m.StudyPathsPage),
+    loadComponent: () => import('./pages/placement-week').then((m) => m.PlacementWeekPage),
+    data: { planner: true },
   },
   {
     path: 'practice',

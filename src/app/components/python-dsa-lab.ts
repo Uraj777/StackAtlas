@@ -1,6 +1,8 @@
 import { Component, computed, effect, input, OnDestroy, output, signal } from '@angular/core';
 import { PYTHON_EXERCISES, PYTHON_FIXTURE } from '../data/python-exercises';
 
+import { LESSON_PYTHON, LESSON_PYTHON_FIXTURE } from '../data/lesson-python';
+
 interface CaseResult { pass: boolean; actual: string; }
 interface SandboxMessage { phase: string; message?: string; results?: CaseResult[]; }
 
@@ -9,12 +11,12 @@ interface SandboxMessage { phase: string; message?: string; results?: CaseResult
   template: `
     <section class="rounded-xl border border-slate-300 dark:border-slate-700 p-4 space-y-3" aria-label="Python test bench">
       <h3 class="text-lg font-semibold">Python test bench</h3>
-      <p class="text-sm">Write your solution below. Run both cases and compare your result with the expected value. ListNode, TreeNode and Node are supplied where needed.</p>
+      <p class="text-sm">Edit the starter code, then run it against the examples below.</p>
       <label class="block text-sm font-semibold" for="dsa-python-code">Your Python code</label>
       <textarea id="dsa-python-code" class="w-full rounded-lg bg-slate-950 text-white p-3 font-mono text-sm leading-6"
         rows="9" spellcheck="false" [value]="code()" (input)="edit($event)"></textarea>
       <div class="flex flex-wrap gap-2">
-        <button type="button" (click)="run()" [disabled]="running()" class="rounded-lg bg-blue-700 px-4 py-2 text-white disabled:opacity-50">Run Python tests</button>
+        <button type="button" (click)="run()" [disabled]="running()" class="rounded-lg bg-blue-700 px-4 py-2 text-white disabled:opacity-50">Run &amp; check Python</button>
         <button type="button" (click)="reset()" class="rounded-lg border px-4 py-2">Reset code</button>
         <button type="button" (click)="download()" class="rounded-lg border px-4 py-2">Download Python tests</button>
         @if (running()) {
@@ -38,7 +40,8 @@ interface SandboxMessage { phase: string; message?: string; results?: CaseResult
 export class PythonDsaLab implements OnDestroy {
   readonly problemId = input.required<string>();
   readonly passed = output<string>();
-  readonly exercise = computed(() => PYTHON_EXERCISES[this.problemId()]);
+  readonly exercise = computed(() => LESSON_PYTHON[this.problemId()] ?? PYTHON_EXERCISES[this.problemId()]);
+  private readonly fixture = computed(() => LESSON_PYTHON[this.problemId()] ? LESSON_PYTHON_FIXTURE : PYTHON_FIXTURE);
   readonly code = signal('');
   readonly running = signal(false);
   readonly status = signal('');
@@ -116,7 +119,7 @@ export class PythonDsaLab implements OnDestroy {
       }
     };
     frame.addEventListener('load', () => {
-      frame.contentWindow?.postMessage({ code: this.code(), fixture: PYTHON_FIXTURE, cases }, '*', [channel.port2]);
+      frame.contentWindow?.postMessage({ code: this.code(), fixture: this.fixture(), cases }, '*', [channel.port2]);
     }, { once: true });
     this.timeout = window.setTimeout(() => {
       this.cleanup();
@@ -130,7 +133,7 @@ export class PythonDsaLab implements OnDestroy {
     const script = [
       '# Run with python stackatlas-' + this.problemId() + '.py',
       '# The test helpers below provide the list, tree and graph fixtures.',
-      PYTHON_FIXTURE,
+      this.fixture(),
       '# --- Edit your solution below ---',
       this.code(),
       '# --- Test cases ---',

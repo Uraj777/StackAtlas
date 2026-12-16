@@ -24,6 +24,7 @@ import { StudyState } from '../core/study-state';
           <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
             DSA &amp; Python practice
           </h1>
+          <a routerLink="/sql-lab" class="inline-flex rounded-lg border border-blue-500 px-3 py-2 text-sm font-semibold text-blue-700 dark:text-blue-300">Open SQL Lab</a>
           <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             Start with Tier 1. Read the prompt, write your Python solution and run the tests. Use the walkthrough or reveal the reference solution if you get stuck.
           </p>

@@ -2,7 +2,7 @@ import { bookStudyMinutes, formatStudyTime } from '../core/study-time';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { DOMAIN_BOOKS, FOUNDATION_7DAY_PLAN } from '../data/study-catalog';
+import { DOMAIN_BOOKS } from '../data/study-catalog';
 import { TrackGroup } from '../core/models';
 import { filterDomains } from '../core/study-engine';
 import { StudyState } from '../core/study-state';
@@ -19,144 +19,10 @@ interface TrackFilterOption {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-14 space-y-12">
-      <!-- Editorial Split Hero -->
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-        <div class="lg:col-span-6 flex flex-col justify-between py-2">
-          <div>
-            <p class="text-xs font-medium text-blue-700 dark:text-blue-400">
-              Fresher software engineering preparation
-            </p>
-            <h1
-              class="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 leading-[1.12]"
-            >
-              Learn the fundamentals. Practise for your interview.
-            </h1>
-            <p class="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-xl">
-              Open a handbook and work through its examples and checkpoints. For Python, Java and backend roles, pair your reading with Must-75 Python problems, the SQL Lab and a timed mock.
-            </p>
-          </div>
-
-          <div class="mt-8 flex flex-wrap items-center gap-4">
-            <a [routerLink]="['/book', 'foundation-python-oop', 'python-first-program']" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl bg-blue-700 text-white hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2">Start from the basics</a>
-            @if (state.lastVisited()) {
-            <a
-              [routerLink]="resumeRoute()"
-              class="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-xl bg-slate-900 dark:bg-blue-600 text-white hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-            >
-              <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">menu_book</mat-icon>
-              <span>Resume last chapter</span>
-            </a>
-            }
-
-            <a
-              routerLink="/paths"
-              class="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-            >
-              <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">calendar_view_week</mat-icon>
-              <span>View study planner</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Hero Visual Plate -->
-        <div class="lg:col-span-6">
-          <div
-            class="h-full min-h-[260px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900"
-          >
-            @if (!heroImageFailed()) {
-              <img
-                src="src/assets/images/hero_knowledge_atlas_1797277884727.jpg"
-                alt="Open technical engineering handbook with layered schematic blueprints on a drafting desk"
-                referrerpolicy="no-referrer"
-                (error)="heroImageFailed.set(true)"
-                class="w-full h-full object-cover"
-              />
-            } @else {
-              <div class="w-full h-full flex items-center justify-center p-10 text-slate-500 text-sm">
-                StackAtlas Visual Compendium
-              </div>
-            }
-          </div>
-        </div>
-      </section>
-
-      <!-- Full-Width 4-Column Summary Strip -->
-      <section
-        class="grid grid-cols-2 lg:grid-cols-4 gap-6 py-6 border-y border-slate-200 dark:border-slate-800"
-        aria-label="Library overview metrics"
-      >
-        <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Domain Handbooks</p>
-          <p class="text-2xl font-semibold font-tech tabular-nums text-slate-900 dark:text-slate-100 mt-1">
-            {{ stats().totalDomains }} Volumes
-          </p>
-        </div>
-        <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Chapters Completed</p>
-          <p class="text-2xl font-semibold font-tech tabular-nums text-slate-900 dark:text-slate-100 mt-1">
-            {{ stats().completedChapters }} / {{ stats().totalChapters }}
-          </p>
-        </div>
-        <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Interview Checkpoints</p>
-          <p class="text-2xl font-semibold font-tech tabular-nums text-slate-900 dark:text-slate-100 mt-1">
-            {{ stats().totalQuestions }} Questions
-          </p>
-        </div>
-        <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Must-75 DSA Solved</p>
-          <p class="text-2xl font-semibold font-tech tabular-nums text-slate-900 dark:text-slate-100 mt-1">
-            {{ state.dsaSolvedCount() }} / 75 Solved
-          </p>
-        </div>
-      </section>
-
-      <!-- Compact Parallel Placement Workbench Strip -->
-      <section
-        class="p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
-        aria-label="Placement workbench quick access"
-      >
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2 text-xs font-tech tabular-nums text-blue-700 dark:text-blue-400">
-            <span>{{ foundationCheckedCount() }}/{{ totalFoundationSessions }} Foundation sessions</span>
-            <span aria-hidden="true">·</span>
-            <span>{{ state.sqlSolvedCount() }}/25 SQL queries</span>
-            <span aria-hidden="true">·</span>
-            <span>{{ state.mockCompletedCount() }}/4 Timed mocks</span>
-          </div>
-          <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            Pair Core Foundation + any Specialized Stack with Must-75 DSA, Live SQL &amp; Timed Mocks
-          </h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300">
-            Drill Tier 1–3 DSA patterns with a Python test bench, practise 25 SQL challenges in the browser, and
-            rehearse timed placement exams alongside your TerraVault &amp; myMentor resume defense.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0 self-start lg:self-center">
-          <a
-            routerLink="/practice"
-            class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl bg-slate-900 dark:bg-blue-600 text-white hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
-          >
-            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">code</mat-icon>
-            <span>Must-75 DSA</span>
-          </a>
-          <a
-            routerLink="/sql-lab"
-            class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:bg-slate-900 hover:text-white dark:hover:bg-blue-600 dark:hover:border-blue-600 transition-colors whitespace-nowrap shrink-0"
-          >
-            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">terminal</mat-icon>
-            <span>SQL Lab</span>
-          </a>
-          <a
-            routerLink="/mocks"
-            class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:bg-slate-900 hover:text-white dark:hover:bg-blue-600 dark:hover:border-blue-600 transition-colors whitespace-nowrap shrink-0"
-          >
-            <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">timer</mat-icon>
-            <span>Mocks &amp; Resume</span>
-          </a>
-        </div>
-      </section>
+      <header>
+        <h1 class="text-3xl font-semibold">Subject library</h1>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Search for a concept or explore a subject after the seven-day plan.</p>
+      </header>
 
       <!-- Multi-Track Shelf Filter & Search Toolbar -->
       <section class="space-y-6" aria-label="Domain catalog">
@@ -182,7 +48,7 @@ interface TrackFilterOption {
                 [class.text-slate-600]="selectedTrack() !== tab.id"
                 [class.dark:text-slate-400]="selectedTrack() !== tab.id"
               >
-                {{ tab.label }} · {{ groupTime(tab.id) }}
+                {{ tab.label }}
               </button>
             }
           </div>
@@ -347,56 +213,18 @@ export class LibraryPage {
   readonly state = inject(StudyState);
   readonly totalVolumes = DOMAIN_BOOKS.length;
   readonly studyTime = (book: (typeof DOMAIN_BOOKS)[number]) => formatStudyTime(bookStudyMinutes(book));
-  readonly groupTime = (track: TrackFilterOption['id']) => formatStudyTime(
-    filterDomains(DOMAIN_BOOKS, 'All', '', track).reduce((total, { domain }) => total + bookStudyMinutes(domain), 0),
-  );
-
   readonly trackFilters: TrackFilterOption[] = [
-    { id: 'All', label: `All Tracks (${DOMAIN_BOOKS.length})` },
+    { id: 'All', label: `All subjects (${DOMAIN_BOOKS.length})` },
     { id: 'core-foundation', label: 'Core foundations' },
-    { id: 'backend-tracks', label: 'Backend tracks' },
-    { id: 'specialized', label: 'Specialized tracks' },
+    { id: 'backend-tracks', label: 'Backend' },
+    { id: 'specialized', label: 'Specializations' },
   ];
 
   readonly selectedTrack = signal<TrackGroup | 'backend-tracks' | 'All'>('All');
   readonly searchQuery = signal('');
-  readonly heroImageFailed = signal(false);
-
-  readonly stats = this.state.overallStats;
-
-  readonly totalFoundationSessions = FOUNDATION_7DAY_PLAN.reduce(
-    (sum, day) => sum + day.foundationSessions.length,
-    0,
-  );
-
-  readonly totalTier1Dsa = FOUNDATION_7DAY_PLAN.reduce(
-    (sum, day) => sum + day.dailyDsaTasks.length,
-    0,
-  );
-
-  readonly foundationCheckedCount = computed(() => {
-    let count = 0;
-    for (const day of FOUNDATION_7DAY_PLAN) {
-      for (const s of day.foundationSessions) {
-        if (this.state.isPlannerSessionChecked(s.id) || this.state.isCompleted(s.domainSlug, s.chapterId)) {
-          count += 1;
-        }
-      }
-    }
-    return count;
-  });
-
   readonly filteredResults = computed(() =>
     filterDomains(DOMAIN_BOOKS, 'All', this.searchQuery(), this.selectedTrack()),
   );
-
-  readonly resumeRoute = computed(() => {
-    const last = this.state.lastVisited();
-    if (last) {
-      return ['/book', last.domainSlug, last.chapterId];
-    }
-    return ['/book', DOMAIN_BOOKS[0].slug, DOMAIN_BOOKS[0].chapters[0].id];
-  });
 
   onSearchInput(event: Event): void {
     const input = event.target as HTMLInputElement;

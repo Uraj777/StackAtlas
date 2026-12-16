@@ -1,3 +1,6 @@
+import { PLACEMENT_WEEK } from '../data/placement-week';
+import { PythonDsaLab } from '../components/python-dsa-lab';
+import { LESSON_PYTHON } from '../data/lesson-python';
 import { bookStudyMinutes, formatStudyTime } from '../core/study-time';
 import {
   ChangeDetectionStrategy,
@@ -21,7 +24,7 @@ import { RichText } from '../components/rich-text';
 
 @Component({
   selector: 'app-book-reader',
-  imports: [RouterLink, MatIconModule, InteractiveDiagram, ConceptVisual, ChapterQuiz, RichText],
+  imports: [RouterLink, MatIconModule, InteractiveDiagram, ConceptVisual, ChapterQuiz, RichText, PythonDsaLab],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (resolved(); as view) {
@@ -67,7 +70,7 @@ import { RichText } from '../components/rich-text';
             <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
               <div>
                 <a
-                  routerLink="/"
+                  routerLink="/library"
                   class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
                 >
                   <mat-icon class="!text-[15px] !w-[15px] !h-[15px]">arrow_back</mat-icon>
@@ -701,6 +704,9 @@ import { RichText } from '../components/rich-text';
                 <article class="space-y-3 rounded-xl bg-blue-50 dark:bg-slate-800 p-4 sm:p-5">
                   <h2 class="text-xl font-semibold">Try it yourself</h2>
                   <p class="leading-7">{{ practice.task }}</p>
+                  @if (pythonExercises[chapter.id]) {
+                    <app-python-dsa-lab [problemId]="chapter.id" />
+                  }
                   <details>
                     <summary class="cursor-pointer font-semibold">Reveal solution</summary>
                     <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-950 text-white p-4 text-sm"><code>{{ practice.solution }}</code></pre>
@@ -893,6 +899,9 @@ import { RichText } from '../components/rich-text';
 
               @if (!checkpointReady()) {
                 <button type="button" (click)="scrollToSection('chapter-checkpoint')" class="rounded-xl bg-blue-700 px-4 py-3 text-white">Pass the checkpoint to continue (70%)</button>
+              } @else if (plannedNext(); as next) {
+                <a [routerLink]="next.route" [queryParams]="next.query" (click)="completeCurrent()"
+                  class="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white">{{ next.label }}</a>
               } @else if (nextChapter(); as next) {
                 <a
                   [routerLink]="['/book', domain.slug, next.id]"
@@ -960,6 +969,20 @@ export class BookReaderPage {
     return findChapter(DOMAIN_BOOKS, slug, chapterId);
   });
 
+  private readonly query = toSignal(this.route.queryParamMap);
+  readonly plannedNext = computed(() => {
+    const dayNumber = Number(this.query()?.get('weekDay'));
+    const day = PLACEMENT_WEEK[dayNumber - 1];
+    const view = this.resolved();
+    if (!day || !view) return null;
+    const index = day.lessons.findIndex(([slug, id]) => slug === view.domain.slug && id === view.chapter.id);
+    if (index < 0) return null;
+    const next = day.lessons[index + 1];
+    return next
+      ? { route: ['/book', ...next], query: { weekDay: dayNumber }, label: 'Next lesson in the plan' }
+      : { route: ['/paths'], query: { day: dayNumber }, label: 'Continue to practice blocks' };
+  });
+
   readonly checkpointReady = computed(() => {
     const view = this.resolved();
     if (!view || this.state.isCompleted(view.domain.slug, view.chapter.id)) return true;
@@ -969,6 +992,7 @@ export class BookReaderPage {
   });
 
   readonly readingSource = handbookReadingSource;
+  readonly pythonExercises = LESSON_PYTHON;
 
   readonly prevChapter = computed(() => {
     const view = this.resolved();

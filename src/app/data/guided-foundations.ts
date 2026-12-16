@@ -10,7 +10,9 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
     "rules": [
       "Install Python 3 from python.org. In a terminal, check python --version or python3 --version.",
       "Save code in hello.py. Run python hello.py on Windows or python3 hello.py on macOS/Linux.",
-      "print(...) displays a value. Text needs quotes. A # begins a comment outside a string."
+      "print(...) displays a value. Text needs quotes. A # begins a comment outside a string.",
+      "Predict the result at each line. Assign a string to a name, print the name, then print the same text directly. Both print the value, but only the assignment gives you a reusable name.",
+      "Interview follow-up: explain when to use print for debugging and when to return a value."
     ],
     "examples": [
       {
@@ -25,8 +27,8 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       }
     ],
     "mistake": "print(Hello) asks Python to find a variable named Hello. Use print(\"Hello\") for text.",
-    "task": "Print the lines \"Job tracker\" and \"Ready\" in that order.",
-    "solution": "print(\"Job tracker\")\nprint(\"Ready\")",
+    "task": "Define show_tracker() to print Job tracker and Ready on separate lines.",
+    "solution": "def show_tracker():\n    print('Job tracker')\n    print('Ready')",
     "question": "What does the Python interpreter do?",
     "answer": "It runs Python code. When you run a script, it evaluates the instructions in the file and reports errors if it cannot execute them.",
     "choices": [
@@ -45,7 +47,9 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
     "rules": [
       "Use = to assign a value. Use descriptive names such as applications.",
       "int values are whole numbers, str values are text, and bool values are True or False.",
-      "Convert valid numeric text with int(). Invalid text raises ValueError."
+      "Convert valid numeric text with int(). Invalid text raises ValueError.",
+      "Trace raw='12': before int it is text, after int it is the integer 12, and adding 1 makes 13.",
+      "Interview follow-up: compare int('12') with int('12.5'). The second raises ValueError."
     ],
     "examples": [
       {
@@ -60,8 +64,8 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       }
     ],
     "mistake": "\"5\" * 2 produces \"55\". Convert with int(\"5\") if you want numeric multiplication.",
-    "task": "Read a number of applications and print that number plus one.",
-    "solution": "count = int(input())\nprint(count + 1)",
+    "task": "Define increment_count(raw) to convert numeric text into an integer and return one more.",
+    "solution": "def increment_count(raw):\n    return int(raw) + 1",
     "question": "Why convert input() before adding numbers?",
     "answer": "input() returns a string. Convert it to int when you need integer arithmetic and handle invalid input when appropriate.",
     "choices": [
@@ -80,7 +84,9 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
     "rules": [
       "Use == to compare values and = to assign.",
       "A colon starts a block. Indent its lines consistently, normally four spaces.",
-      "elif checks another condition if earlier conditions were false. and requires both conditions to be true."
+      "elif checks another condition if earlier conditions were false. and requires both conditions to be true.",
+      "Test the boundary: 59 fails the comparison, 60 satisfies it, and 78 remains in the same branch.",
+      "Interview follow-up: explain how an elif chain differs from multiple independent if statements."
     ],
     "examples": [
       {
@@ -95,8 +101,8 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       }
     ],
     "mistake": "A missing colon or inconsistent indentation causes a syntax error. Check the line and the block beneath it.",
-    "task": "Print Shortlisted if score is at least 60, otherwise print Review.",
-    "solution": "score = 65\nif score >= 60:\n    print(\"Shortlisted\")\nelse:\n    print(\"Review\")",
+    "task": "Define screening_status(score). Return 'Shortlisted' for 60 or above and 'Review' otherwise.",
+    "solution": "def screening_status(score):\n    if score >= 60:\n        return 'Shortlisted'\n    return 'Review'",
     "question": "How do = and == differ?",
     "answer": "= assigns a value to a name. == compares values and returns a boolean.",
     "choices": [
@@ -115,7 +121,9 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
     "rules": [
       "for item in items visits each item once in order.",
       "range(3) produces 0, 1, 2. The stop value is excluded.",
-      "A dictionary uses keys such as record[\"status\"]. Use .get() when a key may be missing."
+      "A dictionary uses keys such as record[\"status\"]. Use .get() when a key may be missing.",
+      "Dry run [Applied, Offer, Applied]: count starts at 0, then becomes 1, stays 1, and becomes 2. Move return outside the loop so every value is visited.",
+      "Interview follow-up: explain why the loop is O(n) time and O(1) extra space."
     ],
     "examples": [
       {
@@ -130,8 +138,8 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       }
     ],
     "mistake": "Changing a list while looping over it can skip items. Build a new list for filtered results.",
-    "task": "Count the \"Applied\" statuses in a list of status strings.",
-    "solution": "statuses = [\"Applied\", \"Offer\", \"Applied\"]\ncount = 0\nfor status in statuses:\n    if status == \"Applied\":\n        count += 1\nprint(count)",
+    "task": "Define count_applied(statuses). Return the number of entries exactly equal to 'Applied'.",
+    "solution": "def count_applied(statuses):\n    count = 0\n    for status in statuses:\n        if status == 'Applied':\n            count += 1\n    return count",
     "question": "When would you choose a dictionary over a list?",
     "answer": "Use a dictionary when you need to look up values by key. Use a list when ordered items and positional access are the main needs.",
     "choices": [
@@ -150,7 +158,9 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
     "rules": [
       "Define a function with def name(parameters): and indent its body.",
       "Calling name(value) supplies an argument to a parameter.",
-      "print displays a value. return passes a value back so other code can use it."
+      "print displays a value. return passes a value back so other code can use it.",
+      "When remaining(10, 4) runs, total and done are local names bound to 10 and 4. return sends 6 to the caller. Printing 6 and falling off the function would return None.",
+      "Interview follow-up: explain why returning makes the function easier to reuse and test."
     ],
     "examples": [
       {
@@ -165,8 +175,8 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       }
     ],
     "mistake": "A function with no return statement returns None. Printing inside the function does not return the printed value.",
-    "task": "Write a function remaining(total, done) that returns total minus done.",
-    "solution": "def remaining(total, done):\n    return total - done\n\nprint(remaining(10, 4))",
+    "task": "Define remaining(total, done). Return the difference. The caller should decide how to display it.",
+    "solution": "def remaining(total, done):\n    return total - done",
     "question": "What is the difference between print and return?",
     "answer": "print displays text to an output stream. return ends the function call and gives its value to the caller.",
     "choices": [
@@ -185,7 +195,9 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
     "rules": [
       "Use with open(path, encoding=\"utf-8\") as file to close the file automatically.",
       "json.load reads JSON from a file. json.dump writes a Python value to a file.",
-      "Catch specific errors you can handle. A missing file raises FileNotFoundError."
+      "Catch specific errors you can handle. A missing file raises FileNotFoundError.",
+      "Use json.dump to write to an open file and json.load to read from one. Handle a missing file separately when designing a load-only function.",
+      "Interview follow-up: distinguish FileNotFoundError from malformed JSON and explain why a with block helps."
     ],
     "examples": [
       {
@@ -200,8 +212,8 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       }
     ],
     "mistake": "Opening a file in w mode replaces its contents. Read and validate existing records before saving.",
-    "task": "Build a tracker that adds a company and status, saves the list to jobs.json, then reads it back. Test with an empty list and a missing file.",
-    "solution": "import json\njobs = [{\"company\": \"Acme\", \"status\": \"Applied\"}]\nwith open(\"jobs.json\", \"w\", encoding=\"utf-8\") as file:\n    json.dump(jobs, file, indent=2)\nwith open(\"jobs.json\", encoding=\"utf-8\") as file:\n    saved = json.load(file)\nprint(saved[0][\"company\"])",
+    "task": "Define save_and_load(path, jobs). Write jobs as JSON at path, then read and return the decoded list.",
+    "solution": "import json\n\ndef save_and_load(path, jobs):\n    with open(path, 'w', encoding='utf-8') as output:\n        json.dump(jobs, output)\n    with open(path, encoding='utf-8') as source:\n        return json.load(source)",
     "question": "Why use with open?",
     "answer": "The context manager closes the file when the block exits, including when an exception occurs.",
     "choices": [
@@ -850,7 +862,9 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
     "rules": [
       "Python passes the current instance as self in a normal instance method call.",
       "__init__ initializes fields when a new instance is created.",
-      "An assignment such as self.status = status gives that particular instance its own field."
+      "An assignment such as self.status = status gives that particular instance its own field.",
+      "Create two objects and mark one done. Each instance stores its own attributes. A mutable list defined on a class can instead be shared across instances.",
+      "Interview follow-up: explain the difference between an instance variable and a class variable."
     ],
     "examples": [
       {
@@ -865,8 +879,8 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       }
     ],
     "mistake": "Writing count = 0 inside __init__ creates a local name. Use self.count to keep it on the object.",
-    "task": "Build a Task with a title and a done field. Add a complete method and print the result after calling it.",
-    "solution": "class Task:\n    def __init__(self, title):\n        self.title = title\n        self.done = False\n\n    def complete(self):\n        self.done = True\n\ntask = Task(\"Apply\")\ntask.complete()\nprint(task.done)",
+    "task": "Implement Task(title) with a title, a done field initially False, and a complete() method that marks it done.",
+    "solution": "class Task:\n    def __init__(self, title):\n        self.title = title\n        self.done = False\n\n    def complete(self):\n        self.done = True",
     "question": "What does self refer to in an instance method?",
     "answer": "It refers to the instance on which the method is called.",
     "choices": [
@@ -1025,7 +1039,9 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
     "rules": [
       "Test a typical input and at least one boundary case.",
       "Use returning functions so tests can compare the result directly.",
-      "An assertion that fails raises AssertionError. Keep production input validation explicit."
+      "An assertion that fails raises AssertionError. Keep production input validation explicit.",
+      "Run one case below the limit and one above. A constant answer fails the first case, while an uncapped implementation fails the second.",
+      "Interview follow-up: if the limit is 100, test 99, 100 and 101 to catch off-by-one mistakes."
     ],
     "examples": [
       {
@@ -1040,14 +1056,50 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       }
     ],
     "mistake": "If you only test one example, a function with a hard-coded answer can pass.",
-    "task": "Write two assertions for a function that caps a mark at 100. Test 85 and 130.",
-    "solution": "def cap_mark(mark):\n    return min(mark, 100)\n\nassert cap_mark(85) == 85\nassert cap_mark(130) == 100",
+    "task": "Define check_cap(cap_mark). Assert that cap_mark(85) is 85 and cap_mark(130) is 100.",
+    "solution": "def check_cap(cap_mark):\n    assert cap_mark(85) == 85\n    assert cap_mark(130) == 100",
     "question": "What is a boundary test?",
     "answer": "It checks behaviour at or near a limit where the result may change.",
     "choices": [
       "It checks only the most common input.",
       "It checks behaviour at or near a limit where the result may change.",
       "It checks the visual layout of the program."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Python",
+    "title": "DSA foundations: search, hashing and Big-O",
+    "level": "Foundation",
+    "intro": "An algorithm is a sequence of steps that solves a problem. Big-O describes how the work or extra memory grows when the input grows. It helps you compare approaches before you run them.",
+    "analogy": "Checking a guest list from the top takes more time as you add names. A lookup table gives you a faster way to check whether a name has appeared.",
+    "rules": [
+      "O(1) means the amount of work stays bounded as input grows. Python list indexing is a common example.",
+      "A loop over n items is O(n). Checking every distinct pair does n(n−1)/2 comparisons in the worst case, which grows as O(n²).",
+      "A set can answer membership in O(1) average time. Keeping the seen values uses up to O(n) extra space.",
+      "Think aloud in interviews: state the brute force, show its cost, explain the better data structure, and test duplicates and empty inputs."
+    ],
+    "examples": [
+      {
+        "code": "def contains_duplicate_slow(values):\n    for i in range(len(values)):\n        for j in range(i + 1, len(values)):\n            if values[i] == values[j]:\n                return True\n    return False\n\nprint(contains_duplicate_slow([4, 2, 4]))",
+        "output": "True",
+        "why": "The algorithm compares each item with every later item until a match. For a list of distinct values it checks every pair."
+      },
+      {
+        "code": "def contains_duplicate(values):\n    seen = set()\n    for value in values:\n        if value in seen:\n            return True\n        seen.add(value)\n    return False\n\nprint(contains_duplicate([4, 2, 4]))",
+        "output": "True",
+        "why": "Read 4 and store it, read 2 and store it, then find the second 4 already in the set. This algorithm uses O(n) average time and O(n) extra space."
+      }
+    ],
+    "mistake": "Use a set for membership. A list of seen elements would require a scan at each step and can bring back quadratic work.",
+    "task": "Define has_duplicate(values). Return a boolean, using a set to track the values already seen.",
+    "solution": "def has_duplicate(values):\n    seen = set()\n    for value in values:\n        if value in seen:\n            return True\n        seen.add(value)\n    return False",
+    "question": "Why is the set-based duplicate check faster on average?",
+    "answer": "Set membership is O(1) on average, so n checks take O(n) average time.",
+    "choices": [
+      "It sorts the list automatically.",
+      "Set membership avoids scanning the seen values on every step.",
+      "It skips half of the input values."
     ],
     "correct": 1
   }
