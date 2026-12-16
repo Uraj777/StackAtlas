@@ -104,7 +104,7 @@ function appliedChapters(lessons: DesignLesson[], domainSlug: string): BookChapt
         id: lesson.id + '-trace',
         title: lesson.title,
         subtitle: lesson.intro,
-        modes: [],
+        modes: [{ label: 'Read', description: 'Read the request or input.' }, { label: 'Predict', description: 'Predict the result.' }],
         slider: { label: 'Step', unit: '', min: 1, max: 1, step: 1, defaultValue: 1 },
         nodes: [], edges: [], steps: []
       },
