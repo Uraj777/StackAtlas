@@ -1,3 +1,4 @@
+import { INTERVIEW_DEEP_DIVES } from '../data/interview-deep-dives';
 import { LOCAL_LESSONS, type LocalLessonExercise } from '../data/local-lesson-exercises';
 import { LessonCodeLab } from '../components/lesson-code-lab';
 import { BROWSER_LESSONS } from '../data/browser-lesson-exercises';
@@ -881,6 +882,29 @@ import { RichText } from '../components/rich-text';
               <a class="inline-block underline text-blue-700 dark:text-blue-300" [href]="source.url" target="_blank" rel="noopener">{{ source.label }} ↗</a>
             }
             <!-- End-of-Topic Interview Quiz, Oral Viva & Flashcards -->
+            @if (interviewDeepDives[chapter.id]; as drill) {
+              <section id="interview-deep-dive" tabindex="-1" class="scroll-mt-6 rounded-2xl border border-indigo-200 bg-indigo-50/50 p-5 sm:p-7 dark:border-indigo-800 dark:bg-indigo-950/30" aria-labelledby="interview-deep-dive-title">
+                <p class="text-sm font-semibold text-indigo-800 dark:text-indigo-200">Interview drill</p>
+                <h2 id="interview-deep-dive-title" class="mt-1 text-2xl font-semibold tracking-tight">{{ drill.title }}</h2>
+                <p class="mt-3 leading-7">{{ drill.prompt }}</p>
+                <p class="mt-3 text-sm text-slate-700 dark:text-slate-300">Give your first answer aloud. Then handle the follow-ups before opening their answers.</p>
+                <details class="mt-5 rounded-xl bg-white p-4 dark:bg-slate-900">
+                  <summary class="cursor-pointer font-semibold">Model answer and walkthrough</summary>
+                  <p class="mt-3 leading-7">{{ drill.answer }}</p>
+                  <p class="mt-3 leading-7"><strong>Work through it.</strong> {{ drill.walkthrough }}</p>
+                </details>
+                <div class="mt-5 space-y-3">
+                  @for (followUp of drill.followUps; track followUp[0]) {
+                    <details class="rounded-xl border border-indigo-200 p-3 dark:border-indigo-800">
+                      <summary class="cursor-pointer font-medium">{{ followUp[0] }}</summary>
+                      <p class="mt-2 leading-7">{{ followUp[1] }}</p>
+                    </details>
+                  }
+                </div>
+                <p class="mt-5 text-sm leading-6"><strong>What a good answer covers.</strong> {{ drill.rubric }}</p>
+              </section>
+            }
+
             <div id="chapter-checkpoint">
             <app-chapter-quiz
               [questions]="chapter.quiz"
@@ -982,6 +1006,7 @@ export class BookReaderPage {
   });
 
   private readonly query = toSignal(this.route.queryParamMap);
+  private readonly fragment = toSignal(this.route.fragment);
   readonly plannedNext = computed(() => {
     const dayNumber = Number(this.query()?.get('weekDay'));
     const day = PLACEMENT_WEEK[dayNumber - 1];
@@ -1004,6 +1029,7 @@ export class BookReaderPage {
   });
 
   readonly readingSource = handbookReadingSource;
+  readonly interviewDeepDives = INTERVIEW_DEEP_DIVES;
   readonly pythonExercises = LESSON_PYTHON;
   readonly browserExercises = BROWSER_LESSONS;
   readonly localExercises = LOCAL_LESSONS;
@@ -1027,6 +1053,13 @@ export class BookReaderPage {
         this.state.markVisited(view.domain.slug, view.chapter.id);
         this.copied.set(false);
         this.cheatSheetOpen.set(false);
+        if (this.fragment() === 'interview-deep-dive' && typeof requestAnimationFrame !== 'undefined') {
+          requestAnimationFrame(() => {
+            const section = document.getElementById('interview-deep-dive');
+            section?.scrollIntoView({ block: 'start' });
+            section?.focus({ preventScroll: true });
+          });
+        }
       }
     });
   }

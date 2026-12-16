@@ -6,7 +6,7 @@ import { DOMAIN_BOOKS } from '../data/study-catalog';
 import { TrackGroup } from '../core/models';
 import { filterDomains } from '../core/study-engine';
 import { StudyState } from '../core/study-state';
-import { DomainCover } from '../components/domain-cover';
+import { HANDBOOK_INTERVIEW_ENTRY } from '../data/interview-deep-dives';
 
 interface TrackFilterOption {
   id: TrackGroup | 'backend-tracks' | 'All';
@@ -15,7 +15,7 @@ interface TrackFilterOption {
 
 @Component({
   selector: 'app-library',
-  imports: [RouterLink, MatIconModule, DomainCover],
+  imports: [RouterLink, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-14 space-y-12">
@@ -100,33 +100,20 @@ interface TrackFilterOption {
 
         <!-- Book Grid -->
         @if (filteredResults().length > 0) {
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6" data-testid="domain-grid">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-testid="domain-grid">
             @for (entry of filteredResults(); track entry.domain.slug) {
               @let domain = entry.domain;
               @let progress = state.getDomainProgress(domain.slug);
               <article
-                class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between transition-colors hover:border-slate-400 dark:hover:border-slate-600"
+                class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900 flex flex-col justify-between"
               >
                 <div>
-                  <a [routerLink]="['/book', domain.slug, domain.chapters[0].id]" class="block">
-                    <app-domain-cover [domain]="domain" />
-                  </a>
+                  <div aria-hidden="true" class="aspect-video w-full bg-slate-900 bg-no-repeat"
+                    style="background-image: url('library-cover-atlas.webp'); background-size: 400% 400%;"
+                    [style.backgroundPosition]="coverPositions[domain.slug] ?? '100% 100%'"></div>
 
                   <div class="p-5">
-                    <!-- Unboxed Track & Edition Metadata (Zero Pills) -->
-                    @if (domain.trackLabel) {
-                      <p class="text-[11px] font-medium text-blue-700 dark:text-blue-400 truncate">
-                        {{ domain.trackLabel }}
-                      </p>
-                    }
-                    <div class="mt-1 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-tech tabular-nums">
-                      <span>{{ domain.editionNumber }}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{{ studyTime(domain) }}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{{ domain.chapters.length }} chapters</span>
-                    </div>
-
+                    <p class="text-xs text-slate-600 dark:text-slate-300">{{ studyTime(domain) }} · {{ domain.chapters.length }} chapters</p>
                     <h2 class="mt-2 text-lg font-semibold text-slate-900 dark:text-slate-100 leading-snug">
                       <a
                         [routerLink]="['/book', domain.slug, domain.chapters[0].id]"
@@ -172,13 +159,13 @@ interface TrackFilterOption {
                     ></div>
                   </div>
 
-                  <a
-                    [routerLink]="['/book', domain.slug, domain.chapters[0].id]"
-                    class="inline-flex items-center justify-between w-full px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-900 hover:text-white dark:hover:bg-blue-600 dark:hover:border-blue-600 transition-colors"
-                  >
-                    <span>{{ progress.completedCount > 0 ? 'Continue Reading' : 'Open Handbook' }}</span>
-                    <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">arrow_forward</mat-icon>
-                  </a>
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <a [routerLink]="['/book', domain.slug]" class="rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white dark:bg-blue-600">Study</a>
+                    @if (interviewEntry[domain.slug]; as chapterId) {
+                      <a [routerLink]="['/book', domain.slug, chapterId]" [fragment]="'interview-deep-dive'"
+                        class="text-sm font-semibold text-blue-700 underline underline-offset-4 dark:text-blue-300">Interview drill</a>
+                    }
+                  </div>
                 </div>
               </article>
             }
@@ -212,6 +199,22 @@ interface TrackFilterOption {
 export class LibraryPage {
   readonly state = inject(StudyState);
   readonly totalVolumes = DOMAIN_BOOKS.length;
+  readonly interviewEntry = HANDBOOK_INTERVIEW_ENTRY;
+  readonly coverPositions: Record<string, string> = {
+    'foundation-python-oop': '0% 0%',
+    'foundation-dbms-os': '33.333% 0%',
+    'fullstack-js': '66.667% 0%',
+    'branch-python-backend': '100% 0%',
+    'fullstack-java': '0% 33.333%',
+    'ai-ml': '33.333% 33.333%',
+    cybersecurity: '66.667% 33.333%',
+    'cloud-devops': '100% 33.333%',
+    'system-design': '0% 66.667%',
+    'big-data': '33.333% 66.667%',
+    'network-security': '66.667% 66.667%',
+    'hr-behavioral': '100% 66.667%',
+    'service-desk-itsm': '0% 100%',
+  };
   readonly studyTime = (book: (typeof DOMAIN_BOOKS)[number]) => formatStudyTime(bookStudyMinutes(book));
   readonly trackFilters: TrackFilterOption[] = [
     { id: 'All', label: `All subjects (${DOMAIN_BOOKS.length})` },

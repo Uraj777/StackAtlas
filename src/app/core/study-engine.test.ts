@@ -1,3 +1,4 @@
+import { HANDBOOK_INTERVIEW_ENTRY, INTERVIEW_DEEP_DIVES } from '../data/interview-deep-dives';
 import { PLACEMENT_WEEK } from '../data/placement-week';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -360,5 +361,19 @@ test('placement week links to distinct lessons and fits four to six hours per da
       total += chapter.estimatedMinutes;
     }
     assert.ok(total >= 240 && total <= 360, day.title + ' takes ' + total + ' minutes');
+  }
+});
+
+test('each handbook opens a valid interview drill with a worked scenario and two follow-ups', () => {
+  const validChapterIds = new Set(DOMAIN_BOOKS.flatMap(book => book.chapters.map(chapter => chapter.id)));
+  for (const book of DOMAIN_BOOKS) {
+    const entry = HANDBOOK_INTERVIEW_ENTRY[book.slug];
+    assert.ok(book.chapters.some(chapter => chapter.id === entry), book.slug);
+    assert.ok(INTERVIEW_DEEP_DIVES[entry], entry);
+  }
+  for (const [chapterId, dive] of Object.entries(INTERVIEW_DEEP_DIVES)) {
+    assert.ok(validChapterIds.has(chapterId), chapterId);
+    assert.ok(dive.followUps.length >= 2, chapterId);
+    assert.ok(dive.walkthrough && dive.rubric, chapterId);
   }
 });
