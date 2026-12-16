@@ -6,10 +6,10 @@ export interface WeekDay {
 }
 
 export const PLACEMENT_WEEK: WeekDay[] = [
-  [
-    "Python and problem solving",
-    "Write functions, trace loops and explain the cost of a simple solution.",
-    [
+  {
+    "title": "Python and problem solving",
+    "goal": "Write functions, trace loops and explain the cost of a simple solution.",
+    "lessons": [
       [
         "foundation-python-oop",
         "python-first-program"
@@ -35,7 +35,7 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "dsa-first-complexity"
       ]
     ],
-    [
+    "practice": [
       [
         "Python fundamentals lab",
         45,
@@ -55,11 +55,11 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "Explain what O(n) means and identify the cost of a nested loop."
       ]
     ]
-  ],
-  [
-    "SQL and databases",
-    "Query data, explain joins and model a small database.",
-    [
+  },
+  {
+    "title": "SQL and databases",
+    "goal": "Query data, explain joins and model a small database.",
+    "lessons": [
       [
         "foundation-dbms-os",
         "sql-select-where"
@@ -77,7 +77,7 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "dbms-normalization-acid"
       ]
     ],
-    [
+    "practice": [
       [
         "SQL Lab",
         90,
@@ -91,11 +91,11 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "Sketch Customers and Orders, mark both keys and explain what should happen when an order fails."
       ]
     ]
-  ],
-  [
-    "Frontend and HTTP",
-    "Follow a browser request and build a small component that displays data.",
-    [
+  },
+  {
+    "title": "Frontend and HTTP",
+    "goal": "Follow a browser request and build a small component that displays data.",
+    "lessons": [
       [
         "fullstack-js",
         "html-css-first-page"
@@ -117,7 +117,7 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "http-first-request"
       ]
     ],
-    [
+    "practice": [
       [
         "Build a small UI",
         90,
@@ -131,11 +131,11 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "Sketch GET and POST requests. Explain 200, 201, 400, 404 and 500, and which failures a client should handle."
       ]
     ]
-  ],
-  [
-    "Python backend and testing",
-    "Build basic Flask and FastAPI routes and explain how you would test them.",
-    [
+  },
+  {
+    "title": "Python backend and testing",
+    "goal": "Build basic Flask and FastAPI routes and explain how you would test them.",
+    "lessons": [
       [
         "branch-python-backend",
         "fastapi-first-route"
@@ -153,7 +153,7 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "fastapi-pydantic-async-di"
       ]
     ],
-    [
+    "practice": [
       [
         "Implement and test routes",
         85,
@@ -167,11 +167,11 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "Trace a request in TerraVault and myMentor using the linked source files."
       ]
     ]
-  ],
-  [
-    "Java, OOP and Spring Boot",
-    "Write a small Java class and trace a Spring request from controller to service.",
-    [
+  },
+  {
+    "title": "Java, OOP and Spring Boot",
+    "goal": "Write a small Java class and trace a Spring request from controller to service.",
+    "lessons": [
       [
         "fullstack-java",
         "java-first-program"
@@ -189,7 +189,7 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "spring-boot-architecture"
       ]
     ],
-    [
+    "practice": [
       [
         "Practise Java and REST",
         100,
@@ -203,11 +203,11 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "Prepare an answer based on the code you can show. Explain one design choice and one improvement."
       ]
     ]
-  ],
-  [
-    "Systems, networking and Git",
-    "Explain processes, follow a network request and use Git safely.",
-    [
+  },
+  {
+    "title": "Systems, networking and Git",
+    "goal": "Explain processes, follow a network request and use Git safely.",
+    "lessons": [
       [
         "foundation-dbms-os",
         "os-process-thread-basics"
@@ -229,7 +229,7 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "docker-first-container"
       ]
     ],
-    [
+    "practice": [
       [
         "Systems practice",
         65,
@@ -243,11 +243,11 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "Create a branch, inspect a diff and describe how you would run the same service in a container."
       ]
     ]
-  ],
-  [
-    "Mock interview and revision",
-    "Practise a timed round and turn weak answers into a follow-up plan.",
-    [
+  },
+  {
+    "title": "Mock interview and revision",
+    "goal": "Practise a timed round and turn weak answers into a follow-up plan.",
+    "lessons": [
       [
         "hr-behavioral",
         "hr-first-project-story"
@@ -257,7 +257,7 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "design-first-bottleneck"
       ]
     ],
-    [
+    "practice": [
       [
         "Timed coding",
         75,
@@ -283,5 +283,5 @@ export const PLACEMENT_WEEK: WeekDay[] = [
         "Choose the three concepts you missed and schedule them for the next study week."
       ]
     ]
-  ]
+  }
 ];

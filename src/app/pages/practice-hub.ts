@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import {
   DSA_MUST_75,
@@ -11,7 +12,7 @@ import { StudyState } from '../core/study-state';
 
 @Component({
   selector: 'app-practice-hub',
-  imports: [MatIconModule, PythonDsaLab],
+  imports: [RouterLink, MatIconModule, PythonDsaLab],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-12 space-y-8">

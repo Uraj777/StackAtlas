@@ -661,7 +661,7 @@ export class SqlLabPage {
       const mod = await import('sql.js');
       const initSqlJs = mod.default ?? (mod as unknown as (cfg: unknown) => Promise<SqlJsStatic>);
       const SQL = await initSqlJs({
-        locateFile: () => '/sql-wasm.wasm',
+        locateFile: () => new URL('sql-wasm.wasm', document.baseURI).href,
       });
       this.sqlEngine.set(SQL);
       this.engineStatus.set('ready');

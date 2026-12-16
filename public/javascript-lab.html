@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src data:; base-uri 'none'; form-action 'none'">
+<title>Isolated JavaScript practice</title>
+<script>
+const workerSource = `
+self.onmessage = ({ data }) => {
+  const send = self.postMessage.bind(self);
+  const stringify = JSON.stringify.bind(JSON);
+  try {
+    const run = Function('"use strict";\\n' + data.code + '\\nreturn ' + data.entry + ';')();
+    const lines = data.cases.map(test => {
+      try {
+        const actual = stringify(run(...test.args));
+        const expected = stringify(test.expected);
+        return test.name + ': ' + (actual === expected ? 'Passed' : 'Failed')
+          + ' · expected ' + expected + ' · received ' + String(actual).slice(0, 200);
+      } catch (error) {
+        return test.name + ': ' + String(error).slice(0, 200);
+      }
+    });
+    send({ message: lines.join('\\n') });
+  } catch (error) {
+    send({ error: String(error).slice(0, 300) });
+  }
+};
+`;
+addEventListener('message', function run(event) {
+  if (event.source !== parent || !event.ports[0]) return;
+  removeEventListener('message', run);
+  const port = event.ports[0];
+  const worker = new Worker('data:text/javascript,' + encodeURIComponent(workerSource));
+  const timeout = setTimeout(() => finish({ error: 'Execution timed out.' }), 2500);
+  function finish(result) {
+    clearTimeout(timeout);
+    worker.terminate();
+    port.postMessage(result);
+    port.close();
+  }
+  worker.onerror = () => finish({ error: 'The JavaScript worker could not start.' });
+  worker.onmessage = ({ data }) => finish(data);
+  worker.postMessage(event.data);
+});
+</script>

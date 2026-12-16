@@ -1,3 +1,5 @@
+import { LessonCodeLab } from '../components/lesson-code-lab';
+import { BROWSER_LESSONS } from '../data/browser-lesson-exercises';
 import { PLACEMENT_WEEK } from '../data/placement-week';
 import { PythonDsaLab } from '../components/python-dsa-lab';
 import { LESSON_PYTHON } from '../data/lesson-python';
@@ -24,7 +26,7 @@ import { RichText } from '../components/rich-text';
 
 @Component({
   selector: 'app-book-reader',
-  imports: [RouterLink, MatIconModule, InteractiveDiagram, ConceptVisual, ChapterQuiz, RichText, PythonDsaLab],
+  imports: [RouterLink, MatIconModule, InteractiveDiagram, ConceptVisual, ChapterQuiz, RichText, PythonDsaLab, LessonCodeLab],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (resolved(); as view) {
@@ -706,6 +708,8 @@ import { RichText } from '../components/rich-text';
                   <p class="leading-7">{{ practice.task }}</p>
                   @if (pythonExercises[chapter.id]) {
                     <app-python-dsa-lab [problemId]="chapter.id" />
+                  } @else if (browserExercises[chapter.id]; as exercise) {
+                    <app-lesson-code-lab [lessonId]="chapter.id" [exercise]="exercise" />
                   }
                   <details>
                     <summary class="cursor-pointer font-semibold">Reveal solution</summary>
@@ -993,6 +997,7 @@ export class BookReaderPage {
 
   readonly readingSource = handbookReadingSource;
   readonly pythonExercises = LESSON_PYTHON;
+  readonly browserExercises = BROWSER_LESSONS;
 
   readonly prevChapter = computed(() => {
     const view = this.resolved();

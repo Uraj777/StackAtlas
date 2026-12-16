@@ -1,3 +1,4 @@
+import { PLACEMENT_WEEK } from '../data/placement-week';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import initSqlJs from 'sql.js';
@@ -343,4 +344,21 @@ test('Phase 7–9 data: Must-75 DSA (25/25/25 tiers), 20 Python drills, 5 role s
     }
   }
   assert.equal(totalMockQs, 65);
+});
+
+test('placement week links to distinct lessons and fits four to six hours per day', () => {
+  assert.equal(PLACEMENT_WEEK.length, 7);
+  const seen = new Set<string>();
+  for (const day of PLACEMENT_WEEK) {
+    let total = day.practice.reduce((sum, block) => sum + block[1], 0);
+    for (const [slug, id] of day.lessons) {
+      const key = slug + '/' + id;
+      assert.ok(!seen.has(key), key + ' is scheduled twice');
+      seen.add(key);
+      const chapter = DOMAIN_BOOKS.find(book => book.slug === slug)?.chapters.find(item => item.id === id);
+      assert.ok(chapter, key + ' does not exist');
+      total += chapter.estimatedMinutes;
+    }
+    assert.ok(total >= 240 && total <= 360, day.title + ' takes ' + total + ' minutes');
+  }
 });
