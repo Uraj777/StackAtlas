@@ -893,6 +893,14 @@ import { RichText } from '../components/rich-text';
                   <p class="mt-3 leading-7">{{ drill.answer }}</p>
                   <p class="mt-3 leading-7"><strong>Work through it.</strong> {{ drill.walkthrough }}</p>
                 </details>
+                @if (drill.lab; as lab) {
+                  <details class="mt-5 rounded-xl border border-indigo-200 p-4 dark:border-indigo-800">
+                    <summary class="cursor-pointer font-semibold">Reproduce it · {{ lab.language }}</summary>
+                    <p class="mt-2 text-sm leading-6">{{ lab.observe }}</p>
+                    <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm text-white"><code>{{ lab.code }}</code></pre>
+                    <button type="button" class="mt-2 rounded-lg border px-3 py-2 text-sm" (click)="copySnippet(lab.code)">{{ copied() ? 'Copied' : 'Copy example' }}</button>
+                  </details>
+                }
                 <div class="mt-5 space-y-3">
                   @for (followUp of drill.followUps; track followUp[0]) {
                     <details class="rounded-xl border border-indigo-200 p-3 dark:border-indigo-800">

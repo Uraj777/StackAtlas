@@ -5,6 +5,7 @@ export interface InterviewDeepDive {
   walkthrough: string;
   followUps: [question: string, answer: string][];
   rubric: string;
+  lab?: { language: string; code: string; observe: string };
 }
 
 export const INTERVIEW_DEEP_DIVES: Record<string, InterviewDeepDive> = {
@@ -23,7 +24,12 @@ export const INTERVIEW_DEEP_DIVES: Record<string, InterviewDeepDive> = {
         "No. It has time and memory costs and may be inappropriate for external resources or objects meant to be shared. Decide which fields actually need independent ownership."
       ]
     ],
-    "rubric": "Explain when the object is created, distinguish outer and inner references, and justify which copy you need."
+    "rubric": "Explain when the object is created, distinguish outer and inner references, and justify which copy you need.",
+    "lab": {
+      "language": "Python",
+      "code": "def unsafe_add(tag, tags=[]):\n    tags.append(tag)\n    return tags\n\ndef safe_add(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags\n\nassert unsafe_add(\"a\") == [\"a\"]\nassert unsafe_add(\"b\") == [\"a\", \"b\"]\nassert safe_add(\"a\") == [\"a\"]\nassert safe_add(\"b\") == [\"b\"]\n\nnested = [[1]]\nouter_copy = nested.copy()\nouter_copy[0].append(2)\nassert nested == [[1, 2]]\nprint(\"shared default and nested alias reproduced\")",
+      "observe": "The second unsafe call receives the old list. Copying the outer list still lets you change the shared inner list."
+    }
   },
   "python-collections-exceptions-pytest": {
     "title": "Python · indexing and test design",
@@ -74,7 +80,12 @@ export const INTERVIEW_DEEP_DIVES: Record<string, InterviewDeepDive> = {
         "Define which action owns the transaction. If the external side effect must follow a committed write, use a durable job or outbox and make retries safe."
       ]
     ],
-    "rubric": "Separate blocking I/O from CPU work, state a measurement, and explain timeout and failure handling."
+    "rubric": "Separate blocking I/O from CPU work, state a measurement, and explain timeout and failure handling.",
+    "lab": {
+      "language": "Python · event-loop reproduction",
+      "code": "import asyncio\nimport time\n\nasync def check(blocking):\n    ticks = []\n\n    async def work():\n        if blocking:\n            time.sleep(0.1)\n        else:\n            await asyncio.sleep(0.1)\n        ticks.append(\"work finished\")\n\n    async def heartbeat():\n        await asyncio.sleep(0.02)\n        ticks.append(\"heartbeat\")\n\n    await asyncio.gather(work(), heartbeat())\n    return ticks\n\nasync def main():\n    print(\"blocking:\", await check(True))\n    print(\"yielding:\", await check(False))\n\nasyncio.run(main())",
+      "observe": "The blocking call delays the heartbeat. With the yielding call, the heartbeat runs while work is waiting. This isolates the event-loop behavior without making network calls."
+    }
   },
   "flask-factory-blueprints-wsgi": {
     "title": "Flask · factories, validation and persistence",
@@ -125,7 +136,12 @@ export const INTERVIEW_DEEP_DIVES: Record<string, InterviewDeepDive> = {
         "When the logic needs explicit state, exits early in several ways, or a loop is easier to test and explain. Prefer pure transformations in Stream operations."
       ]
     ],
-    "rubric": "Give a concrete example and explain why an immutable key prevents the bug."
+    "rubric": "Give a concrete example and explain why an immutable key prevents the bug.",
+    "lab": {
+      "language": "Java · save as Main.java",
+      "code": "import java.util.HashMap;\nimport java.util.Objects;\n\nclass Main {\n    static final class Customer {\n        int id;\n        Customer(int id) { this.id = id; }\n        @Override public boolean equals(Object other) {\n            return other instanceof Customer customer && id == customer.id;\n        }\n        @Override public int hashCode() { return Objects.hash(id); }\n    }\n\n    public static void main(String[] args) {\n        var customer = new Customer(1);\n        var contacts = new HashMap<Customer, String>();\n        contacts.put(customer, \"Ana\");\n        customer.id = 2;\n        System.out.println(\"Iterated key: \" + contacts.keySet().iterator().next().id);\n        System.out.println(\"Lookup: \" + contacts.get(customer));\n        var stable = new HashMap<Integer, String>();\n        stable.put(1, \"Ana\");\n        System.out.println(\"Stable key lookup: \" + stable.get(1));\n    }\n}",
+      "observe": "On OpenJDK the mutated key appears during iteration, but direct lookup returns null. Treat mutable hash keys as incorrect usage rather than relying on any specific failure shape."
+    }
   },
   "spring-boot-architecture": {
     "title": "Spring Boot · transactions and API contracts",
@@ -176,7 +192,12 @@ export const INTERVIEW_DEEP_DIVES: Record<string, InterviewDeepDive> = {
         "Include an empty department, two tied employees, a department with fewer than three employees and a tie at the cutoff."
       ]
     ],
-    "rubric": "Say whether ties may increase result size and point to the exact position of the filter."
+    "rubric": "Say whether ties may increase result size and point to the exact position of the filter.",
+    "lab": {
+      "language": "SQL · SQLite or PostgreSQL",
+      "code": "WITH departments(id) AS (VALUES (1), (2)), \nemployees(name, department_id, salary) AS (\n  VALUES ('A', 1, 100), ('B', 1, 90), ('C', 1, 90), ('D', 1, 80)\n),\nranked AS (\n  SELECT name, department_id, salary,\n         DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS salary_rank\n  FROM employees\n)\nSELECT d.id, r.name, r.salary, r.salary_rank\nFROM departments d\nLEFT JOIN ranked r ON r.department_id = d.id AND r.salary_rank <= 3\nORDER BY d.id, r.salary_rank, r.name;",
+      "observe": "Department 1 returns A, B, C and D with ranks 1, 2, 2 and 3. Department 2 returns one row with NULL employee fields. Move the filter to WHERE and watch department 2 disappear."
+    }
   },
   "dbms-normalization-acid": {
     "title": "DBMS · concurrent writes",
@@ -210,7 +231,12 @@ export const INTERVIEW_DEEP_DIVES: Record<string, InterviewDeepDive> = {
         "Control two promises. Resolve the second request first, then resolve the first and assert the second result is still rendered."
       ]
     ],
-    "rubric": "Explain the order and propose a reproducible race test."
+    "rubric": "Explain the order and propose a reproducible race test.",
+    "lab": {
+      "language": "JavaScript · browser console or Node.js",
+      "code": "const observed = [];\nobserved.push(\"A\");\nsetTimeout(() => {\n  observed.push(\"B\");\n  console.log(observed.join(\" \"));\n  if (observed.join(\" \") !== \"A D C B\") throw new Error(\"Unexpected order\");\n}, 0);\nPromise.resolve().then(() => observed.push(\"C\"));\nobserved.push(\"D\");",
+      "observe": "The final log is A D C B. Change the promise callback to a direct push and predict the new order before running it."
+    }
   },
   "react-first-state": {
     "title": "React · batching and derived state",
