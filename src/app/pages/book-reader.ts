@@ -1,3 +1,4 @@
+import { LOCAL_LESSONS, type LocalLessonExercise } from '../data/local-lesson-exercises';
 import { LessonCodeLab } from '../components/lesson-code-lab';
 import { BROWSER_LESSONS } from '../data/browser-lesson-exercises';
 import { PLACEMENT_WEEK } from '../data/placement-week';
@@ -710,6 +711,13 @@ import { RichText } from '../components/rich-text';
                     <app-python-dsa-lab [problemId]="chapter.id" />
                   } @else if (browserExercises[chapter.id]; as exercise) {
                     <app-lesson-code-lab [lessonId]="chapter.id" [exercise]="exercise" />
+                  } @else if (localExercises[chapter.id]; as exercise) {
+                    <section class="space-y-2 rounded-lg border border-slate-300 p-4 dark:border-slate-700">
+                      <h3 class="font-semibold">{{ exercise.title }}</h3>
+                      <p class="text-sm">Download the starter, complete the marked method, then run the checks in your terminal.</p>
+                      <button type="button" (click)="downloadLocalExercise(exercise)" class="rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-white">Download starter and tests</button>
+                      <pre class="overflow-x-auto text-sm"><code>{{ exercise.command }}</code></pre>
+                    </section>
                   }
                   <details>
                     <summary class="cursor-pointer font-semibold">Reveal solution</summary>
@@ -998,6 +1006,7 @@ export class BookReaderPage {
   readonly readingSource = handbookReadingSource;
   readonly pythonExercises = LESSON_PYTHON;
   readonly browserExercises = BROWSER_LESSONS;
+  readonly localExercises = LOCAL_LESSONS;
 
   readonly prevChapter = computed(() => {
     const view = this.resolved();
@@ -1035,6 +1044,15 @@ export class BookReaderPage {
       const el = document.getElementById(sectionId);
       el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }
+
+  downloadLocalExercise(exercise: LocalLessonExercise): void {
+    const url = URL.createObjectURL(new Blob([exercise.code], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = exercise.name;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   copySnippet(code: string): void {

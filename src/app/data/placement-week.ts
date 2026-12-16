@@ -186,6 +186,14 @@ export const PLACEMENT_WEEK: WeekDay[] = [
       ],
       [
         "fullstack-java",
+        "java-methods-strings"
+      ],
+      [
+        "fullstack-java",
+        "java-first-collections"
+      ],
+      [
+        "fullstack-java",
         "spring-boot-architecture"
       ]
     ],

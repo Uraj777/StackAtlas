@@ -399,6 +399,76 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
     "correct": 0
   },
   {
+    "track": "Java",
+    "title": "Java methods, strings and exceptions",
+    "level": "Foundation",
+    "intro": "A method names a reusable operation. It can take values as parameters and return a result. Java checks the declared types before running. An exception represents a problem a method cannot handle normally.",
+    "analogy": "A method is a labeled task. Its signature tells callers what to give it and what result to expect.",
+    "rules": [
+      "A method signature includes its name and parameter types. The declaration also specifies the return type.",
+      "Compare string contents with equals. The == operator compares object references when both operands are references.",
+      "Handle a predictable invalid input near the boundary. Catch exceptions when you can respond meaningfully."
+    ],
+    "examples": [
+      {
+        "code": "static boolean isOpen(String status) {\n    return \"OPEN\".equals(status);\n}",
+        "output": "isOpen(\"OPEN\") → true, isOpen(null) → false",
+        "why": "Calling equals on the known, non-null constant avoids a NullPointerException."
+      },
+      {
+        "code": "static int parseCount(String raw) {\n    try {\n        return Integer.parseInt(raw);\n    } catch (NumberFormatException ex) {\n        return 0;\n    }\n}",
+        "output": "parseCount(\"3\") → 3, parseCount(\"three\") → 0",
+        "why": "parseInt converts decimal strings and throws for invalid text. Returning zero deliberately makes invalid input indistinguishable from an actual zero."
+      }
+    ],
+    "mistake": "Avoid comparing two strings with == when you want to compare their characters.",
+    "task": "Implement isOpen(String status) and check an open status, a closed status and null.",
+    "solution": "static boolean isOpen(String status) {\n    return \"OPEN\".equals(status);\n}",
+    "question": "Why should you call equals to compare String contents?",
+    "answer": "String.equals compares character contents. Reference equality with == checks whether both operands point to the same object.",
+    "choices": [
+      "It checks whether both references point to the same object.",
+      "It compares characters rather than object identity.",
+      "It compares string lengths only."
+    ],
+    "correct": 1
+  },
+  {
+    "track": "Java",
+    "title": "Java collections: List, Set and Map",
+    "level": "Foundation",
+    "intro": "Collections help you express what your data needs. A list preserves order, a set represents unique elements, and a map associates keys with values.",
+    "analogy": "A reading list keeps order, a guest register can keep unique names, and a phone book associates each name with a number.",
+    "rules": [
+      "List<String> is an ordered sequence of strings. ArrayList is a common resizable implementation.",
+      "Set removes duplicates. HashSet does not guarantee iteration order.",
+      "A map holds key–value pairs. HashMap commonly provides constant-time average lookups under good hash distribution."
+    ],
+    "examples": [
+      {
+        "code": "var names = java.util.List.of(\"Ana\", \"Bo\", \"Ana\");\nvar unique = new java.util.HashSet<>(names);\nSystem.out.println(unique.size());",
+        "output": "2",
+        "why": "Adding the same string twice leaves one set member."
+      },
+      {
+        "code": "var counts = new java.util.HashMap<String, Integer>();\nfor (String title : java.util.List.of(\"Dune\", \"Dune\", \"Emma\")) {\n    counts.merge(title, 1, Integer::sum);\n}\nSystem.out.println(counts.get(\"Dune\"));",
+        "output": "2",
+        "why": "merge inserts 1 the first time it sees a title, then adds 1 to the existing count."
+      }
+    ],
+    "mistake": "Avoid relying on HashMap iteration order. Use LinkedHashMap if insertion order is part of the requirement.",
+    "task": "Create a frequency map for an array of book titles and test repeated values and an empty array.",
+    "solution": "static java.util.Map<String, Integer> counts(String[] titles) {\n    var frequencies = new java.util.HashMap<String, Integer>();\n    for (String title : titles) frequencies.merge(title, 1, Integer::sum);\n    return frequencies;\n}",
+    "question": "Which collection fits counting occurrences grouped by a key?",
+    "answer": "A map stores each distinct key with its count.",
+    "choices": [
+      "A map",
+      "A set",
+      "An array without keys"
+    ],
+    "correct": 0
+  },
+  {
     "track": "Web",
     "title": "JavaScript values, conditions and loops",
     "level": "Foundation",

@@ -52,7 +52,7 @@ const FOUNDATION_IDS: Record<string, string[]> = {
   Networks: ['network-first-connection'],
   Backend: ['http-first-request','fastapi-first-route','flask-first-route'],
   Containers: ['docker-first-container'],
-  Java: ['java-first-program','java-conditions-arrays','java-first-classes'],
+  Java: ['java-first-program','java-conditions-arrays','java-first-classes','java-methods-strings','java-first-collections'],
 };
 
 function foundationChapters(track: string, domainSlug: string): BookChapter[] {
