@@ -1,3 +1,4 @@
+import { ROLE_INTERVIEW_PATHS, ROLE_REHEARSALS } from '../data/role-rehearsals';
 import { STUDY_CHAPTER_EXPANSIONS } from '../data/study-chapter-expansions';
 import { LEARNING_SEQUENCES } from '../data/learning-sequences';
 import { WORKED_LESSONS } from '../data/worked-lessons';
@@ -159,6 +160,9 @@ import { RichText } from '../components/rich-text';
                   Inside This Chapter
                 </p>
                 <div class="flex flex-col gap-1 text-xs">
+                  @if (roleRehearsals[chapter.id]) {
+                    <button type="button" (click)="scrollToSection('role-rehearsal')" class="rounded px-2 py-1 text-left font-medium text-blue-700 hover:bg-slate-100 dark:text-blue-300 dark:hover:bg-slate-800">Interview rehearsal</button>
+                  }
                   @if (chapterExpansions[chapter.id]) {
                     <button type="button" (click)="scrollToSection('chapter-teaching')" class="text-left px-2 py-1 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Read the lesson</button>
                   }
@@ -433,6 +437,33 @@ import { RichText } from '../components/rich-text';
               }
             </header>
 
+            @if (roleInterviewPath(); as path) {
+              <section id="role-interview-path" tabindex="-1" aria-labelledby="role-interview-title"
+                class="scroll-mt-24 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 dark:border-indigo-800 dark:bg-indigo-950/30 sm:p-6">
+                <h2 id="role-interview-title" class="text-xl font-semibold">
+                  {{ domain.slug === 'cybersecurity' ? 'Cybersecurity interview prep' : 'Java developer interview prep' }}
+                </h2>
+                <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                  Answer each scenario aloud, then reveal the reasoning and try the follow-up.
+                </p>
+                <ol class="mt-3 list-decimal space-y-1.5 pl-6 leading-relaxed">
+                  @for (step of path; track step[1]) {
+                    <li><a class="font-medium text-blue-800 underline underline-offset-2 dark:text-blue-300"
+                      [routerLink]="['/book', step[0], step[1]]" fragment="role-rehearsal">{{ step[2] }}</a></li>
+                  }
+                </ol>
+                <p class="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                  @if (domain.slug === 'cybersecurity') {
+                    Finish by explaining one access decision from TerraVault or myMentor that you can point to in the code.
+                    If a protection is something you would add, explain how you would test it.
+                  } @else {
+                    Finish by walking through one StoreBook, Student or Employee CRUD request. Name the inputs,
+                    validation, service decision and database result, then describe what you actually tested.
+                  }
+                </p>
+              </section>
+            }
+
             @if (chapterExpansions[chapter.id]; as lesson) {
               <section id="chapter-teaching" aria-labelledby="chapter-teaching-title"
                 class="space-y-7 rounded-2xl border border-slate-200 bg-white px-4 py-6 text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 sm:p-8">
@@ -492,6 +523,38 @@ import { RichText } from '../components/rich-text';
                   <h3 class="font-semibold text-slate-900 dark:text-slate-100">How to explain this in an interview</h3>
                   <p class="text-base leading-relaxed text-slate-700 dark:text-slate-200">{{ worked.interview }}</p>
                 </div>
+              </section>
+            }
+
+            @if (roleRehearsals[chapter.id]; as rehearsal) {
+              <section id="role-rehearsal" tabindex="-1" aria-labelledby="role-rehearsal-title"
+                class="scroll-mt-24 space-y-4 rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4 dark:border-indigo-800 dark:bg-indigo-950/30 sm:p-6">
+                <p class="text-sm font-semibold text-indigo-700 dark:text-indigo-300">Interview rehearsal</p>
+                <h2 id="role-rehearsal-title" class="text-xl font-semibold">{{ rehearsal.title }}</h2>
+                <p class="max-w-prose leading-relaxed">{{ rehearsal.scenario }}</p>
+                <details class="space-y-3 rounded-xl border border-indigo-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-950">
+                  <summary class="cursor-pointer font-semibold text-indigo-800 dark:text-indigo-300">Show a reasoned answer</summary>
+                  <ol class="max-w-prose list-decimal space-y-2 pl-6 leading-relaxed">
+                    @for (point of rehearsal.reasoning; track $index) {
+                      <li>{{ point }}</li>
+                    }
+                  </ol>
+                  @if (rehearsal.example; as example) {
+                    <pre class="max-w-full overflow-x-auto rounded-lg bg-slate-950 p-3 text-sm text-slate-100"><code>{{ example.code }}</code></pre>
+                    <p class="max-w-prose text-sm leading-relaxed">{{ example.output }}</p>
+                  }
+                </details>
+                <div class="max-w-prose space-y-2">
+                  <h3 class="font-semibold">Follow-up question</h3>
+                  <p class="leading-relaxed">{{ rehearsal.followUp }}</p>
+                  <details class="space-y-2 rounded-xl border border-indigo-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-950">
+                    <summary class="cursor-pointer font-semibold text-indigo-800 dark:text-indigo-300">Show the follow-up answer</summary>
+                    <p class="leading-relaxed">{{ rehearsal.answer }}</p>
+                  </details>
+                </div>
+                <a class="inline-block font-medium text-blue-800 underline underline-offset-2 dark:text-blue-300"
+                  [routerLink]="['/book', domain.slug === 'fullstack-java' ? 'fullstack-java' : 'cybersecurity']"
+                  fragment="role-interview-path">Back to the interview prep sequence</a>
               </section>
             }
 
@@ -1090,6 +1153,13 @@ export class BookReaderPage {
 
   readonly workedLessons = WORKED_LESSONS;
   readonly chapterExpansions = STUDY_CHAPTER_EXPANSIONS;
+  readonly roleRehearsals = ROLE_REHEARSALS;
+  readonly roleInterviewPath = computed(() => {
+    const view = this.resolved();
+    if (view?.chapterIndex !== 0) return null;
+    const slug = view.domain.slug;
+    return slug === 'cybersecurity' || slug === 'fullstack-java' ? ROLE_INTERVIEW_PATHS[slug] : null;
+  });
   readonly chapterModules = computed(() => {
     const domain = this.resolved()?.domain;
     if (!domain) return [];
@@ -1153,9 +1223,11 @@ export class BookReaderPage {
         this.state.markVisited(view.domain.slug, view.chapter.id);
         this.copied.set(false);
         this.cheatSheetOpen.set(false);
-        if (this.fragment() === 'interview-deep-dive' && typeof requestAnimationFrame !== 'undefined') {
+        const fragment = this.fragment();
+        if ((fragment === 'interview-deep-dive' || fragment === 'role-rehearsal' || fragment === 'role-interview-path')
+            && typeof requestAnimationFrame !== 'undefined') {
           requestAnimationFrame(() => {
-            const section = document.getElementById('interview-deep-dive');
+            const section = document.getElementById(fragment);
             section?.scrollIntoView({ block: 'start' });
             section?.focus({ preventScroll: true });
           });

@@ -1,3 +1,4 @@
+import { ROLE_INTERVIEW_PATHS, ROLE_REHEARSALS } from '../data/role-rehearsals';
 import { STUDY_CHAPTER_EXPANSIONS } from '../data/study-chapter-expansions';
 import { LEARNING_SEQUENCES } from '../data/learning-sequences';
 import { WORKED_LESSONS } from '../data/worked-lessons';
@@ -409,4 +410,18 @@ test('each Study chapter has expanded teaching or a prior guided walkthrough', (
       assert.ok(STUDY_CHAPTER_EXPANSIONS[chapter.id] || WORKED_LESSONS[chapter.id], chapter.id);
     }
   }
+});
+
+test('Cybersecurity and Java interview prep sequences link to complete chapter rehearsals', () => {
+  const covered = new Set<string>();
+  for (const path of Object.values(ROLE_INTERVIEW_PATHS)) {
+    for (const [slug, chapterId, label] of path) {
+      const chapter = DOMAIN_BOOKS.find(book => book.slug === slug)?.chapters.find(item => item.id === chapterId);
+      assert.ok(chapter && label, chapterId);
+      const rehearsal = ROLE_REHEARSALS[chapterId];
+      assert.ok(rehearsal?.scenario && rehearsal.reasoning.length >= 3 && rehearsal.followUp && rehearsal.answer, chapterId);
+      covered.add(chapterId);
+    }
+  }
+  assert.deepEqual(covered, new Set(Object.keys(ROLE_REHEARSALS)));
 });
