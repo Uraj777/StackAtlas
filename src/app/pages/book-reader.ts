@@ -1,4 +1,4 @@
-import { ROLE_INTERVIEW_PATHS, ROLE_REHEARSALS } from '../data/role-rehearsals';
+import { hasRoleInterviewPath, ROLE_INTERVIEW_PATHS, ROLE_INTERVIEW_TITLES, ROLE_REHEARSALS } from '../data/role-rehearsals';
 import { STUDY_CHAPTER_EXPANSIONS } from '../data/study-chapter-expansions';
 import { LEARNING_SEQUENCES } from '../data/learning-sequences';
 import { WORKED_LESSONS } from '../data/worked-lessons';
@@ -441,13 +441,13 @@ import { RichText } from '../components/rich-text';
               <section id="role-interview-path" tabindex="-1" aria-labelledby="role-interview-title"
                 class="scroll-mt-24 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 dark:border-indigo-800 dark:bg-indigo-950/30 sm:p-6">
                 <h2 id="role-interview-title" class="text-xl font-semibold">
-                  {{ domain.slug === 'cybersecurity' ? 'Cybersecurity interview prep' : 'Java developer interview prep' }}
+                  {{ path.title }}
                 </h2>
                 <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
                   Answer each scenario aloud, then reveal the reasoning and try the follow-up.
                 </p>
                 <ol class="mt-3 list-decimal space-y-1.5 pl-6 leading-relaxed">
-                  @for (step of path; track step[1]) {
+                  @for (step of path.steps; track step[1]) {
                     <li><a class="font-medium text-blue-800 underline underline-offset-2 dark:text-blue-300"
                       [routerLink]="['/book', step[0], step[1]]" fragment="role-rehearsal">{{ step[2] }}</a></li>
                   }
@@ -456,12 +456,38 @@ import { RichText } from '../components/rich-text';
                   @if (domain.slug === 'cybersecurity') {
                     Finish by explaining one access decision from TerraVault or myMentor that you can point to in the code.
                     If a protection is something you would add, explain how you would test it.
-                  } @else {
+                  } @else if (domain.slug === 'fullstack-java') {
                     Finish by walking through one StoreBook, Student or Employee CRUD request. Name the inputs,
                     validation, service decision and database result, then describe what you actually tested.
+                  } @else if (domain.slug === 'fullstack-js') {
+                    Finish by tracing one browser action through React, HTTP, Node and SQL. Explain the loading,
+                    error and retry behavior.
+                  } @else if (domain.slug === 'foundation-python-oop') {
+                    Finish by explaining one function from the job tracker, its inputs and failure cases, and the checks
+                    you would run before committing a change.
+                  } @else {
+                    Finish by writing one join from memory and explaining how a real concurrent write affects your database design.
                   }
                 </p>
               </section>
+            }
+
+            @if (domain.slug === 'system-design' && view.chapterIndex === 0) {
+              <section class="rounded-xl border border-slate-200 p-4 text-sm leading-relaxed dark:border-slate-700" aria-label="System Design starting point">
+                Use the chapter list to work through 21 foundations before tackling the existing architecture cases.
+                The scope follows <a class="font-semibold underline" href="https://neetcode.io/courses/system-design-for-beginners/0">NeetCode’s beginner syllabus</a>.
+                Jump straight to <a class="font-semibold underline" [routerLink]="['/book', 'system-design', 'sd-http']">HTTP</a>
+                or <a class="font-semibold underline" [routerLink]="['/book', 'system-design', 'sd-api-contract']">REST API design</a>.
+              </section>
+            }
+            @if (chapter.id === 'web-rest-fetch' || chapter.id === 'sd-http' || chapter.id === 'sd-api-contract') {
+              <p class="text-sm">
+                @if (chapter.id === 'web-rest-fetch') {
+                  <a class="font-semibold underline" [routerLink]="['/book', 'system-design', 'sd-api-contract']">Related System Design lesson on REST contracts and retries</a>
+                } @else {
+                  <a class="font-semibold underline" [routerLink]="['/book', 'fullstack-js', 'web-rest-fetch']">Related full-stack lesson on fetch and browser errors</a>
+                }
+              </p>
             }
 
             @if (chapterExpansions[chapter.id]; as lesson) {
@@ -553,7 +579,7 @@ import { RichText } from '../components/rich-text';
                   </details>
                 </div>
                 <a class="inline-block font-medium text-blue-800 underline underline-offset-2 dark:text-blue-300"
-                  [routerLink]="['/book', domain.slug === 'fullstack-java' ? 'fullstack-java' : 'cybersecurity']"
+                  [routerLink]="['/book', rehearsalBook(domain.slug)]"
                   fragment="role-interview-path">Back to the interview prep sequence</a>
               </section>
             }
@@ -1154,11 +1180,12 @@ export class BookReaderPage {
   readonly workedLessons = WORKED_LESSONS;
   readonly chapterExpansions = STUDY_CHAPTER_EXPANSIONS;
   readonly roleRehearsals = ROLE_REHEARSALS;
+  readonly rehearsalBook = (slug: string) => hasRoleInterviewPath(slug) ? slug : 'cybersecurity';
   readonly roleInterviewPath = computed(() => {
     const view = this.resolved();
     if (view?.chapterIndex !== 0) return null;
     const slug = view.domain.slug;
-    return slug === 'cybersecurity' || slug === 'fullstack-java' ? ROLE_INTERVIEW_PATHS[slug] : null;
+    return hasRoleInterviewPath(slug) ? { title: ROLE_INTERVIEW_TITLES[slug], steps: ROLE_INTERVIEW_PATHS[slug] } : null;
   });
   readonly chapterModules = computed(() => {
     const domain = this.resolved()?.domain;

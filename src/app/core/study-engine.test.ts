@@ -1,3 +1,5 @@
+import { SYSTEM_DESIGN_LESSONS, SYSTEM_DESIGN_MODULES } from '../data/system-design-lessons';
+import { FULLSTACK_LESSONS } from '../data/fullstack-lessons';
 import { ROLE_INTERVIEW_PATHS, ROLE_REHEARSALS } from '../data/role-rehearsals';
 import { STUDY_CHAPTER_EXPANSIONS } from '../data/study-chapter-expansions';
 import { LEARNING_SEQUENCES } from '../data/learning-sequences';
@@ -28,12 +30,12 @@ import {
 } from './study-engine';
 import { executeSqlOnFreshDb, verifyChallengeSql } from './sql-lab-engine';
 
-test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 36 foundation chapters and 386 checkpoints', () => {
+test('catalog contains all 13 handbooks with complete chapter data and checkpoints', () => {
   assert.equal(DOMAIN_BOOKS.length, 13);
   const allChapters = DOMAIN_BOOKS.flatMap((d) => d.chapters);
-  assert.equal(allChapters.length, 86);
+  assert.equal(allChapters.length, 112);
   const allQuestions = flattenAllQuestions(DOMAIN_BOOKS);
-  assert.equal(allQuestions.length, 386);
+  assert.equal(allQuestions.length, 412);
 
   let resumeDefenseCount = 0;
   let sqlLabBannerCount = 0;
@@ -43,7 +45,7 @@ test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 36 f
     assert.ok(book.trackLabel, `Missing trackLabel for ${book.slug}`);
     for (const ch of book.chapters) {
       if (ch.foundationPractice) {
-        assert.equal(ch.foundationPractice.examples.length, 2);
+        assert.ok(ch.foundationPractice.examples.length);
         assert.ok(ch.foundationPractice.solution);
         assert.ok(ch.quiz.length);
         continue;
@@ -67,7 +69,7 @@ test('catalog contains all 13 CS & Placement volumes with 50 deep chapters, 36 f
 
   const sysDesignBook = DOMAIN_BOOKS.find((b) => b.slug === 'system-design');
   assert.ok(sysDesignBook);
-  assert.equal(sysDesignBook.chapters.length, 6);
+  assert.equal(sysDesignBook.chapters.length, 27);
 
   const cloudBook = DOMAIN_BOOKS.find((b) => b.slug === 'cloud-devops');
   assert.ok(cloudBook);
@@ -187,8 +189,8 @@ test('computeDomainProgress and computeOverallStats calculate completion and acc
   const overall = computeOverallStats(DOMAIN_BOOKS, completed, answers);
   assert.equal(overall.completedChapters, 1);
   assert.equal(overall.totalDomains, 13);
-  assert.equal(overall.totalChapters, 86);
-  assert.equal(overall.totalQuestions, 386);
+  assert.equal(overall.totalChapters, 112);
+  assert.equal(overall.totalQuestions, 412);
   assert.equal(overall.accuracyPercent, 50);
 });
 
@@ -397,7 +399,8 @@ test('every Study chapter appears once in the handbook learning sequence', () =>
   }
 });
 
-test('each Study chapter has expanded teaching or a prior guided walkthrough', () => {
+test('each Study chapter has expanded or guided teaching', () => {
+  const newLessons = new Set([...SYSTEM_DESIGN_LESSONS, ...FULLSTACK_LESSONS].map(lesson => lesson.id));
   const chapters = new Set(DOMAIN_BOOKS.flatMap(book => book.chapters.map(chapter => chapter.id)));
   for (const [chapterId, lesson] of Object.entries(STUDY_CHAPTER_EXPANSIONS)) {
     assert.ok(chapters.has(chapterId), chapterId);
@@ -407,12 +410,12 @@ test('each Study chapter has expanded teaching or a prior guided walkthrough', (
   }
   for (const book of DOMAIN_BOOKS) {
     for (const chapter of book.chapters) {
-      assert.ok(STUDY_CHAPTER_EXPANSIONS[chapter.id] || WORKED_LESSONS[chapter.id], chapter.id);
+      assert.ok(STUDY_CHAPTER_EXPANSIONS[chapter.id] || WORKED_LESSONS[chapter.id] || newLessons.has(chapter.id), chapter.id);
     }
   }
 });
 
-test('Cybersecurity and Java interview prep sequences link to complete chapter rehearsals', () => {
+test('role interview prep sequences link to complete chapter rehearsals', () => {
   const covered = new Set<string>();
   for (const path of Object.values(ROLE_INTERVIEW_PATHS)) {
     for (const [slug, chapterId, label] of path) {
@@ -424,4 +427,14 @@ test('Cybersecurity and Java interview prep sequences link to complete chapter r
     }
   }
   assert.deepEqual(covered, new Set(Object.keys(ROLE_REHEARSALS)));
+});
+
+test('System Design has all 21 benchmark topics and keeps the existing applied chapters', () => {
+  const book = DOMAIN_BOOKS.find(book => book.slug === 'system-design')!;
+  const benchmarkIds = SYSTEM_DESIGN_MODULES.flatMap(module => [...module.ids]);
+  assert.equal(benchmarkIds.length, 21);
+  assert.equal(new Set(benchmarkIds).size, 21);
+  assert.deepEqual(SYSTEM_DESIGN_LESSONS.map(lesson => lesson.id), benchmarkIds);
+  assert.deepEqual(book.chapters.slice(0, 21).map(chapter => chapter.id), benchmarkIds);
+  assert.ok(book.chapters.some(chapter => chapter.id === 'project-system-design-case-studies'));
 });

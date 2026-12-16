@@ -8,6 +8,32 @@ export type BrowserLessonExercise =
   | { language: 'sql'; prompt: string; starter: string; solution: string };
 
 export const BROWSER_LESSONS: Record<string, BrowserLessonExercise> = {
+  'web-typescript-boundaries': {
+    language: 'javascript',
+    prompt: 'Test the runtime guard in JavaScript. Return true only for an object with a positive safe integer id and an Applied or Interview status. TypeScript can call the same checks at runtime.',
+    starter: 'function isApplication(value) {\n  // Validate the shape and both fields.\n}',
+    entry: 'isApplication',
+    cases: [
+      { name: 'Valid record', args: [{ id: 3, status: 'Interview' }], expected: true },
+      { name: 'Null response', args: [null], expected: false },
+      { name: 'Wrong ID type', args: [{ id: '3', status: 'Applied' }], expected: false },
+      { name: 'Invalid status', args: [{ id: 1, status: 'Unknown' }], expected: false },
+      { name: 'Fractions are not IDs', args: [{ id: 1.5, status: 'Applied' }], expected: false }
+    ]
+  },
+  'web-rest-fetch': {
+    language: 'javascript',
+    prompt: 'Write responseState(status). Return loaded for 200, empty for 204, sign-in for 401, missing for 404, and error otherwise.',
+    starter: 'function responseState(status) {\n  // Map the response to the UI state.\n}',
+    entry: 'responseState',
+    cases: [
+      { name: 'Success with data', args: [200], expected: 'loaded' },
+      { name: 'Success without content', args: [204], expected: 'empty' },
+      { name: 'Sign-in required', args: [401], expected: 'sign-in' },
+      { name: 'Missing record', args: [404], expected: 'missing' },
+      { name: 'Server failure', args: [500], expected: 'error' }
+    ]
+  },
   "js-values-loops": {
     "language": "javascript",
     "prompt": "Write countPassing(scores) to return how many scores are 60 or above.",

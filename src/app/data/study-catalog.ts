@@ -1,3 +1,5 @@
+import { SYSTEM_DESIGN_LESSONS, type DesignLesson } from './system-design-lessons';
+import { FULLSTACK_LESSONS } from './fullstack-lessons';
 import { LEARNING_SEQUENCES } from './learning-sequences';
 import {
   BookChapter,
@@ -79,6 +81,55 @@ function foundationChapters(track: string, domainSlug: string): BookChapter[] {
   });
 }
 
+function appliedChapters(lessons: DesignLesson[], domainSlug: string): BookChapter[] {
+  return lessons.map((lesson, index) => {
+    const [prompt, correct, optionA, optionB] = lesson.check;
+    const correctIndex = index % 3;
+    const options = [optionA, optionB];
+    options.splice(correctIndex, 0, correct);
+    return {
+      id: lesson.id,
+      number: String(index + 1),
+      title: lesson.title,
+      estimatedMinutes: domainSlug === 'fullstack-js' ? 20 : 12,
+      mentalModel: lesson.intro,
+      interviewerFocus: lesson.task,
+      concepts: [{
+        heading: 'How it works',
+        body: lesson.intro,
+        steps: [],
+        keyTakeaway: lesson.tradeoff
+      }],
+      diagram: {
+        id: lesson.id + '-trace',
+        title: lesson.title,
+        subtitle: lesson.intro,
+        modes: [],
+        slider: { label: 'Step', unit: '', min: 1, max: 1, step: 1, defaultValue: 1 },
+        nodes: [], edges: [], steps: []
+      },
+      comparisonTitle: '',
+      comparisonHeaders: ['', '', ''],
+      comparisonRows: [],
+      codeBlueprint: { title: 'Worked example', language: 'text', snippet: lesson.example, explanation: lesson.result },
+      pitfalls: [lesson.tradeoff],
+      quiz: [{
+        id: lesson.id + '-check', domainSlug, chapterId: lesson.id, difficulty: 'Foundational',
+        prompt, options, correctIndex, rationale: lesson.tradeoff
+      }],
+      vivaPrompts: [{
+        id: lesson.id + '-viva', question: lesson.task, modelAnswer: lesson.solution,
+        likelyFollowUp: 'What could change your decision?'
+      }],
+      foundationPractice: {
+        examples: [{ code: lesson.example, output: lesson.result, why: lesson.tradeoff }],
+        task: lesson.task,
+        solution: lesson.solution
+      }
+    };
+  });
+}
+
 const PREPEND_CHAPTERS_BY_SLUG: Record<string, BookChapter[]> = {
   'cloud-devops': [...foundationChapters('Containers', 'cloud-devops'), CLOUD_DOCKER_CHAPTER],
   'foundation-python-oop': foundationChapters('Python', 'foundation-python-oop'),
@@ -99,7 +150,8 @@ const EXTRA_CHAPTERS_BY_SLUG: Record<string, BookChapter[]> = {
   'foundation-python-oop': FOUNDATION_PY_EXTRA_CHAPTERS,
   'foundation-dbms-os': FOUNDATION_DBMS_EXTRA_CHAPTERS,
   'fullstack-java': JAVA_BRANCH_EXTRA_CHAPTERS,
-  'system-design': SYSDESIGN_EXTRA_CHAPTERS,
+  'system-design': [...appliedChapters(SYSTEM_DESIGN_LESSONS, 'system-design'), ...SYSDESIGN_EXTRA_CHAPTERS],
+  'fullstack-js': appliedChapters(FULLSTACK_LESSONS, 'fullstack-js'),
   cybersecurity: [CYBERSECURITY_EXTRA_CHAPTER],
   'ai-ml': [AIML_EXTRA_CHAPTER],
   'network-security': [NETWORK_EXTRA_CHAPTER],

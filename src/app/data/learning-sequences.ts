@@ -1,3 +1,5 @@
+import { SYSTEM_DESIGN_MODULES } from './system-design-lessons';
+
 export interface LearningModule { title: string; ids: string[]; }
 
 export const LEARNING_SEQUENCES: Record<string, LearningModule[]> = {
@@ -52,23 +54,15 @@ export const LEARNING_SEQUENCES: Record<string, LearningModule[]> = {
     }
   ],
   "fullstack-js": [
-    {
-      "title": "Make a page interactive",
-      "ids": [
-        "html-css-first-page",
-        "js-values-loops",
-        "js-array-methods",
-        "react-first-state"
-      ]
-    },
-    {
-      "title": "Handle asynchronous work",
-      "ids": [
-        "js-event-loop",
-        "apis-database-indexing",
-        "frontend-ssr-performance"
-      ]
-    }
+    { title: 'Build accessible pages and model data', ids: [
+      'html-css-first-page', 'js-values-loops', 'js-array-methods', 'web-typescript-boundaries'
+    ] },
+    { title: 'Connect the browser to a REST service', ids: [
+      'js-event-loop', 'web-rest-fetch', 'react-first-state', 'web-react-effects'
+    ] },
+    { title: 'Build, test and operate the backend', ids: [
+      'web-node-backend', 'apis-database-indexing', 'web-fullstack-testing', 'frontend-ssr-performance'
+    ] }
   ],
   "branch-python-backend": [
     {
@@ -175,22 +169,11 @@ export const LEARNING_SEQUENCES: Record<string, LearningModule[]> = {
     }
   ],
   "system-design": [
-    {
-      "title": "Measure and improve a service",
-      "ids": [
-        "design-first-bottleneck",
-        "mysql-internals-indexing-tuning",
-        "caching-load-balancing"
-      ]
-    },
-    {
-      "title": "Design for load and failure",
-      "ids": [
-        "databases-cap-sharding",
-        "rate-limiting-async-ha",
-        "project-system-design-case-studies"
-      ]
-    }
+    ...SYSTEM_DESIGN_MODULES.map(module => ({ title: module.title, ids: [...module.ids] })),
+    { title: 'Apply the fundamentals to a real design', ids: [
+      'design-first-bottleneck', 'mysql-internals-indexing-tuning', 'caching-load-balancing',
+      'databases-cap-sharding', 'rate-limiting-async-ha', 'project-system-design-case-studies'
+    ] }
   ],
   "big-data": [
     {

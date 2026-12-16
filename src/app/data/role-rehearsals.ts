@@ -1,3 +1,5 @@
+import { FOUNDATION_REHEARSALS } from './foundation-rehearsals';
+
 export interface RoleRehearsal {
   title: string;
   scenario: string;
@@ -8,6 +10,7 @@ export interface RoleRehearsal {
 }
 
 export const ROLE_REHEARSALS: Record<string, RoleRehearsal> = {
+  ...FOUNDATION_REHEARSALS,
   'security-first-permissions': {
     title: 'Decide whether a signed-in user can see a record',
     scenario: 'Alice owns a document. Bob is signed in and has the same “member” role. Should Bob receive the document? Walk through the checks and name two test cases.',
@@ -173,6 +176,29 @@ ORDER BY d.id;`,
 };
 
 export const ROLE_INTERVIEW_PATHS = {
+  'foundation-python-oop': [
+    ['foundation-python-oop', 'python-functions', 'Functions, references and mutable defaults'],
+    ['foundation-python-oop', 'python-collections-exceptions-pytest', 'Collections, exceptions and tests'],
+    ['foundation-python-oop', 'python-internals-generators', 'Generators and copying'],
+    ['foundation-python-oop', 'oop-solid-patterns', 'OOP and testing collaborators'],
+    ['foundation-python-oop', 'git-workflows-debugging', 'Git workflow and recovery']
+  ],
+  'foundation-dbms-os': [
+    ['foundation-dbms-os', 'sql-first-joins', 'LEFT JOIN and correct counts'],
+    ['foundation-dbms-os', 'dbms-normalization-acid', 'Normalization, ACID and concurrent writes'],
+    ['foundation-dbms-os', 'sql-joins-ctes-windows', 'CTEs, joins and window functions'],
+    ['foundation-dbms-os', 'os-process-thread-basics', 'Processes, threads and shared state'],
+    ['foundation-dbms-os', 'os-processes-deadlocks-memory', 'Locks, deadlocks and paging']
+  ],
+  'fullstack-js': [
+    ['fullstack-js', 'html-css-first-page', 'Accessible and responsive layouts'],
+    ['fullstack-js', 'js-event-loop', 'JavaScript event-loop ordering'],
+    ['fullstack-js', 'web-typescript-boundaries', 'TypeScript and runtime boundaries'],
+    ['fullstack-js', 'web-rest-fetch', 'HTTP requests, REST and retries'],
+    ['fullstack-js', 'web-react-effects', 'React effects and request races'],
+    ['fullstack-js', 'web-node-backend', 'Node.js performance and I/O'],
+    ['fullstack-js', 'web-fullstack-testing', 'Full-stack testing']
+  ],
   cybersecurity: [
     ['network-security', 'network-first-connection', 'Ethernet and local connectivity'],
     ['network-security', 'osi-tcp-tls13', 'DNS, TCP, TLS and HTTP'],
@@ -190,3 +216,17 @@ export const ROLE_INTERVIEW_PATHS = {
     ['fullstack-java', 'jvm-concurrency', 'Concurrency and lost updates']
   ]
 } as const;
+
+export type RoleInterviewBook = keyof typeof ROLE_INTERVIEW_PATHS;
+
+export const ROLE_INTERVIEW_TITLES: Record<RoleInterviewBook, string> = {
+  cybersecurity: 'Cybersecurity interview prep',
+  'fullstack-java': 'Java developer interview prep',
+  'foundation-python-oop': 'Python, OOP and Git interview prep',
+  'foundation-dbms-os': 'SQL, DBMS and operating systems interview prep',
+  'fullstack-js': 'TypeScript full-stack interview prep'
+};
+
+export function hasRoleInterviewPath(slug: string): slug is RoleInterviewBook {
+  return Object.prototype.hasOwnProperty.call(ROLE_INTERVIEW_PATHS, slug);
+}
