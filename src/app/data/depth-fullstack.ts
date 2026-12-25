@@ -25,7 +25,7 @@ export const DEPTH_FULLSTACK: Record<string, ChapterDepthPack> = {
     deepConcepts: [
       {
         heading: 'How Java HashMap Works Internally (Top #1 Java Fresher Question!)',
-        body: 'You will get asked this in 8 out of 10 Java interviews. Under the hood, a HashMap is an array of buckets (default size 16, load factor 0.75) that turns a key into a bucket index in O(1) average time.',
+        body: 'A HashMap stores key-value pairs in buckets. In a typical Java implementation its initial capacity is 16 and its default load factor is 0.75. Lookup takes O(1) time on average, depending on the hash distribution.',
         steps: [
           'Call key.hashCode() and spread its bits to pick an array bucket: index = (n - 1) & hash.',
           'If the bucket is empty, place the (key, value) node there.',

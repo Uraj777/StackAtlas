@@ -942,7 +942,7 @@ app.add_middleware(
       'INNER vs. LEFT vs. SELF JOIN, finding unmatched rows (Anti-Join), GROUP BY + HAVING pitfalls, CTEs (WITH) vs. Subqueries, ROW_NUMBER() vs. RANK() vs. DENSE_RANK(), LAG()/LEAD(), and solving the classic Nth Highest Salary & Top-3 per Department queries.',
     plainEnglishGuide: {
       whyItMatters:
-        'Almost EVERY 4–7 LPA fresher interview includes at least 2 live SQL query questions—most famously "Find the 2nd highest salary", "Top 3 earners per department", "Customers with 0 orders", or "Duplicate emails". Mastering JOINs + CTEs + Window Functions lets you solve 95% of them on the first try.',
+        'SQL interviews may ask you to work through joins, grouping and queries such as finding customers without orders. Start by tracing the rows in a small example, then practise explaining why the query produces the result.',
       everydayAnalogyTitle: 'GROUP BY Folds the Spreadsheet; Window Functions Add a Side Column',
       everydayAnalogy:
         'Imagine a class marksheet with 60 students across 3 sections. GROUP BY folds all 60 rows down into just 3 summary rows (Section A avg, B avg, C avg)—individual student names disappear. A Window Function (OVER PARTITION BY section) keeps all 60 student rows intact and simply adds a new column showing each student’s rank inside their section!',

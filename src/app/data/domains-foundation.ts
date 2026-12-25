@@ -494,7 +494,7 @@ def stream_errors(lines: Iterator[str]) -> Iterator[str]:
           'Real-world examples of the 4 OOP pillars (not textbook "Dog extends Animal"), Abstract Class vs. Interface, Composition over Inheritance, every letter of SOLID with a concrete refactoring, and Strategy / Factory / Dependency Injection.',
         plainEnglishGuide: {
           whyItMatters:
-            'Every single service-based and product-based fresher interview (Capgemini, TCS Digital, Infosys SP, startups) asks OOP + SOLID. Giving a real backend example like a PaymentProcessor instead of "Cat meows" immediately boosts interviewer confidence.',
+            'OOP helps organize related data and behavior. Start with a class and objects, then explain the four pillars using an example you understand. SOLID principles build on these basics and are useful when a design needs to change.',
           everydayAnalogyTitle: 'USB-C Ports Instead of Hard-Wired Appliances',
           everydayAnalogy:
             'Your laptop does not care whether you plug in a Sony SSD, a Logitech mouse, or a Samsung charger—it only depends on the USB-C interface contract (Dependency Inversion & Polymorphism). If electronics were built with bad inheritance, buying a new mouse would require soldering a new motherboard.',
@@ -652,7 +652,7 @@ def stream_errors(lines: Iterator[str]) -> Iterator[str]:
           },
           {
             heading: 'The 4 High-Yield Design Patterns Freshers Must Know',
-            body: 'You do not need all 23 Gang-of-Four patterns for a 4–7 LPA interview—mastering 4 patterns cleanly will cover 95% of LLD/OOP rounds.',
+            body: 'Design patterns are reusable approaches to recurring problems. Learn what problem each pattern solves, when it is useful, and when a simpler design is enough.',
             steps: [
               'Strategy Pattern: Encapsulate interchangeable algorithms (UPI vs. Card payment, GST vs. VAT tax) behind one interface and inject the chosen strategy.',
               'Factory Pattern: Centralize object creation (PaymentFactory.create("upi")) so callers don’t duplicate complex construction logic.',

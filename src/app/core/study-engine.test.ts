@@ -6,7 +6,7 @@ import { LEARNING_SEQUENCES } from '../data/learning-sequences';
 import { WORKED_LESSONS } from '../data/worked-lessons';
 import { HANDBOOK_INTERVIEW_ENTRY, INTERVIEW_DEEP_DIVES } from '../data/interview-deep-dives';
 import { PLACEMENT_WEEK } from '../data/placement-week';
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import initSqlJs from 'sql.js';
 import { DOMAIN_BOOKS, FOUNDATION_7DAY_PLAN, STUDY_PATHS } from '../data/study-catalog';

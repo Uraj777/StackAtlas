@@ -16,8 +16,8 @@ import { formatStudyTime } from '../core/study-time';
         <section class="overflow-hidden rounded-3xl bg-[#151b38] text-white shadow-xl lg:grid lg:grid-cols-[1.3fr_1fr]">
           <div class="p-6 sm:p-10 lg:p-12">
             <p class="text-xs font-semibold uppercase tracking-widest text-cyan-200">Fresher software engineering</p>
-            <h1 class="mt-3 max-w-xl text-4xl font-semibold tracking-tight sm:text-5xl">Your seven-day interview plan</h1>
-            <p class="mt-4 max-w-md text-base leading-7 text-slate-200">Build confidence in Python, SQL, frontend, HTTP and Java. Finish the week with a timed mock and practise defending your projects.</p>
+            <h1 class="mt-3 max-w-xl text-4xl font-semibold tracking-tight sm:text-5xl">Your seven-day revision plan</h1>
+            <p class="mt-4 max-w-md text-base leading-7 text-slate-200">Review Python, SQL, frontend, HTTP and Java, then practise a mock interview. If a topic is new, use the library and take the time you need before moving on.</p>
             @if (next(); as item) {
               <a class="mt-7 inline-flex rounded-xl bg-cyan-200 px-5 py-3 font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4"
                 [routerLink]="item.route" [queryParams]="item.query">{{ started() ? 'Continue studying' : 'Start studying' }}</a>

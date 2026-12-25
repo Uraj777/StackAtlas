@@ -21,7 +21,7 @@ interface TrackFilterOption {
     <div class="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-14 space-y-12">
       <header>
         <h1 class="text-3xl font-semibold">Subject library</h1>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Search for a concept or explore a subject after the seven-day plan.</p>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Choose a subject and follow its chapters at your own pace. Use the seven-day plan for revision when you already know the basics.</p>
       </header>
 
       <!-- Multi-Track Shelf Filter & Search Toolbar -->
