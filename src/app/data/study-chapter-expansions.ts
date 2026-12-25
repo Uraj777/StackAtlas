@@ -774,27 +774,39 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     "answer": "You may have committed the staged version from before the fix was made. Compare the working tree, index, commit and remote branch instead of assuming they contain the same snapshot."
   },
   "oop-solid-patterns": {
-    "title": "Refactor around a change you actually need to make",
+    "title": "Classes and the four OOP ideas",
     "sections": [
       {
-        "heading": "Find the variation",
-        "body": "Suppose the tracker starts with email notifications, then adds a message queue. If every route contains logic for both channels, each new channel changes many places. Pull out the behavior that varies and give it a small contract, such as `send(application)`. The service keeps the policy about when to notify, while a collaborator owns how it sends."
+        "heading": "Start with a class and an object",
+        "body": "Imagine a job tracker. Each application has its own company and status. A class describes the data and actions that its objects will have. An object is one actual application created from that class. In the example, first and second are separate objects: changing first.status does not change second.status. The parameter self means the particular object whose method is running."
       },
       {
-        "heading": "Trace one operation",
-        "body": "A use case records an interview appointment, then calls the configured notifier. In production that notifier could be an email adapter. In a unit test it could be a fake that records the call. The service no longer creates a concrete email client internally. Supplying the collaborator is dependency injection. Designing the dependency around the service's required behavior is an application of dependency inversion."
+        "heading": "Encapsulation: protect a rule",
+        "body": "Suppose an application must be submitted before an interview is scheduled. Put the check in a method such as schedule_interview, instead of asking every caller to remember it. Keeping the data and related behavior together gives the rule a clear home. Python does not enforce private fields just because a name begins with an underscore; that convention signals that callers should treat it as internal."
       },
       {
-        "heading": "Recognize an over-design",
-        "body": "Interfaces do not guarantee good boundaries. If you extract a ‘notification manager’ that also writes state, parses HTTP and schedules retries, the name is broad because the responsibilities are broad. Put responsibilities near the rules that govern them. Only introduce a separate object when it clarifies a boundary, makes a behavior replaceable, or makes tests easier."
+        "heading": "Abstraction: expose a useful action",
+        "body": "A method such as submit() lets a caller request an action without knowing every detail inside it. For example, submit might validate a company name and record a date. The caller still needs to know what the method expects, what it returns, and what errors are possible. Hiding implementation details does not mean hiding that contract."
+      },
+      {
+        "heading": "Inheritance and polymorphism",
+        "body": "Inheritance lets a new class reuse and customize behavior from a parent class. For example, an InternshipApplication may extend Application if it really follows the same application rules. Polymorphism means code can use a shared operation on different objects: an email notifier and a console notifier can each provide send(message). The caller uses the same operation while each object handles it differently. In Python, unrelated classes can share an operation without inheriting from the same parent."
+      },
+      {
+        "heading": "Trace before adding design patterns",
+        "body": "Create two Application objects, call advance on only one, and predict both statuses. Then add a rule that rejects an empty company. Once the basic behavior is clear, ask whether the tracker needs another object to send notifications. If it does, passing that object in makes it possible to use a fake during tests. This is dependency injection: giving an object what it needs instead of always creating it inside."
       },
       {
         "heading": "Interview follow-up",
-        "body": "Explain how you would avoid sending a notification about an appointment that later rolls back. One option for a database-backed design is to store a pending notification in the same database transaction, then process it after commit. Retries can deliver more than once, so the processing side should handle duplicate work."
+        "body": "Explain each pillar with a concrete example rather than memorizing a list. Distinguish a class from an object, and explain how each object keeps its own status. If asked about SOLID, describe one principle at a time and explain the problem it solves; you do not need to add an interface to every small program."
       }
     ],
-    "question": "A subclass of `Notifier` throws on every supported call because it can only log messages. Can you substitute it safely?",
-    "answer": "Only if the declared contract allows that behavior. Otherwise it breaks clients that rely on delivery. Split contracts when consumers need genuinely different guarantees."
+    "example": {
+      "code": "class Application:\n    def __init__(self, company):\n        self.company = company\n        self.status = 'Applied'\n\n    def advance(self):\n        self.status = 'Interview'\n\nfirst = Application('Acme')\nsecond = Application('Orbit')\nfirst.advance()\nprint(first.status)\nprint(second.status)",
+      "output": "Interview\nApplied"
+    },
+    "question": "If second.advance() is called after the example, what are the two statuses?",
+    "answer": "Both are Interview. The second call changes the status stored on second; first keeps its existing Interview status."
   },
   "dsa-first-complexity": {
     "title": "Count comparisons and prove a faster solution",

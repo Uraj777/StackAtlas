@@ -12,7 +12,7 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       "Save code in hello.py. Run python hello.py on Windows or python3 hello.py on macOS/Linux.",
       "print(...) displays a value. Text needs quotes. A # begins a comment outside a string.",
       "Predict the result at each line. Assign a string to a name, print the name, then print the same text directly. Both print the value, but only the assignment gives you a reusable name.",
-      "Interview follow-up: explain when to use print for debugging and when to return a value."
+      "A syntax error means Python could not understand the code. Check spelling, quotes and parentheses."
     ],
     "examples": [
       {
@@ -27,8 +27,8 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       }
     ],
     "mistake": "print(Hello) asks Python to find a variable named Hello. Use print(\"Hello\") for text.",
-    "task": "Define show_tracker() to print Job tracker and Ready on separate lines.",
-    "solution": "def show_tracker():\n    print('Job tracker')\n    print('Ready')",
+    "task": "Use print twice to display Job tracker and Ready on separate lines.",
+    "solution": "print('Job tracker')\nprint('Ready')",
     "question": "What does the Python interpreter do?",
     "answer": "It runs Python code. When you run a script, it evaluates the instructions in the file and reports errors if it cannot execute them.",
     "choices": [
@@ -64,8 +64,8 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       }
     ],
     "mistake": "\"5\" * 2 produces \"55\". Convert with int(\"5\") if you want numeric multiplication.",
-    "task": "Define increment_count(raw) to convert numeric text into an integer and return one more.",
-    "solution": "def increment_count(raw):\n    return int(raw) + 1",
+    "task": "The text '12' represents your application count. Convert it to an integer, add one, and store the answer in next_count.",
+    "solution": "raw = '12'\nnext_count = int(raw) + 1",
     "question": "Why convert input() before adding numbers?",
     "answer": "input() returns a string. Convert it to int when you need integer arithmetic and handle invalid input when appropriate.",
     "choices": [
@@ -101,8 +101,8 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       }
     ],
     "mistake": "A missing colon or inconsistent indentation causes a syntax error. Check the line and the block beneath it.",
-    "task": "Define screening_status(score). Return 'Shortlisted' for 60 or above and 'Review' otherwise.",
-    "solution": "def screening_status(score):\n    if score >= 60:\n        return 'Shortlisted'\n    return 'Review'",
+    "task": "Given score = 60, set status to 'Shortlisted' when the score is at least 60; otherwise set it to 'Review'. Try changing score to 59 and 78 too.",
+    "solution": "score = 60\nif score >= 60:\n    status = 'Shortlisted'\nelse:\n    status = 'Review'",
     "question": "How do = and == differ?",
     "answer": "= assigns a value to a name. == compares values and returns a boolean.",
     "choices": [
@@ -138,8 +138,8 @@ export const GUIDED_LESSONS: GuidedLesson[] = [
       }
     ],
     "mistake": "Changing a list while looping over it can skip items. Build a new list for filtered results.",
-    "task": "Define count_applied(statuses). Return the number of entries exactly equal to 'Applied'.",
-    "solution": "def count_applied(statuses):\n    count = 0\n    for status in statuses:\n        if status == 'Applied':\n            count += 1\n    return count",
+    "task": "Count the 'Applied' entries in the given statuses list and store the result in count. Then try an empty list.",
+    "solution": "statuses = ['Applied', 'Offer', 'Applied']\ncount = 0\nfor status in statuses:\n    if status == 'Applied':\n        count += 1",
     "question": "When would you choose a dictionary over a list?",
     "answer": "Use a dictionary when you need to look up values by key. Use a list when ordered items and positional access are the main needs.",
     "choices": [

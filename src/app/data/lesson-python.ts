@@ -2,68 +2,20 @@ import type { PythonExercise } from './python-exercises';
 
 export const LESSON_PYTHON: Record<string, PythonExercise> = {
   "python-first-program": {
-    "starter": "def show_tracker():\n    pass",
-    "cases": [
-      {
-        "expression": "captured(show_tracker)",
-        "expected": "'Job tracker\\nReady\\n'"
-      },
-      {
-        "expression": "show_tracker()",
-        "expected": "None"
-      }
-    ]
+    "starter": "# Print each line using print()\n",
+    "cases": [{ "expression": "_output", "expected": "'Job tracker\\nReady\\n'" }]
   },
   "python-variables-input": {
-    "starter": "def increment_count(raw):\n    pass",
-    "cases": [
-      {
-        "expression": "increment_count('12')",
-        "expected": "13"
-      },
-      {
-        "expression": "increment_count('0')",
-        "expected": "1"
-      },
-      {
-        "expression": "increment_count('-2')",
-        "expected": "-1"
-      }
-    ]
+    "starter": "raw = '12'\n# Convert raw and assign the result plus one to next_count\n",
+    "cases": [{ "expression": "next_count", "expected": "13" }]
   },
   "python-decisions": {
-    "starter": "def screening_status(score):\n    pass",
-    "cases": [
-      {
-        "expression": "screening_status(59)",
-        "expected": "'Review'"
-      },
-      {
-        "expression": "screening_status(60)",
-        "expected": "'Shortlisted'"
-      },
-      {
-        "expression": "screening_status(78)",
-        "expected": "'Shortlisted'"
-      }
-    ]
+    "starter": "score = 60\n# Set status using if and else\n",
+    "cases": [{ "expression": "status", "expected": "'Shortlisted'" }]
   },
   "python-loops-collections": {
-    "starter": "def count_applied(statuses):\n    pass",
-    "cases": [
-      {
-        "expression": "count_applied(['Applied','Offer','Applied'])",
-        "expected": "2"
-      },
-      {
-        "expression": "count_applied([])",
-        "expected": "0"
-      },
-      {
-        "expression": "count_applied(['Offer','Closed'])",
-        "expected": "0"
-      }
-    ]
+    "starter": "statuses = ['Applied', 'Offer', 'Applied']\n# Count the matching entries\n",
+    "cases": [{ "expression": "count", "expected": "2" }]
   },
   "python-functions": {
     "starter": "def remaining(total, done):\n    pass",

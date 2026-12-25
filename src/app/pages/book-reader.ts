@@ -169,28 +169,36 @@ import { RichText } from '../components/rich-text';
                   @if (workedLessons[chapter.id]) {
                     <button type="button" (click)="scrollToSection('guided-walkthrough')" class="text-left px-2 py-1 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Guided walkthrough</button>
                   }
+                  @if (chapter.plainEnglishGuide) {
                   <button type="button" (click)="scrollToSection('plain-english')" class="text-left px-2 py-1 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    01. Simple Intro &amp; Glossary
+                    Introduction &amp; glossary
                   </button>
+                  }
+                  @if (!chapter.foundationPractice) {
                   <button type="button" (click)="scrollToSection('interactive-lab')" class="text-left px-2 py-1 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    02. Live Architecture Lab
+                    Architecture diagram
                   </button>
+                  }
+                  @if (chapter.conceptVisual) {
                   <button type="button" (click)="scrollToSection('visual-schematic')" class="text-left px-2 py-1 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    03. Visual Textbook Graphic
+                    Concept visual
                   </button>
+                  }
                   <button type="button" (click)="scrollToSection('deep-breakdown')" class="text-left px-2 py-1 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    04. Deep Technical Guide ({{ chapter.concepts.length }})
+                    Concepts
                   </button>
+                  @if (chapter.workedExample) {
                   <button type="button" (click)="scrollToSection('worked-example')" class="text-left px-2 py-1 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    05. Worked Interview Problem
+                    Worked example
                   </button>
+                  }
                   @if (chapter.miniProject) {
                     <button type="button" (click)="scrollToSection('mini-project')" class="text-left px-2 py-1 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                      06. Hands-On Mini-Project
+                      Mini-project
                     </button>
                   }
                   <button type="button" (click)="scrollToSection('interview-checkpoint')" class="text-left px-2 py-1 rounded text-blue-700 dark:text-blue-400 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    {{ chapter.miniProject ? '07.' : '06.' }} Quiz, Viva &amp; Flashcards
+                    Quiz and interview practice
                   </button>
                 </div>
               </div>
@@ -589,7 +597,7 @@ import { RichText } from '../components/rich-text';
               <section id="plain-english" class="space-y-5" aria-label="Plain-English introduction and glossary">
                 <div>
                   <p class="text-xs font-medium text-blue-700 dark:text-blue-400">
-                    Start Here · Zero-Jargon Foundation
+                    Background and vocabulary
                   </p>
                   <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mt-1">
                     Explain It Simply First
@@ -660,10 +668,10 @@ import { RichText } from '../components/rich-text';
             <section id="deep-breakdown" class="space-y-6" aria-label="Core engineering concepts">
               <div>
                 <p class="text-xs font-medium text-blue-700 dark:text-blue-400">
-                  Step-by-Step Engineering Mastery
+                  Further explanation
                 </p>
                 <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mt-1">
-                  Deep Technical Breakdown
+                  Key concepts
                 </h2>
               </div>
 

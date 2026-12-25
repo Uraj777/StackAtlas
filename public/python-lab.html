@@ -19,6 +19,8 @@ self.onmessage = async ({ data }) => {
     python.globals.set('_cases_json', JSON.stringify(data.cases));
     const result = python.runPython(`
 import json
+import io
+from contextlib import redirect_stdout
 
 def grade(code, fixture, cases):
     results = []
@@ -28,7 +30,10 @@ def grade(code, fixture, cases):
         scope = {}
         exec(helpers, scope)
         try:
-            exec(compiled, scope)
+            output = io.StringIO()
+            with redirect_stdout(output):
+                exec(compiled, scope)
+            scope["_output"] = output.getvalue()
             actual = eval(case["expression"], scope)
             expected = eval(case["expected"], {})
             results.append({"pass": bool(actual == expected), "actual": repr(actual)[:400]})
