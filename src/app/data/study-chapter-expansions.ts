@@ -148,31 +148,39 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     "answer": "It prints 0: count starts at 0 and the loop never runs."
   },
   "python-first-class": {
-    "title": "Use an object to guard its own state",
+    "title": "Python classes and objects",
     "sections": [
       {
-        "heading": "Put related data and behavior together",
-        "body": "A class describes what instances store and what they can do. An instance is one concrete object created by calling the class. `__init__` initializes that object. The first parameter of an instance method, conventionally `self`, refers to the object that received the method call. In `first.advance()`, Python supplies `first` as `self`."
+        "heading": "Why group data and behavior?",
+        "body": "A job tracker might keep a company and status for each application. You could use separate variables, but names become hard to manage as records multiply. A class describes what each application object stores and what it can do. Each object represents one particular application."
       },
       {
-        "heading": "Trace two independent applications",
-        "body": "Creating `first` stores `Applied` on that object. Creating `second` stores another `Applied` on the second object. `first.advance()` changes only `first.status`. Both instances share the definition of `advance`, and each uses its own state when it runs."
+        "heading": "Read the class",
+        "body": "`class Application:` starts a class definition. `__init__` is a special method that initializes an object after it is created. `self` refers to the object being initialized; `company` is the value supplied by the caller. `self.company` and `self.status` store data on that object."
       },
       {
-        "heading": "Find a shared-state bug",
-        "body": "A list placed in the class body is a class attribute. If every instance calls `self.notes.append(...)` and `notes` was created there, the instances can mutate the same list. Put `self.notes = []` inside `__init__` for one list per application. Verify by creating two instances, adding a note to one and inspecting both."
+        "heading": "Trace the example",
+        "body": "`Application(\"Acme\")` creates one application with status Applied. The next call creates a separate Orbit application. Calling `first.advance()` changes first.status to Interview. Second was not changed, so printing the two statuses gives Interview and Applied."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "Explain encapsulation with a rule such as allowing an interview only after an application is submitted. A transition method can check the current status before changing it. Highlight the benefit of enforcing the rule at one boundary. Python's underscore convention signals internal attributes to readers; it is not access control."
+        "heading": "Methods and self",
+        "body": "A method is a function defined in a class. In `first.advance()`, Python passes first as the self argument to the method. Inside advance, `self.status` refers to that object’s status. You normally do not write self explicitly when calling an instance method through an object."
+      },
+      {
+        "heading": "Instance versus class attributes",
+        "body": "Assignments such as `self.status = \"Applied\"` store values on each instance. A value placed directly in a class body is a class attribute. A mutable class-level list can accidentally be shared by instances; initialize `self.notes = []` inside `__init__` if each application needs its own list."
+      },
+      {
+        "heading": "Model a useful rule",
+        "body": "You could add a method that rejects a transition from Rejected to Interview unless your requirements allow it. Put the rule where changes happen, test valid and invalid transitions, and avoid inventing complex inheritance before the basic object is useful."
       }
     ],
     "example": {
-      "code": "class Application:\n    def __init__(self):\n        self.status = 'Applied'\n\n    def advance(self):\n        self.status = 'Interview'\n\nfirst, second = Application(), Application()\nfirst.advance()\nprint(first.status, second.status)",
-      "output": "Interview Applied"
+      "code": "class Application:\n    def __init__(self, company):\n        self.company = company\n        self.status = 'Applied'\n\n    def advance(self):\n        self.status = 'Interview'\n\nfirst = Application('Acme')\nsecond = Application('Orbit')\nfirst.advance()\nprint(first.status)\nprint(second.status)",
+      "output": "Interview\nApplied"
     },
-    "question": "What changes if you replace `second = Application()` with `second = first` before calling `advance()`?",
-    "answer": "Both names refer to the same object and both report `Interview`. Assignment binds a name. Creating a second instance requires another construction call."
+    "question": "What happens to second.status when first advances?",
+    "answer": "It remains Applied. The two objects have separate instance attributes."
   },
   "python-files-tracker": {
     "title": "Separate file I/O, data format and error policy",
@@ -202,31 +210,39 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     "answer": "Parse the file, then validate its shape. The tracker expects a list of application records. Display a data-format error and avoid overwriting the file."
   },
   "python-first-tests": {
-    "title": "Prove each branch with a small observable check",
+    "title": "Tests: check behavior before changing code",
     "sections": [
       {
-        "heading": "Name the behavior",
-        "body": "A test is a small program that supplies an input and checks what your code does. For a screening rule, write down three behaviors before changing the code: 59 should be rejected, 60 should be accepted, and 61 should remain accepted. Pick values immediately around the boundary because middle-of-the-range examples often pass even when the comparison is wrong."
+        "heading": "What is a test?",
+        "body": "A test is a small piece of code that checks whether another piece of code behaves as expected. It supplies input, observes an outcome and compares it with an expected outcome. Tests make it easier to catch mistakes when you change a program later."
       },
       {
-        "heading": "Read the failure",
-        "body": "With `score > 60`, the first assertion succeeds: 59 is rejected. The second assertion fails because the actual result is `False`. One failure tells you where to begin. Change `>` to `>=` and run the entire test set again. When a test uses `assert actual == expected`, name the values so another developer can tell what they were supposed to be."
+        "heading": "Trace the example",
+        "body": "The function returns the result of `score >= 60`. With 59 that expression is False; with 60 and 61 it is True. Each assert checks one expected result. If an assertion is false, Python raises an AssertionError and the remaining statements in that run do not continue normally."
+      },
+      {
+        "heading": "Test the boundary",
+        "body": "A score of 80 alone would pass both `>= 60` and the incorrect rule `> 60`. Testing 59, 60 and 61 exposes that boundary mistake. Choose examples that distinguish plausible implementations rather than choosing several inputs that all exercise the same branch."
+      },
+      {
+        "heading": "What a passing test does and does not say",
+        "body": "Passing tests show that the code met the checked examples in that run. They do not prove that every possible input, requirement or environment is correct. Add cases for invalid inputs only after agreeing what should happen, such as whether a score above 100 should raise an error."
       },
       {
         "heading": "Keep tests repeatable",
-        "body": "Functions that return values are easy to test directly. A function that calls `input()` and prints its only result requires control over standard input and output. A better separation is to keep the decision in a pure function and put terminal interaction in the program entry point. For file code, use a temporary directory instead of relying on a particular test order."
+        "body": "A small function that returns a value is easy to test without asking a person to type input. Separate the core decision from input and printing where practical. For code that writes files, use a temporary directory so tests do not overwrite personal data or depend on files from previous runs."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "A unit test checks a small unit in isolation. An integration test checks that components such as a route and a database work together. For the tracker, unit test the screening rule and integration test that a valid submitted application can be read back. If a bug escaped tests, create a failing reproduction of the behavior before applying the fix."
+        "heading": "Unit and integration tests",
+        "body": "A unit test checks a small piece of behavior in isolation. An integration test checks components working together, such as a route that stores and reads a record from a test database. If you find a bug, reproduce it with a failing test where practical, fix it, and rerun the relevant tests."
       }
     ],
     "example": {
       "code": "def shortlisted(score):\n    return score >= 60\n\nassert shortlisted(59) is False\nassert shortlisted(60) is True\nassert shortlisted(61) is True\nprint('All checks passed')",
       "output": "All checks passed"
     },
-    "question": "The requirement changes to reject scores outside 0–100. Which tests should you add before changing the function?",
-    "answer": "Check -1, 0, 100 and 101. Agree how invalid values are signaled, for example `ValueError`, and keep the existing 59/60/61 cases."
+    "question": "Which assertion fails if the function incorrectly uses `score > 60`?",
+    "answer": "The assertion for 60 fails: 60 is not greater than 60, so the incorrect function returns False."
   },
   "sql-select-where": {
     "title": "SQL: find the rows you need",
@@ -334,31 +350,39 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     "answer": "The program prints Applications: 4. Without the semicolon, it fails to compile; correct the source and compile again."
   },
   "java-conditions-arrays": {
-    "title": "Stay inside an array while scanning it",
+    "title": "Java conditions, loops and arrays",
     "sections": [
       {
-        "heading": "Read the type and the boundaries",
-        "body": "An `int[]` represents an array of integers. It has a fixed length once created. The first index is zero and the final valid index is `length - 1`. A `for` loop can explicitly choose which index to visit. The middle expression is checked before every iteration, including the first one."
+        "heading": "Store several values",
+        "body": "An array stores a fixed number of values of the same declared element type. `int[] scores = {59, 60, 75};` creates an array of three integers. Its first item is at index 0 and its last at index 2. Using an invalid index causes an exception."
       },
       {
-        "heading": "Count what meets the rule",
-        "body": "The loop visits `i = 0`, reads 59 and keeps count at 0. At `i = 1`, 60 meets the minimum and count becomes 1. At `i = 2`, 88 also qualifies and count becomes 2. At `i = 3`, the condition is false so the body never reads `scores[3]`."
+        "heading": "Trace the loop",
+        "body": "The enhanced for loop reads each score in order. Count begins at zero. The first value, 59, does not meet the condition; the values 60 and 75 do. Each successful condition increments count, so the program prints 2 after the loop."
       },
       {
-        "heading": "Debug an off-by-one",
-        "body": "Changing `<` to `<=` lets the loop attempt index 3, which throws `ArrayIndexOutOfBoundsException`. For an empty array, the bug appears on the first iteration. Check empty arrays, one item, and the last index. A for-each loop is simpler when you need only values. Keep the indexed loop when the position is part of the output."
+        "heading": "Read the condition",
+        "body": "`score >= 60` produces a boolean. `if` runs its body when that boolean is true. Use `==` to compare primitive values such as integers and booleans. The assignment operator is `=`. For strings, compare contents using `.equals()` while handling possible null values."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "Scanning n elements costs O(n), and the count alone uses O(1) working memory. Discuss storage shape if requirements change. An array supports indexed access and fixed length, while an `ArrayList` can grow. Repeatedly adding an item at the front of an array-backed list can require shifting existing elements."
+        "heading": "Understand a traditional for loop",
+        "body": "A traditional loop can use `for (int i = 0; i < scores.length; i++)`. It starts i at zero, runs while i is less than the array length, and increments i after each iteration. The condition must use `<`, not `<=`, to avoid accessing the position just beyond the final element."
+      },
+      {
+        "heading": "Test edge cases",
+        "body": "An empty array makes either loop run zero times, so the count remains zero. Test 59, 60 and 61 to check whether the boundary is inclusive. A null array is different from an empty array; decide whether the method should reject or handle it before adding a check."
+      },
+      {
+        "heading": "Use the right collection",
+        "body": "Arrays are useful when the size is fixed. Java collections such as ArrayList provide different operations, including a size that can grow. Learn array indexing and loops first, then compare collections based on what the program actually needs."
       }
     ],
     "example": {
-      "code": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = {59, 60, 88};\n        int count = 0;\n        for (int i = 0; i < scores.length; i++) {\n            if (scores[i] >= 60) count++;\n        }\n        System.out.println(count);\n    }\n}",
-      "output": "2"
+      "code": "int[] scores = {59, 60, 75};\nint count = 0;\nfor (int score : scores) {\n    if (score >= 60) {\n        count++;\n    }\n}\nSystem.out.println(count);",
+      "output": "2 when these statements run inside a Java method."
     },
-    "question": "Find the first qualifying index, or print -1. Where can you stop scanning?",
-    "answer": "Initialize a result to -1, assign the current index on the first match, then `break`. For the example print 1. Early exit helps some inputs, with O(n) worst-case time."
+    "question": "Why is `i < scores.length` safer than `i <= scores.length` when using scores[i]?",
+    "answer": "Valid indices end at length minus one. Using <= eventually tries to read scores[length], which is out of bounds."
   },
   "java-methods-strings": {
     "title": "Explain a method contract and compare text correctly",
@@ -423,31 +447,39 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     "answer": "It still contains Orbit. The two references point to distinct objects with separate instance fields."
   },
   "fastapi-first-route": {
-    "title": "Separate the address, input conversion and response",
+    "title": "Build your first FastAPI route",
     "sections": [
       {
-        "heading": "Match one request to a function",
-        "body": "A route declares the HTTP method and URL pattern handled by a function. `@app.get('/applications/{application_id}')` registers a handler for GET on that pattern. The braces mark a segment that may vary between requests. The annotated Python argument tells FastAPI to parse that segment as an integer before calling your function."
+        "heading": "What is an API?",
+        "body": "An application programming interface lets one program request behavior or data from another through an agreed interface. A web API commonly uses HTTP. FastAPI is a Python framework that maps HTTP requests to Python functions and turns suitable returned values into responses."
       },
       {
-        "heading": "Follow three requests",
-        "body": "For `/applications/2`, routing extracts the text `2`, validation converts it to the integer 2 and the function returns a dictionary that becomes JSON. For `/applications/9`, validation still succeeds but the application cannot find that record. The explicit exception returns 404. For `/applications/nope`, the path pattern matches but validation fails before the function body runs. FastAPI's default validation response uses 422."
+        "heading": "Read the example",
+        "body": "`app = FastAPI()` creates an application. `@app.get(\"/applications/{application_id}\")` registers the function below it for GET requests matching that path. The part in braces is a path parameter: its value can change for each request. The function returns the matching record when one exists."
       },
       {
-        "heading": "Debug from the boundary inward",
-        "body": "Write down the exact method and path first. Then check whether the input matches its type and whether the data exists. If you accidentally declare another static route such as `/applications/latest`, define it before a potentially competing parameterized route. Decide how your API should make missing and invalid inputs distinguishable and test each response separately."
+        "heading": "Trace three requests",
+        "body": "For `/applications/2`, FastAPI receives the text 2, uses the annotation `int` to validate and convert it, then calls the function with the number 2. The dictionary is returned as JSON. For `/applications/9`, the function raises an HTTP 404 because no matching record exists. A non-integer path fails input validation before the function can use it."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "Use a path parameter to identify a resource and a query parameter to describe filtering or pagination. `/applications/2` identifies a single record. `/applications?status=Applied` asks for a filtered collection. A database lookup belongs after validation. When adding a real database, avoid substituting unvalidated text directly into SQL."
+        "heading": "Run and inspect",
+        "body": "Install FastAPI and an ASGI server in a virtual environment, save the code in `main.py`, and run `uvicorn main:app --reload` for local development. Open `/docs` on the local server to explore the routes. Do not use the development reload option as a substitute for a production deployment setup."
+      },
+      {
+        "heading": "Path versus query parameters",
+        "body": "Use a path parameter to identify a specific resource, for example `/applications/2`. A query string can express options such as `/applications?status=Applied`. The server must still validate inputs and check permissions; putting an identifier in the path does not mean the caller is allowed to read it."
+      },
+      {
+        "heading": "Test expected failures",
+        "body": "Check a known ID, a valid but missing ID, and an invalid ID. Then consider whether an authenticated user owns the record. The example uses an in-memory dictionary to teach the route, so restarting the app removes any changes and it is not a persistent database."
       }
     ],
     "example": {
-      "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nrecords = {2: {'company': 'Acme'}}\n\n@app.get('/applications/{application_id}')\ndef read_application(application_id: int):\n    if application_id not in records:\n        raise HTTPException(status_code=404, detail='Application not found')\n    return records[application_id]",
-      "output": "GET /applications/2 → 200, {\"company\":\"Acme\"}\nGET /applications/9 → 404\nGET /applications/nope → 422"
+      "code": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nrecords = {2: {'company': 'Acme'}}\n\n@app.get('/applications/{application_id}')\ndef read_application(application_id: int):\n    if application_id not in records:\n        raise HTTPException(status_code=404, detail='Not found')\n    return records[application_id]",
+      "output": "GET /applications/2 → 200 and {\"company\":\"Acme\"}\nGET /applications/9 → 404"
     },
-    "question": "Where would you validate that an ID is positive? What are the expected outcomes for 0 and a missing positive ID?",
-    "answer": "Declare the positive numeric condition at input validation, for example with `Path(gt=0)`. Zero should be a validation failure. A missing positive ID passes validation and receives 404."
+    "question": "Why should the server check ownership even if the application ID is valid?",
+    "answer": "An ID identifies a record; it does not establish permission. The server should check whether the caller may access that particular record."
   },
   "flask-first-route": {
     "title": "Trace a Flask route from URL to result",
@@ -570,31 +602,39 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     "answer": "It is in the `.128` through `.255` block for the `/25` prefix. `.60` is in the `.0` through `.127` block and is not on the same subnet."
   },
   "html-css-first-page": {
-    "title": "Build a form the browser and a screen reader can both understand",
+    "title": "HTML and CSS: build a page",
     "sections": [
       {
-        "heading": "Give markup a job before styling it",
-        "body": "HTML gives content its structure. A label tells users the purpose of an input and associates that purpose with the control. CSS controls layout and presentation. Keeping a real form and button means the browser handles keyboard behavior such as submitting with Enter. The `for` value on the label must match the input's `id`."
+        "heading": "Give a page structure",
+        "body": "HTML describes the structure and meaning of content in a browser. A heading identifies a heading, a paragraph contains text, and a form label identifies an input. CSS controls presentation such as colors, spacing and layout. JavaScript can add behavior, but a simple page does not need it just to display content."
       },
       {
-        "heading": "Follow a form submission",
-        "body": "In the example, the company input has `name='company'`. That name becomes the parameter in a normal GET form submission. Typing `Acme` yields a URL like `/applications?company=Acme`. If `name` is missing, the input can look correct but no company field is submitted. If `required` finds an empty value, the browser blocks submission and shows validation feedback."
+        "heading": "Read the example",
+        "body": "The h1 element is the page heading. The label uses `for=\"role\"`, matching the input’s id, so the label is associated with the input. The style rule selects the input element and adds padding and a border. The browser renders the page; the HTML source is the instruction, not the rendered result."
       },
       {
-        "heading": "Diagnose a layout mismatch",
-        "body": "The CSS box model includes content, padding, border and margin. A 300px content box with 16px padding and 1px border on both sides occupies 334px before margins. With `box-sizing: border-box`, 300px includes its padding and border. When a card spills out on a phone, inspect the computed width and the surrounding layout before adding more breakpoints."
+        "heading": "Elements and attributes",
+        "body": "Most HTML elements have an opening tag, content and a closing tag. Attributes add information to an element; for example id provides an identifier. An input is a void element and does not wrap text in a closing input tag. Use descriptive visible labels rather than relying only on placeholder text."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "Client validation is useful for immediate feedback and keyboard users. The server still validates because clients can send requests without this form. Explain why labels and button semantics help accessibility and why placeholder text alone is insufficient. Check by navigating from the address bar using only Tab and Enter."
+        "heading": "How CSS selects",
+        "body": "A CSS rule has a selector and declarations. `input` selects input elements, while `#role` selects an element with that id. `padding` adds space inside the border. A more specific selector may override a less specific one depending on the cascade and other rules."
+      },
+      {
+        "heading": "Make the page usable",
+        "body": "Associate each input with a label, keep text readable against its background and allow keyboard users to see focus. Use a button for an action and a link for navigation. Semantic HTML gives browsers and assistive technology useful information about the purpose of each control."
+      },
+      {
+        "heading": "Try a change",
+        "body": "Add another labeled field for company. Check that its id is different and that its label’s for value matches. CSS applies to both inputs in this example because the selector is `input`. HTML and CSS create the fields, but submitting or saving data requires additional behavior."
       }
     ],
     "example": {
-      "code": "<form action=\"/applications\" method=\"get\">\n  <label for=\"company\">Company</label>\n  <input id=\"company\" name=\"company\" required>\n  <button type=\"submit\">Find applications</button>\n</form>",
-      "output": "Submitting Acme navigates to /applications?company=Acme"
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Job tracker</title>\n  <style>input { padding: 8px; border: 1px solid #444; }</style>\n</head>\n<body>\n  <h1>Job tracker</h1>\n  <label for=\"role\">Role</label>\n  <input id=\"role\" name=\"role\">\n</body>\n</html>",
+      "output": "A heading and a labeled input with a border."
     },
-    "question": "What changes if you remove `name` while keeping `id` and `required`?",
-    "answer": "The visible label association and required validation still work, but the company field is omitted from the submitted data."
+    "question": "Does this page save the role to a database?",
+    "answer": "No. The page shows a labeled input. Saving requires a form or JavaScript and a backend or another storage mechanism."
   },
   "js-values-loops": {
     "title": "JavaScript values, conditions and loops",
@@ -751,27 +791,39 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     "answer": "The feature is derived from the outcome and would not exist at prediction time. Remove it, rebuild preprocessing and evaluate again on genuinely held-out examples."
   },
   "security-first-permissions": {
-    "title": "Put the permission check where the decision is enforced",
+    "title": "Authentication, authorization and ownership",
     "sections": [
       {
-        "heading": "Distinguish identity and permission",
-        "body": "Authentication establishes who is making a request. Authorization asks whether that identity can perform a particular action on a particular record. An owner may be allowed to see their application, while another signed-in user may be blocked. Checking only that an identity exists cannot enforce ownership."
+        "heading": "Who are you?",
+        "body": "Authentication is the process of establishing an identity, for example by verifying a login session. A successful login answers who the caller is. It does not automatically mean that person can read or modify every record in the application."
       },
       {
-        "heading": "Trace the policy in a safe fixture",
-        "body": "In a test fixture, Alice owns application 10. Her authenticated request is allowed to read it. Bob has a valid identity but no relationship to application 10. The application must apply the policy at the server, before returning the record. A user interface can hide unavailable actions to improve usability, but it cannot make server-side authorization decisions."
+        "heading": "What may you do?",
+        "body": "Authorization decides whether an identity may perform an action on a resource. In a job tracker, Alice may view her own application while Bob may not. The application should check the policy on the server before returning or changing the record."
       },
       {
-        "heading": "Choose test cases from the policy",
-        "body": "Write a table with anonymous, owner, unrelated user and administrator as rows, then read and update as columns. For each cell, write what the business requires. Test that an unrelated user cannot read the record and that a failed update leaves the record unchanged. Use your own fixture and compare the result against the intended policy."
+        "heading": "Trace the example",
+        "body": "Alice owns record 10. An authenticated request from Alice is allowed under this simple owner-only policy. A request from Bob is denied, even though Bob is signed in. An anonymous request is also denied. Real applications may define administrator or shared-access rules; write those rules explicitly."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "A 401 generally means acceptable authentication credentials were missing. A 403 signals that the server refuses the action. Some applications deliberately return 404 where revealing a private record's existence would be inappropriate. The response policy and logs should be consistent, and your implementation should still enforce the decision before accessing or changing protected data."
+        "heading": "Do not trust the interface",
+        "body": "Hiding another user’s record or disabling a button in the browser improves the interface but is not a permission check. A user can send HTTP requests directly. The server must apply the authorization rule to every relevant read and write, including updates and deletes."
+      },
+      {
+        "heading": "Test both access and side effects",
+        "body": "Use test accounts and records that you control. Check anonymous, owner and unrelated authenticated users. For a denied update, verify the record did not change, not just that an error code was returned. Add administrator and sharing cases only if those permissions are actually part of the application."
+      },
+      {
+        "heading": "Explain response codes carefully",
+        "body": "A 401 generally indicates that acceptable authentication is missing, while a 403 indicates refusal. Some systems return 404 to avoid revealing whether a private record exists. The exact policy should be consistent and documented; it is not a replacement for checking permissions."
       }
     ],
-    "question": "A dashboard hides the delete button for non-owners. Which test verifies that the actual permission rule holds?",
-    "answer": "Use a test identity without delete permission against a fixture it does not own and assert that the server denies the action and the record is still present."
+    "example": {
+      "code": "record = {'id': 10, 'owner': 'Alice'}\nuser = 'Bob'\nallowed = user == record['owner']\nprint(allowed)",
+      "output": "False"
+    },
+    "question": "Why is Bob denied even though he is authenticated?",
+    "answer": "Authentication establishes Bob’s identity. The owner-only authorization rule does not permit him to access Alice’s record."
   },
   "hr-first-project-story": {
     "title": "Turn a project claim into a real technical story",
