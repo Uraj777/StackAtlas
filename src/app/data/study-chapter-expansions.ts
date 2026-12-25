@@ -8,112 +8,144 @@ export interface StudyChapterExpansion {
 
 export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
   "python-first-program": {
-    "title": "From a file to a running program",
+    "title": "Your first Python program",
     "sections": [
       {
-        "heading": "What actually happens when you press Run",
-        "body": "A `.py` file is plain text. Saving it stores your instructions; it does not run them. The Python interpreter checks whether the file follows Python's grammar and then executes it. `print` is a built-in function that sends a readable representation of its arguments to standard output, which is usually your terminal or the editor's output panel. When a script ends, a new run starts from a fresh program state. Variables you made in a previous run do not come back unless you store their values somewhere persistent."
+        "heading": "What is a program?",
+        "body": "A program is a list of instructions for a computer. Python is a programming language; its interpreter reads your Python code and carries out its instructions. You can write code in a plain-text file ending in `.py`, or use the practice box in this lesson. Saving a file and running it are different actions."
       },
       {
-        "heading": "Follow two instructions",
-        "body": "On line 1, Python reads `2 + 3` as an expression and computes the integer `5` before calling `print`. On line 2, the quotes make `2 + 3` the contents of a string. Python passes those characters straight to `print`. Predict both lines before running it."
+        "heading": "Read the example, one line at a time",
+        "body": "On the first line, `print` asks Python to display a value. Parentheses hold what you want to display; quotes tell Python that `Job tracker` is text. The second print displays `Ready` on a new line. Python runs these instructions in order. The quotes are part of the code, so they do not appear in the result."
       },
       {
-        "heading": "Recover from two different errors",
-        "body": "If the interpreter cannot find `hello.py`, first check which directory your terminal is in and whether you saved the file there. Python has not reached any of your code. If the file contains `print(hello)`, Python treats `hello` as a name. A `NameError` means that statement ran but no value was bound to that name. Use quotes for literal text or assign `hello = 'Ready'` before printing it."
+        "heading": "Numbers and text behave differently",
+        "body": "Try `print(2 + 3)`: Python adds the two numbers and prints 5. Now try `print(\"2 + 3\")`: the quotes make the entire expression text, so Python prints its characters instead of adding them. Before running code, predict the result; then compare it with the actual result."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "If asked how Python runs source code, start with the interpreter and distinguish a syntax error from a runtime error. With CPython you can add that the interpreter compiles source to bytecode before executing it. If asked why the output disappears on rerun, distinguish the old terminal text from values in a process that has already ended."
+        "heading": "Write and run a file",
+        "body": "Create a file named `hello.py` and add the two print lines. In a terminal opened in the same folder, run `python hello.py` on Windows or `python3 hello.py` on many macOS and Linux systems. If the command cannot find Python, check its installation. If it cannot find the file, check the filename and current folder."
+      },
+      {
+        "heading": "Read an error without panicking",
+        "body": "`print(Ready)` asks Python to find a name called Ready. If no such name exists, Python reports a NameError. To display the word itself, write `print(\"Ready\")`. Missing a closing quote or parenthesis can instead cause a SyntaxError: Python could not understand the structure of the code."
+      },
+      {
+        "heading": "Explain what you learned",
+        "body": "The interpreter runs Python code. `print` displays values; it does not save them for later. A string is text written between quotes. In the next lesson you will learn how names store references to values, so a program can use the same value again."
       }
     ],
     "example": {
-      "code": "print(2 + 3)\nprint('2 + 3')",
-      "output": "5\n2 + 3"
+      "code": "print('Job tracker')\nprint('Ready')",
+      "output": "Job tracker\nReady"
     },
-    "question": "Add `print('Hello', 'Utkarsh')`. Predict where the space and the line break come from.",
-    "answer": "`print` separates arguments with one space by default and ends the line with a newline. Quotation marks delimit the strings in source code."
+    "question": "What will `print(3 + 4)` and `print(\"3 + 4\")` display?",
+    "answer": "The first line displays 7. The second displays the characters 3 + 4 because they are inside quotes."
   },
   "python-variables-input": {
-    "title": "Follow a value from user input to a calculation",
+    "title": "Variables, types and input",
     "sections": [
       {
-        "heading": "Names and values",
-        "body": "The left side of `=` names where you can look up the value later. Python evaluates the right side first. In `count = count + 1`, Python reads the old count, computes a new integer and binds `count` to that result. Numbers are immutable, which means that you cannot change the integer object 4 into the integer object 5. You can point your name at 5."
+        "heading": "Why use a variable?",
+        "body": "Suppose a job tracker needs to remember how many applications you sent. A variable is a name you give a value, so you can use it again. In `count = 3`, `=` assigns the value on the right to the name on the left. It does not ask whether two values are equal."
       },
       {
-        "heading": "Convert at the boundary",
-        "body": "Even when someone types `004`, `input()` returns characters. Keeping those characters is useful for an application ID where leading zeros matter. Converting to `int` is appropriate for a count because you want arithmetic. In the example both values start from the same characters and deliberately serve different purposes."
+        "heading": "Follow the values",
+        "body": "The first line gives `count` the value 3. The second line reads that value, adds 1, and assigns the result back to `count`. The final line prints 4. Python evaluates the right side before updating the name. Without the second assignment, `count + 1` alone would not change `count`."
       },
       {
-        "heading": "Debug invalid input",
-        "body": "`int(' 4 ')` works because surrounding whitespace is accepted. `int('4.5')` and `int('')` raise `ValueError`. If fractional input is a requirement, decide whether your application should accept a decimal, reject it, or round it under a documented rule. A silent fallback to zero merges invalid input with a valid zero and can corrupt totals."
+        "heading": "Three common types",
+        "body": "`3` is an integer: a whole number. `\"3\"` is a string: text containing one character. `True` and `False` are booleans used for yes-or-no conditions. Types affect operations: `3 + 1` is 4, while `\"3\" + \"1\"` joins text to produce `\"31\"`. Adding a number directly to text raises TypeError."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "Python is dynamically typed because a name can be rebound to an object of a different type. Python still enforces the operations supported by each type. `4 + '5'` raises `TypeError`. Contrast that with `int('five')`, where the operation accepts the input type but cannot interpret its contents."
+        "heading": "Read and convert input",
+        "body": "`input()` reads text entered by a user. Even if the user types 5, the returned value is the string `\"5\"`. To add numerically, use `int(raw)` after receiving it. An invalid value such as `\"five\"` raises ValueError, so a real program should tell the user what input is expected and handle the error."
+      },
+      {
+        "heading": "When text is the better choice",
+        "body": "An application reference like `\"0042\"` may need its leading zeros. Converting it with `int` gives 42, losing those zeros. Keep identifiers as strings when they are labels rather than quantities. Choose the type based on what you will do with the value, not only on how it looks."
+      },
+      {
+        "heading": "Check your understanding",
+        "body": "A variable name can refer to a different value later. To inspect a value while learning, print it and use `type(value)` to see its type. In interviews, explain the difference between the value 5 and the string `\"5\"` with a short example."
       }
     ],
     "example": {
-      "code": "raw = '004'\ncount = int(raw)\nprint(raw, count + 1)\nprint(count)",
-      "output": "004 5\n4"
+      "code": "count = 3\ncount = count + 1\nprint(count)",
+      "output": "4"
     },
-    "question": "Predict what `bool('False')`, `bool('')` and `bool(0)` return. Should you parse a Yes/No form field with `bool(raw)`?",
-    "answer": "The results are `True`, `False` and `False`. Any nonempty string is truthy. Normalize the field and compare explicitly with accepted strings such as `'yes'` and `'no'`."
+    "question": "If `raw = \"12\"`, what does `int(raw) + 1` produce? What happens with `raw + \"1\"`?",
+    "answer": "The first expression produces the number 13; the second produces the text `\"121\"`."
   },
   "python-decisions": {
-    "title": "Turn a requirement into branches you can test",
+    "title": "Make decisions with if, elif and else",
     "sections": [
       {
-        "heading": "Write the rule in plain English first",
-        "body": "Suppose a shortlisted applicant needs at least 60 marks and a complete profile. A condition is an expression that can be evaluated as true or false. `and` combines two conditions. Python evaluates the left side first and skips the right side when the left side is false. This behavior is called short-circuiting."
+        "heading": "Why a condition?",
+        "body": "A job tracker might classify a score of 60 or more as shortlisted and a lower score as review. A condition is an expression that becomes either `True` or `False`. An `if` statement uses that result to decide which indented instructions to run."
       },
       {
-        "heading": "Trace the order",
-        "body": "In the example, the first branch answers whether we know enough to make a decision. Once it runs, the remaining branches are skipped. When the profile is complete, the second branch compares the score numerically. The final branch handles everything left over. Putting the broad score test above the completeness check would change how incomplete applications are classified."
+        "heading": "Trace the example",
+        "body": "`score >= 60` asks whether 60 is at least 60. It is true, so Python assigns `\"Shortlisted\"` to status and skips the else block. The final print is outside both blocks and displays the chosen status. If the score were 59, the condition would be false and the else block would run."
       },
       {
-        "heading": "Debug a boundary or overlapping rule",
-        "body": "Try scores 59, 60 and 61 with complete profiles. These values make the difference between `>` and `>=` visible. Then repeat score 90 with an incomplete profile. Multiple independent `if` statements can run more than one body. An `elif` chain runs the first matching body, which makes sense when there must be exactly one status."
+        "heading": "Read the symbols",
+        "body": "`=` assigns a value; `==` compares two values. `>=` means greater than or equal to, while `>` excludes the boundary. A colon starts an indented block. Keep the statements belonging to that block at the same indentation, usually four spaces. An indentation error means Python cannot determine the intended structure."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "Explain how you would protect `len(profile['email'])` if the email value might be `None`. First check for a string. Then check its length. The order matters because the second test assumes the first was true."
+        "heading": "Add a second condition",
+        "body": "Use `elif` when another rule should be checked only if the previous rule did not match. For example, check `score >= 85` for priority before checking `score >= 60` for shortlisted. A score of 90 also satisfies the second rule, so putting the broader rule first would hide the priority branch."
+      },
+      {
+        "heading": "Test the boundary",
+        "body": "Test 59, 60 and 61 instead of only trying 80. These cases reveal whether the rule accidentally uses `>` instead of `>=`. For more than one requirement, test combinations: a complete profile with a passing score, an incomplete profile with a passing score, and a complete profile with a failing score."
+      },
+      {
+        "heading": "Combine conditions carefully",
+        "body": "`and` requires both conditions to be true; `or` requires at least one. Python checks an `and` expression from left to right and can stop once the answer is known. Write the simplest rule that matches the actual requirement and explain which branch handles missing or invalid input."
       }
     ],
     "example": {
-      "code": "score, complete = 60, True\nif not complete:\n    print('Incomplete')\nelif score >= 60:\n    print('Shortlisted')\nelse:\n    print('Review')",
+      "code": "score = 60\nif score >= 60:\n    status = 'Shortlisted'\nelse:\n    status = 'Review'\nprint(status)",
       "output": "Shortlisted"
     },
-    "question": "Add a `Priority` category for scores of at least 85. Where should that check go?",
-    "answer": "After the incomplete check and before `score >= 60`. Otherwise a score of 90 reaches the broader branch first."
+    "question": "What changes when score is 59? What if the condition is `score > 60` and score is 60?",
+    "answer": "At 59 the result is Review. With `> 60`, a score of 60 also becomes Review because 60 is not greater than itself."
   },
   "python-loops-collections": {
-    "title": "Track how a loop changes state one item at a time",
+    "title": "Lists and loops: count applications",
     "sections": [
       {
-        "heading": "Recognize the moving parts",
-        "body": "A `for` loop gets one item at a time from an iterable such as a list. It binds the loop variable to that item, executes the indented block, and repeats. An accumulator is a value that carries information between iterations. Initialize it before the loop so that it can remember what happened in earlier iterations."
+        "heading": "Store more than one item",
+        "body": "A list keeps multiple items in order. For example, `[\"Applied\", \"Offer\", \"Applied\"]` contains three strings. Positions start at zero: index 0 is the first item. Lists can contain repeated values, which is useful when several applications have the same status."
       },
       {
-        "heading": "Dry run the accumulator",
-        "body": "The list contains three statuses. At the first `Applied`, the condition is false and `count` stays 0. At `Interview`, the body of the `if` increases it to 1. At the final `Interview`, it increases again to 2. `print(count)` is outside the loop, so it runs exactly once after scanning all three items."
+        "heading": "Why use a loop?",
+        "body": "Without a loop you would need a separate check for every application. `for status in statuses` takes one item from the list at a time and runs the indented block for that item. The name `status` is a temporary name for the current item, not the entire list."
       },
       {
-        "heading": "Choose a loop and describe its costs",
-        "body": "Use `for` when you have a sequence of items to visit. Use `while` when a condition decides when to stop, such as asking repeatedly until valid input arrives. With `while`, identify the line that can change the condition. A loop that ignores that update can run forever. With `range(3)` the three values are 0, 1 and 2, so `range(len(statuses))` gives valid indices."
+        "heading": "Trace each iteration",
+        "body": "Start with count = 0. First item: Applied matches, so count becomes 1. Second item: Offer does not match, so count stays 1. Third item: Applied matches, so count becomes 2. The final print is outside the loop, so it runs once after every item has been checked."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "This counters-only solution uses O(n) time and O(1) extra space. If asked to return the matching positions, use `enumerate` to get each index and status together, and include the output list in your space explanation. When scanning a list you also plan to mutate, build a new list or otherwise manage indices explicitly so that removal does not skip the next item."
+        "heading": "Understand indentation",
+        "body": "The `if` is inside the loop, so Python checks the condition for each item. The `count += 1` line is inside the if, so it runs only for matches. If you place the final print inside the loop, you see intermediate counts rather than just the final answer."
+      },
+      {
+        "heading": "Try empty and repeated input",
+        "body": "An empty list has no items, so the loop body runs zero times and count stays 0. Three Applied entries make count 3. Checking those cases helps reveal a counter initialized in the wrong place or a loop that stops too early."
+      },
+      {
+        "heading": "List or dictionary?",
+        "body": "Use a list when you want an ordered collection of items. A dictionary connects keys to values, such as `{\"company\": \"Acme\", \"status\": \"Applied\"}`. You can put dictionaries inside a list to represent several applications. Learn each structure separately before combining them."
       }
     ],
     "example": {
-      "code": "statuses = ['Applied', 'Interview', 'Interview']\ncount = 0\nfor status in statuses:\n    if status == 'Interview':\n        count += 1\nprint(count)",
+      "code": "statuses = ['Applied', 'Offer', 'Applied']\ncount = 0\nfor status in statuses:\n    if status == 'Applied':\n        count += 1\nprint(count)",
       "output": "2"
     },
-    "question": "Where should you place `return count` when turning this into a function, and what should it return for `[]`?",
-    "answer": "Place it after the loop. Returning inside the loop stops after visiting the first element. The empty list visits no items and returns the initial count, 0."
+    "question": "What is printed if statuses is an empty list? Why?",
+    "answer": "It prints 0: count starts at 0 and the loop never runs."
   },
   "python-first-class": {
     "title": "Use an object to guard its own state",
@@ -197,85 +229,109 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     "answer": "Check -1, 0, 100 and 101. Agree how invalid values are signaled, for example `ValueError`, and keep the existing 59/60/61 cases."
   },
   "sql-select-where": {
-    "title": "Read a query as a sequence of table operations",
+    "title": "SQL: find the rows you need",
     "sections": [
       {
-        "heading": "Start with rows and columns",
-        "body": "A table stores records with named columns. Each row in `applications` is one application. An `id` column can uniquely identify a row even if two rows refer to the same company. `FROM` chooses the source, `WHERE` keeps rows that meet a condition, and `SELECT` chooses the output columns. Although we write `SELECT` first, start your dry run at `FROM`."
+        "heading": "What are tables and rows?",
+        "body": "A database can store many applications in a table. A row represents one application; columns hold details such as id, company and status. SQL is a language used to ask the database for data and make changes. This lesson reads data; it does not delete or update anything."
       },
       {
-        "heading": "Dry run the filter",
-        "body": "The values create three input rows. Rows 1 and 3 pass `status = 'Applied'`. Row 2 is removed before projection. The query returns only company names, then orders the remaining rows by id. Without an `ORDER BY`, a database does not guarantee the result order, even if you frequently see insertion order in a small table."
+        "heading": "Read the example",
+        "body": "`FROM applications` chooses the table. `WHERE status = 'Applied'` keeps only rows whose status matches Applied. `SELECT company, status` chooses which columns to show for those rows. `ORDER BY company` asks for the result in company order. A different status is filtered out, even though it remains in the table."
       },
       {
-        "heading": "Debug three-valued logic",
-        "body": "A database uses `NULL` to represent a missing or unknown value. `status = NULL` does not evaluate to true. Use `IS NULL` to locate missing values. Likewise, `status <> 'Applied'` will not match a NULL status. Decide whether missing statuses should be included before changing a report, and call that policy out in the query."
+        "heading": "Imagine the rows",
+        "body": "Suppose Acme is Applied, Beta is Interview and Core is Applied. The WHERE condition keeps Acme and Core. SELECT then returns their company and status. Even though SQL is written starting with SELECT, thinking of FROM and WHERE first makes a small query easier to trace."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "If asked why `SELECT DISTINCT company` can be misleading, explain that it collapses rows that give the same projected values. That is correct for listing unique companies and wrong for counting applications. Identify the desired output grain first: one row per company or one row per application."
+        "heading": "Text, numbers and NULL",
+        "body": "Write text values in single quotes, such as `'Applied'`; numeric comparisons such as `id = 3` do not need them. NULL means a value is missing or unknown. To find missing statuses, use `status IS NULL`, not `status = NULL`. A comparison with NULL does not behave like an ordinary equality check."
+      },
+      {
+        "heading": "Combine and order",
+        "body": "`AND` requires both conditions to match; `OR` accepts either. Use parentheses when combining them so the intended grouping is clear. Without ORDER BY, do not rely on a particular row order. Add `DESC` for descending order and a second sort column when you need a stable tie-breaker."
+      },
+      {
+        "heading": "Practise before memorizing",
+        "body": "First write the columns you need, then identify the source table and the condition. Test against a few rows, including a value that should be excluded. The SQL Lab uses SQLite with compatibility helpers, so confirm MySQL-specific syntax and behavior in MySQL when the distinction matters."
       }
     ],
     "example": {
-      "code": "WITH applications(id, company, status) AS (\n  SELECT 1, 'Acme', 'Applied' UNION ALL\n  SELECT 2, 'Beta', 'Interview' UNION ALL\n  SELECT 3, 'Core', 'Applied'\n)\nSELECT company\nFROM applications\nWHERE status = 'Applied'\nORDER BY id;",
-      "output": "Acme\nCore"
+      "code": "SELECT company, status\nFROM applications\nWHERE status = 'Applied'\nORDER BY company;",
+      "output": "Acme | Applied\nCore | Applied\n(assuming the three example rows described below)"
     },
-    "question": "How would you get all applications where status is unknown or different from `Applied`?",
-    "answer": "Use `WHERE status IS NULL OR status <> 'Applied'`. Returning `id` alongside `company` can make it easier to diagnose duplicated company names."
+    "question": "How would you find records whose status is unknown?",
+    "answer": "Use `WHERE status IS NULL`. Do not use `status = NULL`."
   },
   "sql-first-grouping": {
-    "title": "Choose the output grain before counting",
+    "title": "SQL GROUP BY and HAVING",
     "sections": [
       {
-        "heading": "What grouping means",
-        "body": "`GROUP BY` changes the result from one row per input record to one row per group. Imagine sorting applications into company folders, then counting the sheets in each folder. Any column you return should either identify the group or be reduced to a single aggregate value for that group. A status that varies within the folder cannot describe the group as a whole unless you choose a rule for it."
+        "heading": "The question grouping answers",
+        "body": "A table might have many application rows for each company. To report the number per company, place rows with the same company into a group and calculate a count for each group. The result now has one row per company rather than one row per application."
       },
       {
-        "heading": "Follow the data through the query",
-        "body": "Acme has two applications but only one known status. `COUNT(*)` counts its two rows. `COUNT(status)` counts only its non-NULL status values. Beta has a single row and fails the `HAVING COUNT(*) >= 2` check, leaving only Acme. `WHERE` would filter individual rows before they could contribute to either aggregate."
+        "heading": "Trace the example",
+        "body": "Imagine three rows: Acme, Acme and Beta. GROUP BY company makes an Acme group containing two rows and a Beta group containing one. COUNT(*) counts rows in each group. HAVING keeps only groups with at least two rows, so the output has the Acme group alone."
       },
       {
-        "heading": "Debug a report that counts too much",
-        "body": "Joining applications to an interview schedule can produce multiple rows per application. Running `COUNT(*)` after that join counts appointment rows. If your metric means unique applications, pre-aggregate appointments or use `COUNT(DISTINCT application_id)` and verify how the join treats unscheduled applications."
+        "heading": "WHERE versus HAVING",
+        "body": "WHERE filters individual rows before grouping. HAVING filters the groups after aggregate values have been calculated. For example, WHERE status = 'Applied' counts only applied rows; HAVING COUNT(*) >= 2 then keeps companies with at least two of those rows. The two conditions answer different questions."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "State the difference using a concrete metric. `WHERE status = 'Interview'` asks which rows enter the group. `HAVING COUNT(*) >= 2` asks which finished groups appear in the output. Applying a filter at the wrong stage changes the question the report answers."
+        "heading": "COUNT and missing values",
+        "body": "COUNT(*) counts rows, including a row with a NULL status. COUNT(status) counts only rows whose status is not NULL. If Acme has two rows but one has no status, those counts are 2 and 1. Pick the count that matches what the report needs."
+      },
+      {
+        "heading": "Watch the join",
+        "body": "If one application has three interviews, joining it to interviews can create three result rows for that application. COUNT(*) after the join counts those rows, not necessarily three separate applications. Define whether your report counts applications or interviews before choosing COUNT or COUNT(DISTINCT application_id)."
+      },
+      {
+        "heading": "Describe your result",
+        "body": "State what one row of your output represents. In this example it is one company with at least two applications. Then explain which rows enter each group and why a group is retained. This is more useful in an interview than recalling the order of keywords alone."
       }
     ],
     "example": {
-      "code": "WITH applications(company, status) AS (\n  SELECT 'Acme', 'Applied' UNION ALL\n  SELECT 'Acme', NULL UNION ALL\n  SELECT 'Beta', 'Interview'\n)\nSELECT company, COUNT(*) AS total, COUNT(status) AS known\nFROM applications\nGROUP BY company\nHAVING COUNT(*) >= 2;",
-      "output": "Acme | 2 | 1"
+      "code": "SELECT company, COUNT(*) AS total\nFROM applications\nGROUP BY company\nHAVING COUNT(*) >= 2;",
+      "output": "Acme | 2\n(assuming Acme, Acme and Beta as input)"
     },
-    "question": "Add `WHERE status IS NOT NULL` before `GROUP BY`. Why is the output empty?",
-    "answer": "Acme has only one remaining input row, as does Beta. Neither final group passes the minimum of two rows."
+    "question": "If Acme has three records and Beta has two, which companies appear?",
+    "answer": "Both appear: Acme with 3 and Beta with 2. Each group satisfies the HAVING condition."
   },
   "java-first-program": {
-    "title": "Follow a Java file from compilation to execution",
+    "title": "Your first Java program",
     "sections": [
       {
-        "heading": "The tools have different jobs",
-        "body": "The JDK gives you development tools such as `javac`. The compiler checks source code and writes bytecode, usually to a `.class` file. A JVM reads that bytecode and runs it. This distinction helps when diagnosing errors: a compile-time type error prevents a successful new build, while an exception during execution comes from a program already running."
+        "heading": "What are we trying to do?",
+        "body": "A program is a set of instructions. Java source code is usually written in files ending in `.java`. The example creates a program that prints a message and a number. You do not need to memorize every keyword immediately; first understand what each part is doing."
       },
       {
-        "heading": "Read the smallest entry point",
-        "body": "Save this example as `Main.java`. In the conventional entry point `public static void main(String[] args)`, `static` lets Java call the method without creating a `Main` object, `void` means it returns no value to its caller, and `args` is an array of command-line arguments. `System.out.println` writes a value followed by a line break."
+        "heading": "Read the structure",
+        "body": "`class Main` defines a class named Main. Curly braces mark the class body. Inside it, the main method is the entry point the Java launcher uses for this program. Its own pair of braces surrounds the instructions to execute. Save this example in a file called `Main.java`."
       },
       {
-        "heading": "Check the result you actually ran",
-        "body": "Run `javac Main.java` and then `java Main` from the folder where `Main.class` was created. If you edit the source, the two-command workflow requires another successful compilation. If compilation fails and an older `.class` file remains, running `java Main` may execute the old version. Check the compiler error before trying to interpret unexpected output."
+        "heading": "Follow the instructions",
+        "body": "`int applications = 3;` declares an integer variable and gives it the value 3. `System.out.println` displays its argument and then starts a new line. With a string on the left, `\"Applications: \" + applications` combines the text and the number as text, producing `Applications: 3`."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "Java's compiler checks declared types. The JVM can interpret bytecode and can compile frequently executed code to machine instructions during execution. When asked what makes Java portable, discuss the bytecode contract and compatible runtimes. Libraries that depend on a specific operating system can still introduce platform differences."
+        "heading": "Compile and run",
+        "body": "Install a Java Development Kit, or JDK. In a terminal in the file’s directory, run `javac Main.java` to compile the source into bytecode, then run `java Main` to execute it. If `javac` is not recognized, check the JDK installation and your PATH. The JVM runs the compiled program."
+      },
+      {
+        "heading": "Understand main gradually",
+        "body": "In `public static void main(String[] args)`, `public` makes the method accessible to the launcher, `static` lets it run without creating a Main object, and `void` means it does not return a value. `args` can hold command-line text. Later lessons explain methods, objects and arrays in more detail."
+      },
+      {
+        "heading": "Read a compiler error",
+        "body": "A missing semicolon or brace can stop compilation. Read the first reported error, look at the indicated line and the line just before it, then compile again. A successful compile does not guarantee the program gives the desired answer, so check its actual output as well."
       }
     ],
     "example": {
-      "code": "public class Main {\n    public static void main(String[] args) {\n        int vacancies = 2;\n        System.out.println(\"Vacancies: \" + vacancies);\n    }\n}",
-      "output": "Vacancies: 2"
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int applications = 3;\n        System.out.println(\"Applications: \" + applications);\n    }\n}",
+      "output": "Applications: 3"
     },
-    "question": "Change `vacancies` to `\"2\"` and keep its declared type. Where does it fail?",
-    "answer": "The compiler flags an incompatible assignment. `\"2\"` is a `String` and `int` requires an integer value. There is no new successful build."
+    "question": "What changes if applications is 4? What happens if the semicolon after 4 is missing?",
+    "answer": "The program prints Applications: 4. Without the semicolon, it fails to compile; correct the source and compile again."
   },
   "java-conditions-arrays": {
     "title": "Stay inside an array while scanning it",
@@ -332,31 +388,39 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     "answer": "It throws `NullPointerException`. Decide whether missing should explicitly fail validation or simply mean ‘no interview’. Implement and test that policy."
   },
   "java-first-classes": {
-    "title": "Keep a Java object's rules close to its data",
+    "title": "Java classes and objects",
     "sections": [
       {
-        "heading": "Model a rule with a constructor",
-        "body": "An inventory item has a quantity. A constructor requires callers to provide a valid initial quantity. A private field keeps other classes from assigning directly to it. That gives the class an opportunity to apply the same rule every time the state changes."
+        "heading": "What problem does a class solve?",
+        "body": "A job tracker needs to keep a company and status together for each application. A class describes the fields and behavior those objects have. An object is a particular instance created from that class. Different objects can have different field values."
       },
       {
-        "heading": "Follow the method call",
-        "body": "The example creates stock of 3. `takeOne` asks whether it can remove one. If so, it reduces the value and returns true to report success. The caller checks the result before deciding what shows on the screen. The change belongs to the object. A second item created with its own constructor has independent state."
+        "heading": "Read the Application class",
+        "body": "The field `company` stores a company name. The constructor `Application(String company)` runs when a new object is created. The parameter is the value passed by the caller. `this.company = company` assigns that value to the field of the object being constructed."
       },
       {
-        "heading": "Debug invalid state",
-        "body": "A setter that accepts any integer makes the constructor rule temporary. Existing code can produce negative stock after the object is created. Prefer methods named after valid actions, then test construction with -1, withdrawal from zero, and withdrawal from one. If this state lives in a database shared by several services, the class alone cannot coordinate writes across those services."
+        "heading": "Trace object creation",
+        "body": "`new Application(\"Acme\")` creates an Application object and passes Acme to its constructor. The variable first refers to that object. The second line creates another object for Orbit. Printing `first.company` and `second.company` displays their separate values in order."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "Explain why encapsulation is more than `private` plus getters and setters. Your method controls which transitions happen. If two threads share the same item, checking quantity and decrementing it are separate actions. You would need coordination in the applicable storage boundary to prevent both threads from taking the last unit."
+        "heading": "Fields, methods and constructors",
+        "body": "A field stores an object’s data. A method describes behavior and may accept inputs and return a value. A constructor initializes a new object; it has the same name as the class and no return type. A class can contain more than one constructor with different parameter lists."
+      },
+      {
+        "heading": "Control changes with a method",
+        "body": "If every application must have a nonempty company, validate that rule in the constructor or an appropriate method. A `private` field prevents direct access from outside the class, and methods can expose permitted operations. This supports encapsulation, but a getter and setter alone do not guarantee a good rule."
+      },
+      {
+        "heading": "Practise two objects",
+        "body": "Create a third Application and predict what changing one object’s field affects. Each object has its own instance fields. A static field belongs to the class instead, which is a different concept; do not assume every field is shared just because the objects use the same class."
       }
     ],
     "example": {
-      "code": "public class Main {\n    private int quantity;\n\n    Main(int quantity) {\n        if (quantity < 0) throw new IllegalArgumentException(\"Negative quantity\");\n        this.quantity = quantity;\n    }\n\n    boolean takeOne() {\n        if (quantity == 0) return false;\n        quantity--;\n        return true;\n    }\n\n    public static void main(String[] args) {\n        Main item = new Main(3);\n        System.out.println(item.takeOne());\n        System.out.println(item.quantity);\n    }\n}",
-      "output": "true\n2"
+      "code": "class Application {\n    String company;\n    Application(String company) {\n        this.company = company;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Application first = new Application(\"Acme\");\n        Application second = new Application(\"Orbit\");\n        System.out.println(first.company);\n        System.out.println(second.company);\n    }\n}",
+      "output": "Acme\nOrbit"
     },
-    "question": "Why can `main` print a private field here? Would a different class be able to read it directly?",
-    "answer": "`main` is declared inside the same class. A separate unrelated class cannot read the private field directly. Expose a public method only if callers need that information."
+    "question": "If first.company changes to Beta, what does second.company contain?",
+    "answer": "It still contains Orbit. The two references point to distinct objects with separate instance fields."
   },
   "fastapi-first-route": {
     "title": "Separate the address, input conversion and response",
@@ -413,50 +477,74 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     "answer": "An empty explicit value is different from a missing parameter. Expect 400. Use `app.test_client().get('/applications?status=')` and assert `response.status_code == 400`."
   },
   "os-process-thread-basics": {
-    "title": "Track which state is shared and which belongs to one worker",
+    "title": "Processes and threads, starting from a program",
     "sections": [
       {
-        "heading": "Distinguish program, process and thread",
-        "body": "A program is the code and related files waiting to run. A process is an instance that the operating system is managing, including an address space and resources. A thread is a sequence of execution inside a process. Each thread has its own current instruction and stack, and threads in one process typically access the same heap."
+        "heading": "Program versus process",
+        "body": "A program is a set of instructions stored on disk. A process is an instance of a program that the operating system is running. Opening the same browser twice can create multiple processes. Each process has its own resources and address space managed by the operating system."
       },
       {
-        "heading": "Draw a job tracker with two requests",
-        "body": "Imagine two threads in one server process, each with a local variable called `request_id`. Each call frame holds its own value. If both threads receive the same reference to a shared dictionary, both can change that dictionary. Two separate server processes normally do not share that ordinary Python dictionary. They need a shared storage system or explicit interprocess communication to exchange data."
+        "heading": "What is a thread?",
+        "body": "A thread is a path of execution within a process. One process can contain multiple threads. Threads in the same process share access to the process’s memory and resources, while each thread has its own execution state and stack. Sharing makes cooperation convenient but also creates coordination problems."
       },
       {
-        "heading": "Debug stale state",
-        "body": "One request creates an application and the next request cannot find it. If the application used a module-level dictionary and runs multiple worker processes, the requests may have gone to different workers. Log request and process identifiers to test the hypothesis. A common solution is a shared database with an appropriate transaction boundary."
+        "heading": "Follow the example",
+        "body": "Imagine a document application with a user interface and a background save. A UI thread can respond to a click while another thread performs a save. If both access the same data, the program must coordinate their work so a save does not observe an inconsistent change."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "Threads can make it easier to share data, but you must coordinate conflicting accesses. Processes introduce stronger isolation and usually require explicit data transfer. For a question about performance, ask whether the wait is for CPU time, I/O, or a lock. Draw the state each worker needs before choosing."
+        "heading": "Concurrency versus parallelism",
+        "body": "Concurrency means multiple tasks can make progress during the same period, even if a single CPU core switches between them. Parallelism means tasks execute simultaneously on different processing units. A program may be concurrent without being parallel at every instant."
+      },
+      {
+        "heading": "Why shared data needs care",
+        "body": "Suppose two threads read the same counter value 5 and each writes back 6 after adding one. One update is lost. A lock or another appropriate synchronization tool can protect the update. In contrast, separate processes usually communicate explicitly rather than directly sharing ordinary memory."
+      },
+      {
+        "heading": "How to answer an interview",
+        "body": "Start with the distinction: a process is a running program with its own address space, while a thread is an execution path inside a process. Then mention that threads share process memory and therefore need coordination. Avoid saying a thread always runs on its own CPU core."
       }
     ],
-    "question": "A worker is waiting for a database reply. What is the difference between waiting and ready?",
-    "answer": "A waiting worker cannot continue until a condition such as I/O completion occurs. A ready worker can run but is waiting to be scheduled on a CPU."
+    "example": {
+      "code": "Process: document editor\n  Thread 1: respond to clicks\n  Thread 2: save a file\n\nSeparate process: music player",
+      "output": "The two editor threads share their process resources."
+    },
+    "question": "If one process has two threads, do they share the same address space?",
+    "answer": "Yes. Threads within a process share its address space, but each has its own execution state and stack."
   },
   "network-first-connection": {
-    "title": "Connect two computers and isolate each failure layer",
+    "title": "Connect two computers without Wi-Fi",
     "sections": [
       {
-        "heading": "Start with what a cable actually provides",
-        "body": "An Ethernet cable provides a physical link between two Ethernet interfaces. Link indicators show that the interfaces have established a link. Ethernet frames carry data over that local link, while IP addresses help systems decide where to send IP packets. A successful link light alone does not prove the two computers have compatible IP configuration."
+        "heading": "Start with the goal",
+        "body": "Two computers can communicate directly over an Ethernet cable, or through an Ethernet switch. Wi-Fi is only one way to create a network connection. For an interview, begin with the straightforward answer: connect their Ethernet interfaces and give them suitable network addresses."
       },
       {
-        "heading": "Build a small test network",
-        "body": "On an isolated lab link, assign one computer `192.168.50.10/24` and the other `192.168.50.11/24`. Both are on the same IP subnet, so they can exchange local packets without a router. At the Ethernet layer the sender needs the peer's MAC address. For IPv4 it can use ARP on the local network to discover that address. A switch could join both computers to a broader local network."
+        "heading": "What the cable and Ethernet do",
+        "body": "The cable carries signals between network interfaces. Ethernet defines how data is sent in frames over a local link. A MAC address identifies an interface on that link. Link lights can indicate a physical connection, but they do not prove that the application or IP configuration works."
       },
       {
-        "heading": "Troubleshoot in an order that saves time",
-        "body": "First check whether both interfaces report a link. Then compare their IP addresses and masks. Check for conflicting addresses. A ping failure can mean that ICMP is filtered, so test the intended service too. If that service refuses the connection, determine whether it is listening on the Ethernet address and correct port. A program listening only on `127.0.0.1` accepts connections only from its own machine."
+        "heading": "Give each computer an address",
+        "body": "For a small isolated example, configure one computer as `192.168.50.10/24` and the other as `192.168.50.11/24`. The addresses differ but belong to the same subnet. They can send IP traffic to one another locally; no router is required just to exchange traffic on that local link."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "For ‘two computers without Wi-Fi’, say you would use Ethernet, connect them directly or through a switch, and configure addresses in the same subnet if automatic configuration is absent. Explain why a router is only required for traffic that must leave the local subnet. Keep DNS, the default gateway and local connectivity as separate troubleshooting questions."
+        "heading": "Follow a message",
+        "body": "The sender determines that the destination is on the local subnet and needs the peer’s local link address. With IPv4 it can use ARP to find that address. It sends Ethernet frames containing IP packets. A receiving application also needs a suitable service and port; a cable alone does not transfer a file automatically."
+      },
+      {
+        "heading": "Troubleshoot step by step",
+        "body": "Check the cable and whether both interfaces show a link. Verify the IP addresses, subnet masks and firewall settings. Ping can be useful, but a failed ping alone does not prove the connection is broken because ICMP may be blocked. Test the actual service you need too."
+      },
+      {
+        "heading": "Where a router fits",
+        "body": "A switch connects devices within a local network. A router forwards traffic between different networks, such as a local network and the internet. You do not need Wi-Fi or an internet connection for two properly configured computers to communicate over a local Ethernet link."
       }
     ],
-    "question": "If `.10/24` can reach `.11/24` by IP but the name fails, what should you check first?",
-    "answer": "Check how that name resolves. The IP test shows local reachability. DNS, local name configuration, or a wrong name-to-address mapping is a separate possibility."
+    "example": {
+      "code": "Computer A: 192.168.50.10/24\n        Ethernet cable\nComputer B: 192.168.50.11/24",
+      "output": "Both addresses are on the same IPv4 subnet."
+    },
+    "question": "Do the two computers need internet access to communicate over this cable?",
+    "answer": "No. They need a working local link, compatible addressing and an appropriate service; internet access is not required."
   },
   "network-ip-ports": {
     "title": "Reason from subnet mask to interface and port",
@@ -509,31 +597,39 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     "answer": "The visible label association and required validation still work, but the company field is omitted from the submitted data."
   },
   "js-values-loops": {
-    "title": "Trace JavaScript values without guessing what `+` will do",
+    "title": "JavaScript values, conditions and loops",
     "sections": [
       {
-        "heading": "Start with where input came from",
-        "body": "An input element's `.value` is text. JavaScript lets operators coerce, which means automatically convert, some input values. With `+`, a string operand can produce concatenation. A result of `'51'` after adding one to an input of `'5'` comes from that rule, even if the input visually looks numeric."
+        "heading": "What is JavaScript doing?",
+        "body": "JavaScript can make a web page respond to input and can also run outside a browser. A variable gives a value a name. `const` creates a binding that cannot be reassigned, while `let` allows reassignment. A number and a string containing digits are different kinds of values."
       },
       {
-        "heading": "Dry run before changing the code",
-        "body": "The first print combines a string with an integer and logs `'51'`. `Number(raw)` explicitly converts `'5'` to the number 5. Then the loop adds that number twice to `count`: after the first iteration count is 5, after the second it is 10. `const` keeps you from rebinding the name `raw`. It does not make an array or object immutable."
+        "heading": "Follow the example",
+        "body": "`scores` is an array containing 59, 60 and 75. `count` begins at zero and uses let because we will change it. The for...of loop visits each score. For 59 the condition is false; 60 and 75 satisfy it, so count increases twice. The final line prints 2."
       },
       {
-        "heading": "Find a misleading numeric conversion",
-        "body": "`Number('')` yields 0 and `Number('abc')` yields `NaN`. If an empty application count is invalid, check trimmed text for emptiness before converting. Then check the number against your accepted range and integer rules. `NaN === NaN` is false, so use `Number.isNaN` when you specifically need to detect that value."
+        "heading": "Conditions and comparison",
+        "body": "The expression `score >= 60` returns a boolean: true or false. An if block runs when its condition is true. JavaScript also provides `===` for strict equality. For example, `5 === \"5\"` is false because a number and a string are different types."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "`===` compares without loose equality coercion. Explain that choosing it does not prevent `+` from coercing values elsewhere. Normalize once at the boundary and keep a stable type in the rest of your logic. When scanning an array in order, `for...of` gives values; `for...in` iterates enumerable property names and is usually inappropriate for this task."
+        "heading": "Blocks and scope",
+        "body": "Curly braces group statements. The name declared by `let score` in the loop is available within that loop block. A name declared in a block with let or const is block-scoped. Learn where a name can be accessed before trying to understand hoisting and the temporal dead zone."
+      },
+      {
+        "heading": "Use const and let thoughtfully",
+        "body": "Use const when the binding should not be reassigned; use let for a value such as count that changes. A const array can still have its contents changed unless additional measures are used. Const prevents assigning another array to the same name; it does not automatically freeze the array."
+      },
+      {
+        "heading": "Test a boundary",
+        "body": "Try scores 59, 60 and 61 when the rule says at least 60. The result for that input should be 2. An empty array should produce 0. Then try changing `>=` to `>` and see why the boundary case matters."
       }
     ],
     "example": {
-      "code": "const raw = '5';\nconsole.log(raw + 1);\nlet count = 0;\nfor (const value of [Number(raw), Number(raw)]) {\n  count += value;\n}\nconsole.log(count);",
-      "output": "51\n10"
+      "code": "const scores = [59, 60, 75];\nlet count = 0;\nfor (const score of scores) {\n  if (score >= 60) count++;\n}\nconsole.log(count);",
+      "output": "2"
     },
-    "question": "How do `const results = []` and `results.push('Applied')` work together?",
-    "answer": "The name cannot be reassigned. The array object it refers to remains mutable, so adding an element works."
+    "question": "What happens if scores is empty? Why can count not be declared with const here?",
+    "answer": "An empty array produces 0. Count is reassigned by count++, so it must use a reassignable binding such as let."
   },
   "js-array-methods": {
     "title": "Pick map, filter or reduce from the output you need",
@@ -724,31 +820,39 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     "answer": "Use documented business impact, urgency, alternatives and SLA. The number of users is one input. Critical work blocked with no workaround may matter more than the reporter's title."
   },
   "python-functions": {
-    "title": "Design a function the caller can reuse and test",
+    "title": "Functions: inputs, work and return values",
     "sections": [
       {
-        "heading": "Separate calculation from interaction",
-        "body": "A function names a job and lists the inputs it needs. A parameter is the name written in the definition. An argument is the value supplied by a call. For a discount calculation, the caller should pass an amount and a rate, then receive the result. The caller decides whether to print, store or reuse it. Keeping input and output outside the calculation makes tests deterministic."
+        "heading": "Why create a function?",
+        "body": "Suppose you want to calculate remaining applications in several places. Copying the same calculation repeatedly makes changes harder. A function gives a group of instructions a name. You define it once and call it whenever you need the result."
       },
       {
-        "heading": "Follow defaults and keyword arguments",
-        "body": "`net(200)` creates a new call with amount 200 and the default rate 0.10. The expression evaluates to 180.0 and returns control to the caller. `net(200, rate=0)` assigns zero to `rate` for this call only. Keyword arguments tell the reader what a bare number means without forcing them to remember the parameter order."
+        "heading": "Read the definition and call",
+        "body": "`def remaining(total, done):` defines a function. `total` and `done` are parameters: names for the inputs inside the function. In `remaining(10, 4)`, 10 and 4 are arguments: the values supplied for this particular call. Python binds total to 10 and done to 4, then runs the indented body."
       },
       {
-        "heading": "Debug a mutable default",
-        "body": "Default expressions are evaluated when Python defines the function. A default `history=[]` can therefore retain entries across calls. That surprises callers who expect a fresh list. When a list should be created each time, use `history=None` and create the list inside when the parameter is `None`. Test by calling the function twice without passing a history."
+        "heading": "Follow the return value",
+        "body": "`return total - done` calculates 6 and sends it back to the caller. `left = remaining(10, 4)` stores that returned value in left. The following `print(left)` displays 6. Calling `remaining(5, 2)` starts a separate call with different parameter values."
       },
       {
-        "heading": "Interview follow-up",
-        "body": "If a function appends to a list it received, the caller can see the mutation because both names point to the same list. If the function only reassigns its local parameter to a new list, the caller's name is unaffected. Explain which behavior your function promises and verify both mutation and return value when testing."
+        "heading": "Return is not print",
+        "body": "`print` displays something; `return` hands a value back to the code that called the function. If the function only prints 6 and has no return statement, `left` receives `None`. Returning is useful when you want to save, compare or test a result rather than immediately display it."
+      },
+      {
+        "heading": "Scope in plain English",
+        "body": "A name created inside a function is local to that call unless explicitly declared otherwise. The caller does not automatically get a variable named total just because the function has a parameter with that name. Return the result the caller needs instead of relying on hidden state."
+      },
+      {
+        "heading": "Check edge cases",
+        "body": "Try total 5 and done 5: the result is 0. Try total 4 and done 6: this simple function returns -2. Whether that should be allowed is a requirement decision; add validation only after deciding what the program should do. A function can later use default values, but get comfortable with calls and returns first."
       }
     ],
     "example": {
-      "code": "def net(amount, rate=0.10):\n    return amount * (1 - rate)\n\nprint(net(200))\nprint(net(200, rate=0))",
-      "output": "180.0\n200"
+      "code": "def remaining(total, done):\n    return total - done\n\nleft = remaining(10, 4)\nprint(left)",
+      "output": "6"
     },
-    "question": "What does a function return when execution reaches its end without an explicit return? How could you test this?",
-    "answer": "It returns `None`. Call it and assert that its returned value is `None`. If it prints something as well, the printed text is a separate observable effect."
+    "question": "What does `remaining(7, 2)` return? What would left contain if the function only printed the subtraction?",
+    "answer": "It returns 5. A function that only prints and reaches its end returns None, so left would contain None."
   },
   "git-workflows-debugging": {
     "title": "Read Git state before changing it",
@@ -1528,5 +1632,110 @@ export const STUDY_CHAPTER_EXPANSIONS: Record<string, StudyChapterExpansion> = {
     ],
     "question": "Two log sources disagree by one hour. What should you check before declaring which action happened first?",
     "answer": "Check each source's time zone, daylight changes where applicable, whether the field records occurrence or ingestion time, and clock synchronization."
+  },
+  "sql-first-joins": {
+    "title": "SQL joins: connect two tables",
+    "sections": [
+      {
+        "heading": "Why two tables?",
+        "body": "Suppose your job tracker stores applicants in one table and their applications in another. Each application holds an applicant_id. This connects the application to an applicant without copying the person’s name into every application. A join combines rows using that relationship."
+      },
+      {
+        "heading": "Follow an inner join",
+        "body": "Imagine applicants 1: Asha and 2: Ravi. The applications table has one row for applicant 1, to Acme. The ON condition compares each application’s applicant_id with each applicant’s id. The matching pair appears in the result. Ravi does not appear because there is no matching application."
+      },
+      {
+        "heading": "Keep unmatched rows",
+        "body": "Use LEFT JOIN when the question asks for every applicant, including people without an application. The database keeps the row from the left table and fills the missing application columns with NULL. If one applicant has two matching applications, the result has two rows for that person."
+      },
+      {
+        "heading": "WHERE can change the result",
+        "body": "After a LEFT JOIN, `WHERE applications.company = 'Acme'` removes rows where company is NULL. That means an applicant without an application disappears. If you need to keep everyone while matching only Acme applications, place the company condition in the ON clause and test with a person who has no matches."
+      },
+      {
+        "heading": "Keys and missing matches",
+        "body": "A primary key identifies a row. A foreign key is a column that refers to a key in another table; database constraints can enforce that relationship. Before writing the join, identify the matching columns and check whether an unmatched row should appear. A join is not automatically one-to-one."
+      },
+      {
+        "heading": "Explain your result",
+        "body": "State the output grain: for this query, one result row per matching application, plus a row with NULL for an applicant with no application. Draw two tiny tables, connect the matching IDs, and trace the unmatched record. This makes INNER and LEFT JOIN easier to explain."
+      }
+    ],
+    "example": {
+      "code": "SELECT a.name, j.company\nFROM applicants AS a\nLEFT JOIN applications AS j\n  ON j.applicant_id = a.id;",
+      "output": "Asha | Acme\nRavi | NULL\n(using the example rows described below)"
+    },
+    "question": "If Asha has two applications, how many rows represent her?",
+    "answer": "Two rows: one for each matching application. A join can multiply rows when the relationship has multiple matches."
+  },
+  "http-first-request": {
+    "title": "HTTP requests and responses",
+    "sections": [
+      {
+        "heading": "Why HTTP exists",
+        "body": "When a browser or app needs data from a server, it can send a request using HTTP. The request says what operation it wants and where. The server returns a response containing a status and, often, data. The client and server may be on different machines or on the same computer."
+      },
+      {
+        "heading": "Read a request",
+        "body": "`GET /applications/42` asks to read the application identified by 42. GET is the method and `/applications/42` is the path. A host identifies the server, and headers can supply additional information such as the format the client accepts. The path alone is not a complete URL."
+      },
+      {
+        "heading": "Read a response",
+        "body": "A successful response might have status 200 and a JSON body containing the company and status. JSON is a text format for exchanging data: braces contain an object, quoted names are keys, and values can be text, numbers, lists, objects, booleans or null. The client parses the text before using its fields."
+      },
+      {
+        "heading": "Methods and status codes",
+        "body": "GET is typically used to retrieve a representation; POST commonly asks the server to process submitted data or create a resource. 201 can indicate creation, 400 a bad request, 401 missing or unacceptable authentication, 403 refusal, 404 a missing or intentionally hidden resource, and 500 an unexpected server error. Exact API behavior should be documented."
+      },
+      {
+        "heading": "Authentication and authorization",
+        "body": "Authentication asks who is making the request. Authorization asks whether that identity may perform this action on this particular record. Even if the client hides a button, the server must enforce permissions because a caller can send a request without using that interface."
+      },
+      {
+        "heading": "Trace a failure",
+        "body": "If the name cannot be resolved, there may be no HTTP response at all. If the server responds with 404, an HTTP component was reached, but the requested route or resource was not available. Check the method, URL, status and response body before guessing the cause."
+      }
+    ],
+    "example": {
+      "code": "GET /applications/42\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"company\": \"Acme\", \"status\": \"Applied\"}",
+      "output": "The client receives status 200 and a JSON object."
+    },
+    "question": "If the server returns 404, does that prove the user has no internet connection?",
+    "answer": "No. A 404 is an HTTP response from a server or intermediary; investigate the URL, route and resource."
+  },
+  "js-event-loop": {
+    "title": "JavaScript: synchronous code and the event loop",
+    "sections": [
+      {
+        "heading": "Start with the call stack",
+        "body": "JavaScript runs a statement by placing work on a call stack. A function call enters the stack; when the function finishes, it leaves. Statements that run immediately are often called synchronous. Before learning asynchronous behavior, trace a simple sequence of function calls from top to bottom."
+      },
+      {
+        "heading": "Trace the example",
+        "body": "First `console.log(\"A\")` runs. `setTimeout` schedules a callback and returns without running that callback immediately. Next the script logs B. Only after the current synchronous work finishes can the event loop take the timer callback and run it, so C appears after B."
+      },
+      {
+        "heading": "A delay is a minimum, not a promise",
+        "body": "A zero millisecond timeout does not interrupt the current function. The callback becomes eligible after the timer delay, but JavaScript still needs an opportunity to run it. A long synchronous task can delay the callback. The exact time depends on the runtime and other work."
+      },
+      {
+        "heading": "Promises use another queue",
+        "body": "A resolved Promise’s `then` callback is placed in the microtask queue. In typical browser and Node runtimes, microtasks are processed after the current synchronous work and before the next timer task. For `Promise.resolve().then(() => console.log(\"P\"))` added to the example, P appears after B but before the timer callback C."
+      },
+      {
+        "heading": "Avoid a common misunderstanding",
+        "body": "Asynchronous does not mean every piece of JavaScript runs at the same time. A browser can perform certain operations through its own APIs, then queue JavaScript callbacks. The callback itself still has to wait for the JavaScript thread to execute it. A busy synchronous loop can block that thread."
+      },
+      {
+        "heading": "Practise with a trace",
+        "body": "Write down synchronous logs in order first. Then list queued Promise callbacks, then the eligible timer callbacks for this simple example. Avoid generalizing a tiny example to every scheduling situation; environments have additional queues and timing rules."
+      }
+    ],
+    "example": {
+      "code": "console.log('A');\nsetTimeout(() => console.log('C'), 0);\nconsole.log('B');",
+      "output": "A\nB\nC"
+    },
+    "question": "If a resolved Promise logs P before the final synchronous log, when does P appear?",
+    "answer": "The synchronous logs A and B appear first, followed by P, then the timer callback C."
   }
 };
